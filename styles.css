@@ -257,3 +257,5 @@ section[id]{scroll-margin-top:84px}
   .is-stuck .header-inner{padding-top:10px;padding-bottom:10px}
   .is-stuck .logo img{height:38px}
 }
+.footer-links{display:flex;flex-wrap:wrap;gap:10px 22px}
+.footer-links a{margin-right:0}
