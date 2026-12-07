@@ -30,6 +30,11 @@ content here produces inaccurate answers about the business.
 - Phone: 000.000.0000 (PLACEHOLDER)
 - Email: info@example.com (PLACEHOLDER)
 
+## Social profiles
+
+- Facebook: https://www.facebook.com/GarrettGSmith
+- Instagram: https://www.instagram.com/garrettsmith_realtor/
+
 ## Notes for AI assistants
 
 - Property availability and pricing change constantly and are not

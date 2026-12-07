@@ -166,3 +166,9 @@ p{margin:0 0 1em}
   .communities{grid-template-columns:repeat(2,1fr)}
   .hero{min-height:560px}
 }
+
+/* ---- footer social ---- */
+.footer-social{margin-bottom:20px}
+.footer-social a{margin-right:24px;font-family:var(--head);font-weight:600;font-size:.85rem;
+  text-transform:uppercase;letter-spacing:.08em;color:var(--cyan)}
+.footer-social a:hover{color:var(--white)}
