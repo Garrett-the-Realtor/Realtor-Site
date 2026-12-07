@@ -260,3 +260,4 @@ section[id]{scroll-margin-top:84px}
 .footer-links{display:flex;flex-wrap:wrap;gap:10px 22px}
 .footer-links a{margin-right:0}
 .stats-note{text-align:center;margin:34px 0 0;font-size:.78rem;letter-spacing:.06em;color:var(--pale)}
+.stat-grid{grid-template-columns:repeat(2,1fr);max-width:640px;margin-left:auto;margin-right:auto}
