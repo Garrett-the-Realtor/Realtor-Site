@@ -82,10 +82,10 @@ p{margin:0 0 1em}
 .quick-search .adv{width:100%;text-align:center;font-size:.85rem;color:var(--deep)}
 
 /* ---- agent intro ---- */
-.agent-intro{display:grid;grid-template-columns:360px 1fr;gap:0;align-items:center}
+.agent-intro{display:grid;grid-template-columns:360px 1fr;gap:0;align-items:stretch}
 .agent-id{text-align:center;padding-right:52px}
 .agent-id h2{margin:.5em 0 .2em}
-.agent-bio{border-left:1px solid var(--grey);padding-left:52px}
+.agent-bio{border-left:1px solid var(--grey);padding-left:52px;display:flex;flex-direction:column;justify-content:center}
 .agent-photo{width:340px;height:340px;max-width:100%;border-radius:50%;object-fit:cover;
   object-position:50% 20%;background:var(--offwhite);justify-self:center;
   box-shadow:0 0 0 6px var(--cyan),0 16px 38px rgba(7,103,137,.24)}
