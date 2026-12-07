@@ -34,7 +34,7 @@
 <meta name="geo.region" content="US-FL">
 <meta name="geo.placename" content="Brevard County, Florida">
 
-<link rel="stylesheet" href="/styles.css?v=5">
+<link rel="stylesheet" href="/styles.css?v=6">
 
 <!-- Structured data. TODO: replace telephone, email and address with real values. -->
 <script type="application/ld+json">
@@ -45,8 +45,8 @@
   "jobTitle": "REALTOR®",
   "url": "https://garrettsmithhomes.com/",
   "image": "https://garrettsmithhomes.com/assets/garrett-smith.jpg",
-  "telephone": "000-000-0000",
-  "email": "info@example.com",
+  "telephone": "+1-321-497-4898",
+  "email": "ggsmithrealestate@gmail.com",
   "sameAs": [
     "https://www.facebook.com/GarrettGSmith",
     "https://www.instagram.com/garrettsmith_realtor/"
@@ -62,10 +62,10 @@
   },
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Street address",
-    "addressLocality": "City",
+    "streetAddress": "630 Cone Park Ct.",
+    "addressLocality": "Merritt Island",
     "addressRegion": "FL",
-    "postalCode": "00000",
+    "postalCode": "32952",
     "addressCountry": "US"
   }
 }
@@ -76,8 +76,8 @@
 <div class="topbar">
   <div class="topbar-inner">
     <div class="contact">
-      <a href="tel:+10000000000">000.000.0000</a>
-      <a href="mailto:info@example.com">info@example.com</a>
+      <a href="tel:+13214974898">321.497.4898</a>
+      <a href="mailto:ggsmithrealestate@gmail.com">ggsmithrealestate@gmail.com</a>
     </div>
     <div class="social">
       <a href="https://www.facebook.com/GarrettGSmith" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/garrettsmith_realtor/" target="_blank" rel="noopener">Instagram</a>
@@ -91,11 +91,11 @@
     <button class="menu-toggle" aria-label="Toggle menu" onclick="document.body.classList.toggle('nav-open')">&#9776;</button>
     <nav class="main-nav" aria-label="Main">
       <a href="#top">Home</a>
-      <a href="#search">Properties</a>
+      <a href="https://bluemarlinre.com/homes-for-sale-search-advanced/" target="_blank" rel="noopener">Properties</a>
       <a href="#about">About</a>
       <a href="#developers">New Builds</a>
       <a href="#communities">Communities</a>
-      <a href="#blog">Resources</a>
+      <a href="https://bluemarlinre.com/blogs/" target="_blank" rel="noopener">Resources</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -109,7 +109,7 @@
       <p class="eyebrow">The Brand Locals Use &amp; Trust</p>
       <h1>Find Your Place on the Space Coast</h1>
       <p class="sub">Garrett Smith, REALTOR&reg; &middot; Blue Marlin Real Estate</p>
-      <form class="quick-search" id="search" onsubmit="return false">
+      <div class="quick-search" id="search">
         <label>Property Type
           <select>
             <option>House / Condo</option><option>House Only</option><option>Condo Only</option>
@@ -123,22 +123,24 @@
         <label>Baths
           <select><option>Any</option><option>1+</option><option>2+</option><option>3+</option><option>4+</option><option>5+</option></select>
         </label>
-        <button type="submit" class="btn">Search Homes</button>
-        <a class="adv" href="#">Advanced Search</a>
-      </form>
+        <a class="btn" href="https://bluemarlinre.com/homes-for-sale-search-advanced/" target="_blank" rel="noopener">Search Homes</a>
+        <a class="adv" href="https://bluemarlinre.com/homes-for-sale-search-advanced/" target="_blank" rel="noopener">Search powered by Blue Marlin Real Estate</a>
+      </div>
     </div>
   </section>
 
   <section class="section" id="about">
     <div class="wrap agent-intro">
-      <img class="agent-photo" src="/assets/garrett-smith-circle.jpg" alt="Garrett Smith, REALTOR with Blue Marlin Real Estate" width="760" height="760">
-      <div>
+      <div class="agent-id">
+        <img class="agent-photo" src="/assets/garrett-smith-circle.jpg" alt="Garrett Smith, REALTOR with Blue Marlin Real Estate" width="760" height="760">
         <p class="eyebrow">Meet Your Agent</p>
         <h2>Garrett Smith</h2>
         <p class="agent-role">REALTOR&reg; &middot; Blue Marlin Real Estate</p>
-        <p>PLACEHOLDER BIO: replace this with your own story. A few sentences on how long you have been selling on the Space Coast, the areas you know best, the kinds of clients you work with, and what people can expect when they hire you.</p>
-        <p>Blue Marlin Real Estate has been a leading Brevard County brokerage since 2016, and its agents live in the communities they serve.</p>
-        <p><a class="btn" href="#contact">Get In Touch</a></p>
+      </div>
+      <div class="agent-bio">
+        <p>Garrett moved from Iowa to Florida's Space Coast in 2015 and spent 13 years in aerospace before going into real estate full time. The construction detail and project management habits from that career are what he brings to every transaction.</p>
+        <p>He works primarily beachside, helping buyers find homes that are ready to move into and pointing out the ones worth renovating. He lives in Satellite Beach with his wife and daughter.</p>
+        <p><a class="btn" href="#contact">Get In Touch</a> <a class="btn outline" href="https://bluemarlinre.com/agents/garrett-smith/" target="_blank" rel="noopener">Brokerage Profile</a></p>
       </div>
     </div>
   </section>
@@ -148,9 +150,9 @@
       <p class="eyebrow center">New Construction</p>
       <h2 class="center">Spec Homes &amp; New Development</h2>
       <div class="cards three">
-        <article class="card"><div class="img ph"></div><h3>Waterfront Community</h3><p>A new waterfront neighborhood with homesites and move-in-ready homes.</p><a href="#">Learn More</a></article>
-        <article class="card"><div class="img ph"></div><h3>Exclusive Spec Homes</h3><p>Brand-new builds available only through our team.</p><a href="#">Learn More</a></article>
-        <article class="card"><div class="img ph"></div><h3>Commercial Development</h3><p>Retail and office space opportunities in a growing corridor.</p><a href="#">Learn More</a></article>
+        <article class="card"><div class="img ph"></div><h3>Waterfront Community</h3><p>A new waterfront neighborhood with homesites and move-in-ready homes.</p><a href="https://bluemarlinre.com/community/merritt-island/" target="_blank" rel="noopener">Learn More</a></article>
+        <article class="card"><div class="img ph"></div><h3>Exclusive Spec Homes</h3><p>Brand-new builds available only through our team.</p><a href="https://bluemarlinre.com/active-listings/" target="_blank" rel="noopener">Learn More</a></article>
+        <article class="card"><div class="img ph"></div><h3>Commercial Development</h3><p>Retail and office space opportunities in a growing corridor.</p><a href="https://bluemarlinre.com/commercial/" target="_blank" rel="noopener">Learn More</a></article>
       </div>
     </div>
   </section>
@@ -173,11 +175,11 @@
       <p class="eyebrow center">Local Knowledge</p>
       <h2 class="center">Explore Brevard Communities</h2>
       <ul class="communities">
-        <li><a href="#">Mims</a></li><li><a href="#">Titusville</a></li><li><a href="#">Port St. John</a></li>
-        <li><a href="#">Cocoa</a></li><li><a href="#">Cape Canaveral</a></li><li><a href="#">Cocoa Beach</a></li>
-        <li><a href="#">Rockledge</a></li><li><a href="#">Merritt Island</a></li><li><a href="#">Viera</a></li>
-        <li><a href="#">Satellite Beach</a></li><li><a href="#">Melbourne</a></li><li><a href="#">Indialantic</a></li>
-        <li><a href="#">Palm Bay</a></li><li><a href="#">Indian Harbour Beach</a></li><li><a href="#">Grant-Valkaria</a></li>
+        <li><a href="https://bluemarlinre.com/community/mims/" target="_blank" rel="noopener">Mims</a></li><li><a href="https://bluemarlinre.com/community/titusville/" target="_blank" rel="noopener">Titusville</a></li><li><a href="https://bluemarlinre.com/community/port-st-john/" target="_blank" rel="noopener">Port St. John</a></li>
+        <li><a href="https://bluemarlinre.com/community/cocoa/" target="_blank" rel="noopener">Cocoa</a></li><li><a href="https://bluemarlinre.com/community/cape-canaveral-florida-real-estate/" target="_blank" rel="noopener">Cape Canaveral</a></li><li><a href="https://bluemarlinre.com/community/cocoa-beach-florida-real-estate/" target="_blank" rel="noopener">Cocoa Beach</a></li>
+        <li><a href="https://bluemarlinre.com/community/rockledge-florida-real-estate/" target="_blank" rel="noopener">Rockledge</a></li><li><a href="https://bluemarlinre.com/community/merritt-island/" target="_blank" rel="noopener">Merritt Island</a></li><li><a href="https://bluemarlinre.com/community/viera-florida-real-estate/" target="_blank" rel="noopener">Viera</a></li>
+        <li><a href="https://bluemarlinre.com/community/satellite-beach-florida-real-estate/" target="_blank" rel="noopener">Satellite Beach</a></li><li><a href="https://bluemarlinre.com/community/melbourne-florida-real-estate/" target="_blank" rel="noopener">Melbourne</a></li><li><a href="https://bluemarlinre.com/community/indialantic-florida-real-estate/" target="_blank" rel="noopener">Indialantic</a></li>
+        <li><a href="https://bluemarlinre.com/community/palm-bay-florida-real-estate/" target="_blank" rel="noopener">Palm Bay</a></li><li><a href="https://bluemarlinre.com/community/indian-harbour-beach/" target="_blank" rel="noopener">Indian Harbour Beach</a></li><li><a href="https://bluemarlinre.com/community/grant-valkaria/" target="_blank" rel="noopener">Grant-Valkaria</a></li>
       </ul>
     </div>
   </section>
@@ -196,9 +198,9 @@
       <p class="eyebrow center">Resources</p>
       <h2 class="center">Latest From the Blog</h2>
       <div class="cards three">
-        <article class="card"><div class="img ph"></div><h3>Community Event Recap</h3><p>Highlights from our latest local event.</p><a href="#">Read More</a></article>
-        <article class="card"><div class="img ph"></div><h3>Buying on the Space Coast</h3><p>What first-time buyers should know about the local market.</p><a href="#">Read More</a></article>
-        <article class="card"><div class="img ph"></div><h3>Selling Your Home</h3><p>How to prepare your home before it hits the market.</p><a href="#">Read More</a></article>
+        <article class="card"><div class="img ph"></div><h3>Community Event Recap</h3><p>Highlights from our latest local event.</p><a href="https://bluemarlinre.com/blogs/" target="_blank" rel="noopener">Read More</a></article>
+        <article class="card"><div class="img ph"></div><h3>Buying on the Space Coast</h3><p>What first-time buyers should know about the local market.</p><a href="https://bluemarlinre.com/blogs/" target="_blank" rel="noopener">Read More</a></article>
+        <article class="card"><div class="img ph"></div><h3>Selling Your Home</h3><p>How to prepare your home before it hits the market.</p><a href="https://bluemarlinre.com/blogs/" target="_blank" rel="noopener">Read More</a></article>
       </div>
     </div>
   </section>
@@ -207,6 +209,10 @@
     <div class="wrap narrow">
       <p class="eyebrow center">Contact</p>
       <h2 class="center">Let's Talk</h2>
+      <p class="center contact-direct">
+        <a href="tel:+13214974898">321.497.4898</a>
+        <a href="mailto:ggsmithrealestate@gmail.com">ggsmithrealestate@gmail.com</a>
+      </p>
       <form class="contact-form" onsubmit="return false">
         <label>I am a
           <select><option>Buyer</option><option>Seller</option><option>Both</option></select>
@@ -215,7 +221,7 @@
         <label>Email <input type="email" name="email" required></label>
         <label>Phone <input type="tel" name="phone"></label>
         <label>Message <textarea rows="4" name="message"></textarea></label>
-        <p class="fine">By submitting, you consent to calls, email, and text messages. Reply STOP to opt out. See our <a href="#">privacy policy</a>.</p>
+        <p class="fine">By submitting, you consent to calls, email, and text messages. Reply STOP to opt out. See our <a href="https://bluemarlinre.com/privacy-policy/" target="_blank" rel="noopener">privacy policy</a>.</p>
         <button class="btn" type="submit">Send</button>
       </form>
     </div>
@@ -245,10 +251,10 @@
       <a href="https://www.instagram.com/garrettsmith_realtor/" target="_blank" rel="noopener">Instagram</a>
     </nav>
     <nav class="footer-links">
-      <a href="#top">Home</a><a href="#search">Properties</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#">Terms</a><a href="/sitemap.xml">Sitemap</a>
+      <a href="#top">Home</a><a href="https://bluemarlinre.com/homes-for-sale-search-advanced/" target="_blank" rel="noopener">Properties</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://bluemarlinre.com/terms-conditions-of-use/" target="_blank" rel="noopener">Terms</a><a href="/sitemap.xml">Sitemap</a>
     </nav>
     <p class="fine">Garrett Smith, REALTOR&reg; &middot; Blue Marlin Real Estate. Each office is independently owned and operated. Equal Housing Opportunity.</p>
-    <p class="fine">Accessibility: if you need assistance using this site, call 000.000.0000. &copy; 2026 Blue Marlin Real Estate. All rights reserved.</p>
+    <p class="fine">Accessibility: if you need assistance using this site, call 321.497.4898. &copy; 2026 Blue Marlin Real Estate. All rights reserved.</p>
   </div>
 </footer>
 

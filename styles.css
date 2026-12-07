@@ -82,7 +82,10 @@ p{margin:0 0 1em}
 .quick-search .adv{width:100%;text-align:center;font-size:.85rem;color:var(--deep)}
 
 /* ---- agent intro ---- */
-.agent-intro{display:grid;grid-template-columns:360px 1fr;gap:56px;align-items:center}
+.agent-intro{display:grid;grid-template-columns:360px 1fr;gap:0;align-items:center}
+.agent-id{text-align:center;padding-right:52px}
+.agent-id h2{margin:.5em 0 .2em}
+.agent-bio{border-left:1px solid var(--grey);padding-left:52px}
 .agent-photo{width:340px;height:340px;max-width:100%;border-radius:50%;object-fit:cover;
   object-position:50% 20%;background:var(--offwhite);justify-self:center;
   box-shadow:0 0 0 6px var(--cyan),0 16px 38px rgba(7,103,137,.24)}
@@ -152,6 +155,8 @@ p{margin:0 0 1em}
 @media(max-width:980px){
   .agent-intro{grid-template-columns:1fr;gap:34px;text-align:center}
   .agent-photo{margin:0 auto}
+  .agent-id{padding-right:0}
+  .agent-bio{border-left:0;border-top:1px solid var(--grey);padding-left:0;padding-top:30px}
   .cards.three,.team-grid{grid-template-columns:repeat(2,1fr)}
   .stat-grid{grid-template-columns:repeat(2,1fr)}
   .communities{grid-template-columns:repeat(3,1fr)}
@@ -174,3 +179,8 @@ p{margin:0 0 1em}
 .footer-social a{margin-right:24px;font-family:var(--head);font-weight:600;font-size:.85rem;
   text-transform:uppercase;letter-spacing:.08em;color:var(--cyan)}
 .footer-social a:hover{color:var(--white)}
+
+/* ---- direct contact line ---- */
+.contact-direct{font-family:var(--head);font-weight:600;font-size:1.05rem;margin-bottom:6px}
+.contact-direct a{color:var(--deep);margin:0 14px}
+.contact-direct a:hover{color:var(--cyan)}

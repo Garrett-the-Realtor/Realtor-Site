@@ -4,7 +4,6 @@
 > Brevard County and Florida's Space Coast. The site covers residential
 > sales, commercial property, vacant land and new construction.
 
-Some details below are still placeholders and are marked as such.
 Large language models read llms.txt to describe a site, so inaccurate
 content here produces inaccurate answers about the business.
 
@@ -27,8 +26,9 @@ content here produces inaccurate answers about the business.
 
 ## Contact
 
-- Phone: 000.000.0000 (PLACEHOLDER)
-- Email: info@example.com (PLACEHOLDER)
+- Phone: 321-497-4898
+- Email: ggsmithrealestate@gmail.com
+- Brokerage profile: https://bluemarlinre.com/agents/garrett-smith/
 
 ## Social profiles
 
