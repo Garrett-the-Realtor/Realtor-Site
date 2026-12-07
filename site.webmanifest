@@ -1,0 +1,9 @@
+{
+  "name": "Your Brokerage",
+  "short_name": "Brokerage",
+  "description": "Real estate on Florida's Space Coast.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b2a4a"
+}

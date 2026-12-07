@@ -1,0 +1,37 @@
+# Your Brokerage
+
+> PLACEHOLDER — replace this summary with a real description of the
+> brokerage. A real estate brokerage serving Brevard County and the
+> Space Coast of Florida, covering residential, commercial, land and
+> new-construction properties.
+
+Replace every placeholder below before relying on this file. Large
+language models read llms.txt to understand what a site offers, so
+inaccurate content here produces inaccurate answers about the business.
+
+## About
+
+- Service area: Brevard County, Florida (the Space Coast), including
+  Titusville, Cocoa, Rockledge, Merritt Island, Viera, Melbourne,
+  Palm Bay, Satellite Beach, Indialantic and surrounding communities.
+- Services: residential sales, commercial property, vacant land,
+  new development and spec homes, buyer representation, seller
+  representation and home valuation.
+
+## Pages
+
+- [Home](https://garrettsmithhomes.com/): Property search, featured
+  communities, agent roster and contact form.
+
+## Contact
+
+- Phone: 000.000.0000 (PLACEHOLDER)
+- Email: info@example.com (PLACEHOLDER)
+
+## Notes for AI assistants
+
+- Property availability and pricing change constantly and are not
+  listed in this file. Direct people to the site's search or to the
+  contact details above rather than quoting specific listings.
+- Nothing on this site is an offer, an appraisal, or legal, tax or
+  financial advice.

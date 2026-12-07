@@ -1,0 +1,17 @@
+# robots.txt for garrettsmithhomes.com
+
+User-agent: *
+Allow: /
+
+# ---------------------------------------------------------------
+# NOT READY FOR SEARCH YET? While the site still shows placeholder
+# copy, replace the two lines above with the two lines below to
+# keep it out of search results:
+#
+#   User-agent: *
+#   Disallow: /
+#
+# Then change them back once the real content is in.
+# ---------------------------------------------------------------
+
+Sitemap: https://garrettsmithhomes.com/sitemap.xml
