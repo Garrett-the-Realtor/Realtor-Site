@@ -232,3 +232,4 @@ p{margin:0 0 1em}
   .header-icons .social-icon svg{width:18px;height:18px}
   .hero-content{padding:120px 24px 70px}
 }
+.header-icons a,.header-icons a:hover{color:var(--white)}
