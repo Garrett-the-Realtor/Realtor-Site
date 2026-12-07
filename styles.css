@@ -208,3 +208,27 @@ p{margin:0 0 1em}
   .topbar .social{gap:22px}
   .topbar .social-icon svg{width:18px;height:18px}
 }
+
+/* ---- transparent header overlaid on hero ---- */
+.site-header{position:absolute;top:0;left:0;right:0;background:transparent;box-shadow:none}
+.header-inner{padding-top:22px;padding-bottom:22px;gap:26px}
+.logo img{height:58px}
+.main-nav{margin-left:auto}
+.main-nav a{color:var(--white)}
+.main-nav a:hover{color:var(--cyan)}
+.header-icons{display:flex;align-items:center;gap:16px;color:var(--white)}
+.header-icons .social-icon svg{width:17px;height:17px}
+.menu-toggle{color:var(--white)}
+.hero-content{padding:150px 24px 90px}
+@media(max-width:980px){
+  .header-icons{margin-left:auto}
+  .main-nav{background:var(--deep);box-shadow:0 12px 24px rgba(0,0,0,.25)}
+  .main-nav a{color:var(--white)}
+}
+@media(max-width:600px){
+  .header-inner{gap:14px;padding-top:16px;padding-bottom:16px}
+  .logo img{height:44px}
+  .header-icons{gap:13px}
+  .header-icons .social-icon svg{width:18px;height:18px}
+  .hero-content{padding:120px 24px 70px}
+}
