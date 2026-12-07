@@ -190,3 +190,6 @@ p{margin:0 0 1em}
   .agent-bio p{font-size:.92rem}
   .agent-bio .btn{padding:10px 16px;font-size:.8rem;margin-bottom:8px}
 }
+
+/* ---- contact actions ---- */
+.contact-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:28px 0 18px}
