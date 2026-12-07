@@ -34,7 +34,7 @@
 <meta name="geo.region" content="US-FL">
 <meta name="geo.placename" content="Brevard County, Florida">
 
-<link rel="stylesheet" href="/styles.css?v=16">
+<link rel="stylesheet" href="/styles.css?v=17">
 
 <!-- Structured data. TODO: replace telephone, email and address with real values. -->
 <script type="application/ld+json">
@@ -75,7 +75,7 @@
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="logo" href="#top"><img src="/assets/logo-white.png" alt="Blue Marlin Real Estate"></a>
+    <a class="logo" href="#top"><img class="logo-light" src="/assets/logo-white.png" alt="Blue Marlin Real Estate"><img class="logo-dark" src="/assets/logo-black.png" alt="" aria-hidden="true"></a>
     <nav class="main-nav" aria-label="Main">
       <a href="#top">Home</a>
       <a href="https://bluemarlinre.com/homes-for-sale-search-advanced/" target="_blank" rel="noopener">Properties</a>
@@ -232,5 +232,17 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var header = document.querySelector(".site-header");
+  var threshold = header.offsetHeight;
+  function update() { header.classList.toggle("is-stuck", window.scrollY > threshold); }
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+  document.querySelectorAll(".main-nav a").forEach(function (a) {
+    a.addEventListener("click", function () { document.body.classList.remove("nav-open"); });
+  });
+})();
+</script>
 </body>
 </html>

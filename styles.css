@@ -233,3 +233,27 @@ p{margin:0 0 1em}
   .hero-content{padding:120px 24px 70px}
 }
 .header-icons a,.header-icons a:hover{color:var(--white)}
+
+/* ---- white bar once the header scrolls out of view ---- */
+.logo-dark{display:none}
+.site-header.is-stuck{position:fixed;background:var(--white);box-shadow:0 2px 14px rgba(0,0,0,.12);
+  animation:slideDown .28s ease-out}
+.is-stuck .header-inner{padding-top:12px;padding-bottom:12px}
+.is-stuck .logo img{height:46px}
+.is-stuck .logo-light{display:none}
+.is-stuck .logo-dark{display:block}
+.is-stuck .main-nav a{color:var(--ink)}
+.is-stuck .main-nav a:hover{color:var(--cyan)}
+.is-stuck .header-icons a,.is-stuck .header-icons a:hover{color:var(--ink)}
+.is-stuck .menu-toggle{color:var(--ink)}
+@keyframes slideDown{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.site-header.is-stuck{animation:none}}
+section[id]{scroll-margin-top:84px}
+@media(max-width:980px){
+  .is-stuck .main-nav{background:var(--white)}
+  .is-stuck .main-nav a{color:var(--ink)}
+}
+@media(max-width:600px){
+  .is-stuck .header-inner{padding-top:10px;padding-bottom:10px}
+  .is-stuck .logo img{height:38px}
+}
