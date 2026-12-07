@@ -1,27 +1,29 @@
-# Your Brokerage
+# Garrett Smith, REALTOR® — Blue Marlin Real Estate
 
-> PLACEHOLDER — replace this summary with a real description of the
-> brokerage. A real estate brokerage serving Brevard County and the
-> Space Coast of Florida, covering residential, commercial, land and
-> new-construction properties.
+> Garrett Smith is a REALTOR® with Blue Marlin Real Estate, serving
+> Brevard County and Florida's Space Coast. The site covers residential
+> sales, commercial property, vacant land and new construction.
 
-Replace every placeholder below before relying on this file. Large
-language models read llms.txt to understand what a site offers, so
-inaccurate content here produces inaccurate answers about the business.
+Some details below are still placeholders and are marked as such.
+Large language models read llms.txt to describe a site, so inaccurate
+content here produces inaccurate answers about the business.
 
 ## About
 
+- Agent: Garrett Smith, REALTOR®
+- Brokerage: Blue Marlin Real Estate (https://bluemarlinre.com/)
 - Service area: Brevard County, Florida (the Space Coast), including
-  Titusville, Cocoa, Rockledge, Merritt Island, Viera, Melbourne,
-  Palm Bay, Satellite Beach, Indialantic and surrounding communities.
-- Services: residential sales, commercial property, vacant land,
-  new development and spec homes, buyer representation, seller
+  Mims, Titusville, Port St. John, Cocoa, Cape Canaveral, Cocoa Beach,
+  Rockledge, Merritt Island, Viera, Satellite Beach, Melbourne,
+  Indialantic, Palm Bay, Indian Harbour Beach and Grant-Valkaria.
+- Services: residential sales, commercial property, vacant land, new
+  development and spec homes, buyer representation, seller
   representation and home valuation.
 
 ## Pages
 
-- [Home](https://garrettsmithhomes.com/): Property search, featured
-  communities, agent roster and contact form.
+- [Home](https://garrettsmithhomes.com/): Property search, agent
+  profile, featured communities, new construction and contact form.
 
 ## Contact
 
@@ -34,4 +36,4 @@ inaccurate content here produces inaccurate answers about the business.
   listed in this file. Direct people to the site's search or to the
   contact details above rather than quoting specific listings.
 - Nothing on this site is an offer, an appraisal, or legal, tax or
-  financial advice.
+  financial advice. Equal Housing Opportunity.

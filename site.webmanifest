@@ -1,9 +1,13 @@
 {
-  "name": "Your Brokerage",
-  "short_name": "Brokerage",
-  "description": "Real estate on Florida's Space Coast.",
+  "name": "Garrett Smith | Blue Marlin Real Estate",
+  "short_name": "Garrett Smith",
+  "description": "REALTOR serving Brevard County and Florida's Space Coast.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0b2a4a"
+  "background_color": "#FFFFFF",
+  "theme_color": "#076789",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
 }
