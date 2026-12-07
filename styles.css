@@ -50,7 +50,7 @@ p{margin:0 0 1em}
 .topbar{background:var(--ink);color:var(--white);font-size:.8rem;letter-spacing:.04em}
 .topbar a{color:var(--white)}
 .topbar a:hover{color:var(--cyan)}
-.topbar-inner{display:flex;justify-content:space-between;gap:16px;padding:9px 24px;flex-wrap:wrap}
+.topbar-inner{display:flex;justify-content:flex-end;gap:16px;padding:9px 24px;flex-wrap:wrap}
 .topbar .contact a{margin-right:20px}
 .topbar .social a{margin-left:16px}
 
@@ -204,7 +204,6 @@ p{margin:0 0 1em}
 .footer-social a{margin-right:0}
 .footer-social .social-icon svg{width:24px;height:24px}
 @media(max-width:600px){
-  .topbar .contact{display:none}
   .topbar-inner{justify-content:center}
   .topbar .social{gap:22px}
   .topbar .social-icon svg{width:18px;height:18px}
