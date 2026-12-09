@@ -34,7 +34,7 @@
 <meta name="geo.region" content="US-FL">
 <meta name="geo.placename" content="Brevard County, Florida">
 
-<link rel="stylesheet" href="/styles.css?v=21">
+<link rel="stylesheet" href="/styles.css?v=22">
 
 <!-- Structured data. TODO: replace telephone, email and address with real values. -->
 <script type="application/ld+json">
@@ -109,7 +109,15 @@
           <label>First Name <input type="text" name="first_name" autocomplete="given-name" required></label>
           <label>Last Name <input type="text" name="last_name" autocomplete="family-name" required></label>
           <label class="vf-wide">Email Address <input type="email" name="email" autocomplete="email" required></label>
-          <label class="vf-wide">Home Address <input type="text" name="address" autocomplete="street-address" placeholder="Street, city, ZIP" required></label>
+          <div class="vf-wide vf-addr">
+            <label for="vf-address">Home Address</label>
+            <input type="text" id="vf-address" name="address" autocomplete="off" placeholder="Start typing your address" required
+              role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="vf-suggest">
+            <ul id="vf-suggest" class="vf-suggest" role="listbox" hidden></ul>
+            <input type="hidden" name="street"><input type="hidden" name="city"><input type="hidden" name="state">
+            <input type="hidden" name="zip"><input type="hidden" name="lat"><input type="hidden" name="lng">
+            <input type="hidden" name="place_id"><input type="hidden" name="address_verified" value="no">
+          </div>
           <label class="vf-wide">Home Condition
             <select name="condition" required>
               <option value="" selected disabled>Select condition</option>
@@ -267,6 +275,10 @@
     var email = String(data.get("email") || "").trim();
     if (missing.length) { status.textContent = "Please fill in every field."; status.className += " is-error"; return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { status.textContent = "Please enter a valid email address."; status.className += " is-error"; return; }
+    if (window.vfAddressReady && form.elements.address_verified.value !== "yes") {
+      status.textContent = "Please choose your address from the dropdown list."; status.className += " is-error";
+      form.elements.address.focus(); return;
+    }
     var body = new URLSearchParams();
     data.forEach(function (v, k) { body.append(k, String(v).trim()); });
     body.append("page", location.href);
@@ -286,6 +298,94 @@
         status.className += " is-error";
       });
   });
+})();
+</script>
+<script>
+/* Google Places address autocomplete for the valuation form */
+(function () {
+  var KEY = "AIzaSyA0n9zlZVRkiWtcqjv5jFsex960BX2TG9Y";
+  var form = document.getElementById("valuation");
+  if (!form) return;
+  var input = form.elements.address, list = document.getElementById("vf-suggest");
+  var f = form.elements, places, token, items = [], active = -1, timer, seq = 0;
+  function clearPicked() {
+    ["street","city","state","zip","lat","lng","place_id"].forEach(function (k) { f[k].value = ""; });
+    f.address_verified.value = "no"; input.classList.remove("is-verified");
+  }
+  function close() { list.hidden = true; list.innerHTML = ""; items = []; active = -1; input.setAttribute("aria-expanded", "false"); }
+  function highlight(i) {
+    active = i;
+    Array.prototype.forEach.call(list.children, function (li, n) { li.classList.toggle("is-active", n === i); li.setAttribute("aria-selected", n === i); });
+  }
+  function render(sugs) {
+    list.innerHTML = ""; items = sugs; active = -1;
+    if (!sugs.length) { close(); return; }
+    sugs.forEach(function (s, i) {
+      var p = s.placePrediction, li = document.createElement("li");
+      li.setAttribute("role", "option"); li.id = "vf-opt-" + i;
+      var main = document.createElement("strong"); main.textContent = p.mainText ? p.mainText.text : p.text.text;
+      var sub = document.createElement("span"); sub.textContent = p.secondaryText ? p.secondaryText.text : "";
+      li.appendChild(main); li.appendChild(sub);
+      li.addEventListener("mousedown", function (e) { e.preventDefault(); pick(i); });
+      list.appendChild(li);
+    });
+    var credit = document.createElement("li"); credit.className = "vf-credit"; credit.setAttribute("aria-hidden", "true");
+    credit.textContent = "Powered by Google"; list.appendChild(credit);
+    list.hidden = false; input.setAttribute("aria-expanded", "true");
+  }
+  function fetchSugs() {
+    var q = input.value.trim(), mine = ++seq;
+    if (q.length < 3) { close(); return; }
+    if (!token) token = new places.AutocompleteSessionToken();
+    places.AutocompleteSuggestion.fetchAutocompleteSuggestions({
+      input: q, sessionToken: token, includedRegionCodes: ["us"],
+      locationBias: { center: { lat: 28.2, lng: -80.6 }, radius: 50000 }
+    }).then(function (r) { if (mine === seq) render(r.suggestions.filter(function (s) { return s.placePrediction; })); })
+      .catch(function () { close(); });
+  }
+  function pick(i) {
+    var pred = items[i] && items[i].placePrediction; if (!pred) return;
+    close(); input.value = pred.text.text;
+    var place = pred.toPlace();
+    place.fetchFields({ fields: ["formattedAddress", "addressComponents", "location", "types"] }).then(function () {
+      token = null;
+      var c = {}; (place.addressComponents || []).forEach(function (a) { a.types.forEach(function (t) { c[t] = a; }); });
+      var get = function (t, s) { return c[t] ? (s ? c[t].shortText : c[t].longText) : ""; };
+      var street = [get("street_number"), get("route")].filter(Boolean).join(" ");
+      if (get("subpremise")) street += " #" + get("subpremise");
+      if (!get("street_number") || !get("route")) {
+        clearPicked();
+        var st = form.querySelector(".vf-status");
+        st.textContent = "Please choose a full street address (with a house number)."; st.className = "vf-status is-error";
+        return;
+      }
+      input.value = place.formattedAddress.replace(/, USA$/, "");
+      f.street.value = street; f.city.value = get("locality") || get("sublocality") || get("postal_town");
+      f.state.value = get("administrative_area_level_1", true); f.zip.value = get("postal_code");
+      f.lat.value = place.location.lat(); f.lng.value = place.location.lng(); f.place_id.value = place.id;
+      f.address_verified.value = "yes"; input.classList.add("is-verified");
+      var st2 = form.querySelector(".vf-status"); if (st2.classList.contains("is-error")) { st2.textContent = ""; st2.className = "vf-status"; }
+    }).catch(function () { clearPicked(); });
+  }
+  function start() {
+    input.addEventListener("input", function () { clearPicked(); clearTimeout(timer); timer = setTimeout(fetchSugs, 200); });
+    input.addEventListener("keydown", function (e) {
+      if (list.hidden || !items.length) return;
+      if (e.key === "ArrowDown") { e.preventDefault(); highlight((active + 1) % items.length); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); highlight((active - 1 + items.length) % items.length); }
+      else if (e.key === "Enter") { e.preventDefault(); pick(active < 0 ? 0 : active); }
+      else if (e.key === "Escape") { close(); }
+      if (active >= 0) input.setAttribute("aria-activedescendant", "vf-opt-" + active);
+    });
+    input.addEventListener("blur", function () { setTimeout(close, 150); });
+    window.vfAddressReady = true;
+  }
+  /* Google's official dynamic loader */
+  (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})({key: KEY, v: "weekly"});
+  /* If Google can't load (bad key, blocked), the form still works with a typed address. */
+  window.gm_authFailure = function () { window.vfAddressReady = false; close(); };
+  google.maps.importLibrary("places").then(function (lib) { places = lib; start(); })
+    .catch(function () { window.vfAddressReady = false; });
 })();
 </script>
 </body>

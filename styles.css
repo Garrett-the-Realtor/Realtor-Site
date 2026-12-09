@@ -286,3 +286,13 @@ section[id]{scroll-margin-top:84px}
   .valuation-form{padding:22px 18px 16px}
   .vf-fields{grid-template-columns:1fr}
 }
+/* Address autocomplete */
+.vf-addr{position:relative;display:flex;flex-direction:column}
+.vf-addr > label{font-family:var(--head);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--deep)}
+.vf-addr input.is-verified{border-color:#2e7d32;background:#f4fbf4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232e7d32' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") no-repeat right 12px center/18px;padding-right:38px}
+.vf-suggest{position:absolute;left:0;right:0;top:100%;z-index:20;margin:4px 0 0;padding:4px 0;list-style:none;background:#fff;
+  border:1px solid var(--grey);border-radius:6px;box-shadow:0 10px 24px rgba(0,0,0,.18);text-align:left;max-height:320px;overflow:auto}
+.vf-suggest li{padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;color:var(--ink);font-size:.95rem}
+.vf-suggest li span{font-size:.8rem;color:#666}
+.vf-suggest li.is-active,.vf-suggest li:hover{background:#e9f7fd}
+.vf-suggest li.vf-credit{cursor:default;font-size:.7rem;color:#888;text-align:right;padding:4px 12px;background:none}
