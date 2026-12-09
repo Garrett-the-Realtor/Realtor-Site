@@ -341,7 +341,7 @@
       input: q, sessionToken: token, includedRegionCodes: ["us"],
       locationBias: { center: { lat: 28.2, lng: -80.6 }, radius: 50000 }
     }).then(function (r) { if (mine === seq) render(r.suggestions.filter(function (s) { return s.placePrediction; })); })
-      .catch(function () { close(); });
+      .catch(function () { close(); window.vfAddressReady = false; /* Google refused: accept a typed address */ });
   }
   function pick(i) {
     var pred = items[i] && items[i].placePrediction; if (!pred) return;
