@@ -296,3 +296,26 @@ section[id]{scroll-margin-top:84px}
 .vf-suggest li span{font-size:.8rem;color:#666}
 .vf-suggest li.is-active,.vf-suggest li:hover{background:#e9f7fd}
 .vf-suggest li.vf-credit{cursor:default;font-size:.7rem;color:#888;text-align:right;padding:4px 12px;background:none}
+/* Buyer / Seller switch */
+.vf-toggle{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 20px;background:#eef3f6;border-radius:8px}
+.vf-tab{font-family:var(--head);font-weight:600;font-size:.9rem;padding:10px 12px;border:0;border-radius:6px;background:transparent;color:var(--deep);cursor:pointer}
+.vf-tab.is-active{background:var(--deep);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.vf-tab:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.valuation-form[data-mode="seller"] .vf-buyer-only,.valuation-form[data-mode="buyer"] .vf-seller-only{display:none}
+.vf-opt{text-transform:none;letter-spacing:0;font-weight:400;color:#777}
+/* Cities multi-select */
+.vf-cities{position:relative;display:flex;flex-direction:column}
+.vf-label{font-family:var(--head);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--deep)}
+.vf-cities-btn{margin-top:6px;padding:12px 38px 12px 12px;font:inherit;font-size:1rem;text-align:left;color:#777;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23555' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 10px center/20px;
+  border:1px solid var(--grey);border-radius:4px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vf-cities-btn.has-value{color:var(--ink)}
+.vf-cities-btn:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.vf-cities-panel{position:absolute;left:0;right:0;top:100%;z-index:20;margin-top:4px;background:#fff;border:1px solid var(--grey);border-radius:6px;
+  box-shadow:0 10px 24px rgba(0,0,0,.18);padding:8px;text-align:left}
+.vf-cities-panel ul{list-style:none;margin:6px 0 0;padding:6px 0 0;border-top:1px solid #eee;max-height:240px;overflow:auto;display:grid;grid-template-columns:1fr 1fr}
+.vf-cities-panel label{display:flex;align-items:center;gap:8px;padding:7px 6px;font-size:.92rem;color:var(--ink);cursor:pointer;border-radius:4px;text-transform:none;letter-spacing:0;font-weight:400;font-family:var(--body)}
+.vf-cities-panel label:hover{background:#e9f7fd}
+.vf-cities-panel input{width:16px;height:16px;margin:0;accent-color:var(--deep)}
+.vf-any{font-weight:600 !important}
+.vf-cities-done{display:block;width:100%;margin-top:8px;padding:9px;border:0;border-radius:4px;background:var(--deep);color:#fff;font-family:var(--head);font-weight:600;cursor:pointer}
+@media (max-width:480px){.vf-cities-panel ul{grid-template-columns:1fr}}

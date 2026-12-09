@@ -34,7 +34,7 @@
 <meta name="geo.region" content="US-FL">
 <meta name="geo.placename" content="Brevard County, Florida">
 
-<link rel="stylesheet" href="/styles.css?v=22">
+<link rel="stylesheet" href="/styles.css?v=23">
 
 <!-- Structured data. TODO: replace telephone, email and address with real values. -->
 <script type="application/ld+json">
@@ -100,16 +100,60 @@
       <p class="eyebrow">The Brand Locals Use &amp; Trust</p>
       <h1>Find Your Place on the Space Coast</h1>
       <p class="sub">Garrett Smith, REALTOR&reg; &middot; Blue Marlin Real Estate</p>
-      <form class="valuation-form" id="valuation" novalidate>
+      <form class="valuation-form" id="valuation" novalidate data-mode="seller">
+        <div class="vf-toggle" role="tablist" aria-label="I am a">
+          <button type="button" role="tab" class="vf-tab is-active" data-mode="seller" aria-selected="true">I&rsquo;m Selling</button>
+          <button type="button" role="tab" class="vf-tab" data-mode="buyer" aria-selected="false">I&rsquo;m Buying</button>
+        </div>
+        <input type="hidden" name="lead_type" value="seller">
         <div class="vf-head">
-          <h2>What&rsquo;s Your Home Worth?</h2>
-          <p>Get a free, personalized home valuation from Garrett within 24 hours.</p>
+          <h2 class="vf-seller-only">What&rsquo;s Your Home Worth?</h2>
+          <p class="vf-seller-only">Get a free, personalized home valuation from Garrett within 24 hours.</p>
+          <h2 class="vf-buyer-only">Find Your Space Coast Home</h2>
+          <p class="vf-buyer-only">Tell Garrett where you&rsquo;re looking and he&rsquo;ll reach out with homes that fit.</p>
         </div>
         <div class="vf-fields">
           <label>First Name <input type="text" name="first_name" autocomplete="given-name" required></label>
           <label>Last Name <input type="text" name="last_name" autocomplete="family-name" required></label>
           <label class="vf-wide">Email Address <input type="email" name="email" autocomplete="email" required></label>
-          <div class="vf-wide vf-addr">
+          <label class="vf-wide vf-buyer-only">Phone Number <span class="vf-opt">(optional)</span> <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="(321) 555-0123" disabled></label>
+          <div class="vf-wide vf-buyer-only vf-cities">
+            <span class="vf-label" id="vf-cities-label">Cities of Interest</span>
+            <button type="button" class="vf-cities-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="vf-cities-label">Select one or more cities</button>
+            <div class="vf-cities-panel" hidden>
+              <label class="vf-any"><input type="checkbox" value="Anywhere in Brevard"> Anywhere in Brevard County</label>
+              <ul>
+                <li><label><input type="checkbox" value="Barefoot Bay"> Barefoot Bay</label></li>
+                <li><label><input type="checkbox" value="Cape Canaveral"> Cape Canaveral</label></li>
+                <li><label><input type="checkbox" value="Cocoa"> Cocoa</label></li>
+                <li><label><input type="checkbox" value="Cocoa Beach"> Cocoa Beach</label></li>
+                <li><label><input type="checkbox" value="Grant-Valkaria"> Grant-Valkaria</label></li>
+                <li><label><input type="checkbox" value="Indialantic"> Indialantic</label></li>
+                <li><label><input type="checkbox" value="Indian Harbour Beach"> Indian Harbour Beach</label></li>
+                <li><label><input type="checkbox" value="Malabar"> Malabar</label></li>
+                <li><label><input type="checkbox" value="Melbourne"> Melbourne</label></li>
+                <li><label><input type="checkbox" value="Melbourne Beach"> Melbourne Beach</label></li>
+                <li><label><input type="checkbox" value="Melbourne Village"> Melbourne Village</label></li>
+                <li><label><input type="checkbox" value="Merritt Island"> Merritt Island</label></li>
+                <li><label><input type="checkbox" value="Micco"> Micco</label></li>
+                <li><label><input type="checkbox" value="Mims"> Mims</label></li>
+                <li><label><input type="checkbox" value="Palm Bay"> Palm Bay</label></li>
+                <li><label><input type="checkbox" value="Palm Shores"> Palm Shores</label></li>
+                <li><label><input type="checkbox" value="Port St. John"> Port St. John</label></li>
+                <li><label><input type="checkbox" value="Rockledge"> Rockledge</label></li>
+                <li><label><input type="checkbox" value="Satellite Beach"> Satellite Beach</label></li>
+                <li><label><input type="checkbox" value="Sharpes"> Sharpes</label></li>
+                <li><label><input type="checkbox" value="South Patrick Shores"> South Patrick Shores</label></li>
+                <li><label><input type="checkbox" value="Suntree"> Suntree</label></li>
+                <li><label><input type="checkbox" value="Titusville"> Titusville</label></li>
+                <li><label><input type="checkbox" value="Viera"> Viera</label></li>
+                <li><label><input type="checkbox" value="West Melbourne"> West Melbourne</label></li>
+              </ul>
+              <button type="button" class="vf-cities-done">Done</button>
+            </div>
+            <input type="hidden" name="cities" disabled>
+          </div>
+          <div class="vf-wide vf-addr vf-seller-only">
             <label for="vf-address">Home Address</label>
             <input type="text" id="vf-address" name="address" autocomplete="off" placeholder="Start typing your address" required
               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="vf-suggest">
@@ -118,7 +162,7 @@
             <input type="hidden" name="zip"><input type="hidden" name="lat"><input type="hidden" name="lng">
             <input type="hidden" name="place_id"><input type="hidden" name="address_verified" value="no">
           </div>
-          <label class="vf-wide">Home Condition
+          <label class="vf-wide vf-seller-only">Home Condition
             <select name="condition" required>
               <option value="" selected disabled>Select condition</option>
               <option>Outdated</option>
@@ -130,7 +174,8 @@
         </div>
         <button type="submit" class="btn vf-submit">Get My Home Value</button>
         <p class="vf-status" role="status" aria-live="polite"></p>
-        <p class="vf-fine">By submitting, you agree to be contacted by Garrett Smith about your home&rsquo;s value.</p>
+        <p class="vf-fine vf-seller-only">By submitting, you agree to be contacted by Garrett Smith about your home&rsquo;s value.</p>
+        <p class="vf-fine vf-buyer-only">By submitting, you agree to be contacted by Garrett Smith about buying a home.</p>
       </form>
     </div>
   </section>
@@ -265,19 +310,61 @@
   var HOOK = "https://hooks.zapier.com/hooks/catch/29761017/CAfN4Sjg3E9q8YgKC/";
   var status = form.querySelector(".vf-status");
   var btn = form.querySelector(".vf-submit");
+  var LABEL = { seller: "Get My Home Value", buyer: "Start My Home Search" };
+  function setStatus(msg, isErr) { status.textContent = msg; status.className = "vf-status" + (isErr ? " is-error" : ""); }
+
+  /* Buyer / Seller switch: inputs in the hidden half are disabled so they are not sent */
+  function setMode(mode) {
+    form.dataset.mode = mode;
+    form.elements.lead_type.value = mode;
+    form.querySelectorAll(".vf-tab").forEach(function (t) {
+      var on = t.dataset.mode === mode; t.classList.toggle("is-active", on); t.setAttribute("aria-selected", on);
+    });
+    form.querySelectorAll(".vf-seller-only input, .vf-seller-only select").forEach(function (el) { el.disabled = mode !== "seller"; });
+    form.querySelectorAll(".vf-buyer-only input").forEach(function (el) { el.disabled = mode !== "buyer"; });
+    btn.textContent = LABEL[mode]; setStatus("", false); closeCities();
+  }
+  form.querySelectorAll(".vf-tab").forEach(function (t) { t.addEventListener("click", function () { setMode(t.dataset.mode); }); });
+
+  /* Cities multi-select */
+  var cbtn = form.querySelector(".vf-cities-btn"), panel = form.querySelector(".vf-cities-panel");
+  var any = panel.querySelector(".vf-any input"), boxes = panel.querySelectorAll("ul input");
+  function picked() {
+    if (any.checked) return ["Anywhere in Brevard"];
+    return Array.prototype.filter.call(boxes, function (b) { return b.checked; }).map(function (b) { return b.value; });
+  }
+  function refresh() {
+    var p = picked();
+    form.elements.cities.value = p.join("; ");
+    cbtn.textContent = !p.length ? "Select one or more cities" : p.length <= 3 ? p.join(", ") : p.slice(0, 2).join(", ") + " + " + (p.length - 2) + " more";
+    cbtn.classList.toggle("has-value", p.length > 0);
+  }
+  function closeCities() { panel.hidden = true; cbtn.setAttribute("aria-expanded", "false"); }
+  cbtn.addEventListener("click", function () { panel.hidden = !panel.hidden; cbtn.setAttribute("aria-expanded", !panel.hidden); });
+  panel.querySelector(".vf-cities-done").addEventListener("click", function () { closeCities(); cbtn.focus(); });
+  any.addEventListener("change", function () { if (any.checked) boxes.forEach(function (b) { b.checked = false; }); refresh(); });
+  boxes.forEach(function (b) { b.addEventListener("change", function () { if (b.checked) any.checked = false; refresh(); }); });
+  document.addEventListener("click", function (e) { if (!panel.hidden && !e.target.closest(".vf-cities")) closeCities(); });
+  panel.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeCities(); cbtn.focus(); } });
+
+  setMode("seller");
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    status.className = "vf-status";
+    var mode = form.dataset.mode;
+    if (mode === "buyer") refresh();
     var data = new FormData(form);
-    var missing = ["first_name", "last_name", "email", "address", "condition"].filter(function (k) {
-      return !String(data.get(k) || "").trim();
-    });
+    var need = mode === "buyer" ? ["first_name", "last_name", "email"] : ["first_name", "last_name", "email", "address", "condition"];
+    var missing = need.filter(function (k) { return !String(data.get(k) || "").trim(); });
     var email = String(data.get("email") || "").trim();
-    if (missing.length) { status.textContent = "Please fill in every field."; status.className += " is-error"; return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { status.textContent = "Please enter a valid email address."; status.className += " is-error"; return; }
-    if (window.vfAddressReady && form.elements.address_verified.value !== "yes") {
-      status.textContent = "Please choose your address from the dropdown list."; status.className += " is-error";
-      form.elements.address.focus(); return;
+    if (missing.length) { setStatus("Please fill in every required field.", true); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setStatus("Please enter a valid email address.", true); return; }
+    if (mode === "buyer") {
+      var digits = String(data.get("phone") || "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+      if (digits && digits.length !== 10) { setStatus("Please enter a 10-digit phone number, or leave it blank.", true); return; }
+      if (!String(data.get("cities") || "").trim()) { setStatus("Please choose at least one city.", true); cbtn.focus(); return; }
+    } else if (window.vfAddressReady && form.elements.address_verified.value !== "yes") {
+      setStatus("Please choose your address from the dropdown list.", true); form.elements.address.focus(); return;
     }
     var body = new URLSearchParams();
     data.forEach(function (v, k) { body.append(k, String(v).trim()); });
@@ -287,15 +374,17 @@
       .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
       .then(function (j) {
         if (!j || j.status !== "success") throw new Error("not accepted");
-        var first = String(data.get("first_name")).trim();
-        form.innerHTML = '<div class="vf-done"><h2>Thank you, ' + first.replace(/[<>&"]/g, "") +
-          '!</h2><p>Garrett will email your personalized home valuation within 24 hours.</p>' +
+        var first = String(data.get("first_name")).trim().replace(/[<>&"]/g, "");
+        var msg = mode === "buyer"
+          ? "<p>Garrett will reach out within 24 hours to talk about homes in the areas you picked.</p>"
+          : "<p>Garrett will email your personalized home valuation within 24 hours.</p>";
+        form.innerHTML = '<div class="vf-done"><h2>Thank you, ' + first + "!</h2>" + msg +
           '<p>Questions sooner? Call or text <a href="tel:+13214974898">321.497.4898</a>.</p></div>';
       })
       .catch(function () {
-        btn.disabled = false; btn.textContent = "Get My Home Value";
+        btn.disabled = false; btn.textContent = LABEL[mode];
         status.innerHTML = 'Something went wrong. Please call or text <a href="tel:+13214974898">321.497.4898</a>.';
-        status.className += " is-error";
+        status.className = "vf-status is-error";
       });
   });
 })();
