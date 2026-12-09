@@ -335,7 +335,7 @@
   }
   function fetchSugs() {
     var q = input.value.trim(), mine = ++seq;
-    if (q.length < 3) { close(); return; }
+    if (q.length < 5) { close(); return; }
     if (!token) token = new places.AutocompleteSessionToken();
     places.AutocompleteSuggestion.fetchAutocompleteSuggestions({
       input: q, sessionToken: token, includedRegionCodes: ["us"],
@@ -368,7 +368,7 @@
     }).catch(function () { clearPicked(); });
   }
   function start() {
-    input.addEventListener("input", function () { clearPicked(); clearTimeout(timer); timer = setTimeout(fetchSugs, 200); });
+    input.addEventListener("input", function () { clearPicked(); clearTimeout(timer); timer = setTimeout(fetchSugs, 400); });
     input.addEventListener("keydown", function (e) {
       if (list.hidden || !items.length) return;
       if (e.key === "ArrowDown") { e.preventDefault(); highlight((active + 1) % items.length); }
