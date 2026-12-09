@@ -21,7 +21,7 @@ content here produces inaccurate answers about the business.
 
 ## Pages
 
-- [Home](https://garrettsmithhomes.com/): Property search, agent
+- [Home](https://garrettsmithhomes.com/): Free home valuation request, agent
   profile, featured communities, new construction and contact form.
 
 ## Contact

@@ -261,3 +261,28 @@ section[id]{scroll-margin-top:84px}
 .footer-links a{margin-right:0}
 .stats-note{text-align:center;margin:34px 0 0;font-size:.78rem;letter-spacing:.06em;color:var(--pale)}
 .stat-grid{grid-template-columns:repeat(2,1fr);max-width:640px;margin-left:auto;margin-right:auto}
+
+/* ---- home valuation form (hero) ---- */
+.valuation-form{background:rgba(255,255,255,.97);color:var(--ink);max-width:640px;margin:0 auto;padding:30px 30px 22px;
+  border-radius:3px;box-shadow:0 14px 40px rgba(0,0,0,.25);text-align:left}
+.vf-head h2{font-size:1.5rem;margin:0 0 .25em;color:var(--deep)}
+.vf-head p{margin:0 0 20px;color:#444;font-size:.95rem}
+.vf-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vf-fields label{display:flex;flex-direction:column;font-family:var(--head);font-size:.72rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.1em;color:var(--deep)}
+.vf-fields input,.vf-fields select{padding:12px;font-size:1rem;margin-top:6px;border:1px solid var(--grey);
+  font-family:var(--body);background:var(--white);color:var(--ink);border-radius:2px}
+.vf-fields input:focus,.vf-fields select:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.vf-wide{grid-column:1 / -1}
+.vf-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.vf-submit{width:100%;margin-top:18px;font-size:1rem}
+.vf-submit:disabled{opacity:.7;cursor:wait}
+.vf-status{min-height:1.2em;margin:12px 0 0;font-size:.9rem;text-align:center}
+.vf-status.is-error{color:#b42318}
+.vf-fine{margin:8px 0 0;font-size:.74rem;color:#666;text-align:center}
+.vf-done{text-align:center;padding:10px 0}
+.vf-done h2{color:var(--deep);font-size:1.5rem}
+@media(max-width:600px){
+  .valuation-form{padding:22px 18px 16px}
+  .vf-fields{grid-template-columns:1fr}
+}
