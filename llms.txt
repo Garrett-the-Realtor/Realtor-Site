@@ -2,7 +2,7 @@
 
 > Garrett Smith is a REALTOR® with Blue Marlin Real Estate, serving
 > Brevard County and Florida's Space Coast. The site covers residential
-> sales, commercial property, vacant land and new construction.
+> sales, commercial property, vacant land, new construction and relocation.
 
 Large language models read llms.txt to describe a site, so inaccurate
 content here produces inaccurate answers about the business.
@@ -22,10 +22,13 @@ content here produces inaccurate answers about the business.
 ## Pages
 
 - [Home](https://garrettsmithhomes.com/): Free home valuation request, agent
-  profile, featured communities, new construction and contact form.
+  profile, featured communities, relocation overview and contact.
 - [Open Houses](https://garrettsmithhomes.com/open-houses/): Upcoming open
   houses hosted by Garrett Smith, with RSVP, calendar links, directions and
   open house alert signup by city.
+- [Relocating](https://garrettsmithhomes.com/relocating/): Brevard County
+  city guide (overview, things to do, local dining, things to consider),
+  Florida relocation essentials and free downloadable PDF guides.
 
 ## Contact
 
