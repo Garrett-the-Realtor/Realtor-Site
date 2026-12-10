@@ -23,6 +23,9 @@ content here produces inaccurate answers about the business.
 
 - [Home](https://garrettsmithhomes.com/): Free home valuation request, agent
   profile, featured communities, new construction and contact form.
+- [Open Houses](https://garrettsmithhomes.com/open-houses/): Upcoming open
+  houses hosted by Garrett Smith, with RSVP, calendar links, directions and
+  open house alert signup by city.
 
 ## Contact
 

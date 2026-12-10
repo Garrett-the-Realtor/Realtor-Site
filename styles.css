@@ -326,3 +326,93 @@ section[id]{scroll-margin-top:84px}
 /* Cities checklist opens inside the form (not floating) so no row is ever cut off */
 .vf-cities-panel{position:static;margin-top:6px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
 .vf-cities-panel ul{max-height:none;overflow:visible}
+
+/* ================= Open Houses ================= */
+.hero-short{min-height:0}
+.hero-short .hero-content{padding:150px 24px 70px}
+.main-nav a[aria-current="page"]{color:var(--cyan)}
+.oh-section{background:var(--offwhite)}
+.oh-title{text-align:center;margin-bottom:34px}
+.oh-preview-note{max-width:720px;margin:-14px auto 24px;padding:10px 14px;background:#fff4d6;border:1px solid #f0d58a;border-radius:6px;text-align:center;font-size:.9rem}
+.oh-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:28px;align-items:start}
+.oh-card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.08);display:flex;flex-direction:column}
+.oh-photo{position:relative;aspect-ratio:3/2;background:linear-gradient(145deg,var(--ink),var(--deep) 55%,var(--teal))}
+.oh-photo > img{width:100%;height:100%;object-fit:cover;display:block}
+.oh-photo-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.oh-photo-ph img{width:62%;opacity:.22}
+.oh-date{position:absolute;top:14px;left:14px;background:#fff;border-radius:6px;padding:6px 12px;text-align:center;line-height:1.1;
+  box-shadow:0 3px 10px rgba(0,0,0,.18);font-family:var(--head);color:var(--deep)}
+.oh-date span{display:block;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.oh-date strong{display:block;font-size:1.6rem;color:var(--ink)}
+.oh-sample{position:absolute;top:14px;right:14px;background:#f0b429;color:#000;font-family:var(--head);font-weight:700;font-size:.72rem;
+  letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:4px}
+.oh-body{padding:22px 24px 24px}
+.oh-price{font-family:var(--head);font-weight:700;font-size:1.5rem;color:var(--deep);margin:0 0 2px}
+.oh-street{font-size:1.15rem;margin:0}
+.oh-city{margin:0 0 6px;color:#555}
+.oh-specs{margin:0 0 12px;font-size:.92rem;color:#333}
+.oh-when{margin:0 0 12px;padding:10px 12px;background:#eef6f9;border-left:3px solid var(--cyan);font-size:.95rem;line-height:1.45}
+.oh-blurb{font-size:.95rem;color:#333;margin:0 0 16px}
+.oh-actions{display:flex;flex-wrap:wrap;gap:8px}
+.oh-actions .btn{padding:10px 16px;font-size:.82rem}
+.oh-cal{position:relative}
+.oh-cal-menu{position:absolute;z-index:15;top:calc(100% + 6px);left:0;min-width:190px;background:#fff;border:1px solid var(--grey);border-radius:6px;
+  box-shadow:0 10px 24px rgba(0,0,0,.16);padding:6px;display:flex;flex-direction:column}
+.oh-cal-menu[hidden]{display:none}
+.oh-cal-menu a,.oh-cal-menu button{display:block;text-align:left;padding:9px 10px;border:0;background:none;font:inherit;font-size:.92rem;color:var(--ink);cursor:pointer;border-radius:4px;text-decoration:none}
+.oh-cal-menu a:hover,.oh-cal-menu button:hover{background:#e9f7fd}
+.oh-rsvp{margin-top:18px;padding-top:18px;border-top:1px solid var(--grey)}
+.oh-rsvp-title{font-family:var(--head);font-weight:600;color:var(--deep);margin:0 0 12px}
+.oh-btn-full{width:100%;margin-top:16px;font-size:1rem}
+.oh-host{margin:16px 0 0;font-size:.82rem;color:#555;background:#fff4d6;padding:8px 10px;border-radius:4px}
+.oh-empty{max-width:640px;margin:0 auto;text-align:center;background:#fff;padding:36px 28px;border-radius:8px;box-shadow:0 6px 22px rgba(0,0,0,.06)}
+.oh-empty h3{color:var(--deep)}
+.oh-empty p{margin:0;color:#444}
+.oh-alerts{max-width:680px;margin:0 auto;background:#fff;border:1px solid var(--grey);border-radius:8px;padding:34px 32px 24px}
+.oh-alerts h2{text-align:center;margin-bottom:6px}
+.oh-alerts > p{text-align:center;color:#444;margin:0 0 22px}
+.oh-cities{border:0;padding:0;margin:0}
+.oh-cities legend,.signin-q legend{font-family:var(--head);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--deep);padding:0;margin-bottom:8px}
+.vf-fields .oh-cities label,.vf-fields .signin-q label{flex-direction:row;align-items:center;gap:8px;font-family:var(--body);font-size:.93rem;
+  font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink);padding:6px 4px;cursor:pointer}
+.vf-fields .oh-cities input,.vf-fields .signin-q input{flex:none;width:17px;height:17px;margin:0;padding:0;accent-color:var(--deep)}
+.vf-fields .oh-cities .oh-any{font-weight:600;border-bottom:1px solid #eee;padding-bottom:10px;margin-bottom:4px}
+.oh-city-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 10px}
+@media (max-width:640px){.oh-city-grid{grid-template-columns:1fr 1fr}.oh-list{grid-template-columns:1fr}.oh-alerts{padding:26px 18px 18px}}
+
+/* Door sign-in (phone or tablet) */
+.page-signin{background:linear-gradient(145deg,var(--ink) 0%,var(--deep) 45%,var(--teal) 100%);min-height:100vh}
+.signin-main{padding:28px 16px 40px;display:flex;justify-content:center}
+.signin-card{width:100%;max-width:560px;background:#fff;border-radius:10px;padding:28px 28px 22px;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.signin-logo{display:block;width:150px;margin:0 auto 18px}
+.signin-card .eyebrow{text-align:center;color:var(--cyan);margin-bottom:4px}
+.signin-card h1{text-align:center;font-size:1.7rem;margin:0 0 4px;color:var(--deep)}
+.signin-house{text-align:center;color:#444;margin:0 0 22px;font-weight:500}
+.signin-hint{margin:-6px 0 0;font-size:.82rem;color:#666}
+.signin-q{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+.signin-q legend{width:100%}
+.vf-fields .signin-q label{font-size:1rem;padding:8px 6px}
+.vf-fields .signin-q input{width:20px;height:20px}
+.signin-done{padding:30px 0 6px}
+.signin-done h2{font-size:1.8rem}
+
+/* Printable door sign */
+.page-sign{background:#e9eef0}
+.sign-tools{max-width:8.5in;margin:20px auto 0;display:flex;align-items:center;gap:14px;padding:0 16px;color:#444;font-size:.9rem}
+.sign-page{background:#fff;width:8.5in;max-width:100%;min-height:11in;margin:16px auto 40px;padding:.7in .6in;box-sizing:border-box;text-align:center;
+  box-shadow:0 8px 30px rgba(0,0,0,.15);display:flex;flex-direction:column;align-items:center}
+.sign-logo{width:2.6in;margin-bottom:.35in}
+.sign-eyebrow{font-family:var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);font-size:1.05rem;margin:0}
+.sign-title{font-family:var(--head);font-size:3.2rem;margin:.05in 0 .05in;color:var(--ink)}
+.sign-sub{font-size:1.25rem;color:#333;margin:0 0 .3in}
+.sign-qr{padding:14px;border:3px solid var(--deep);border-radius:12px;line-height:0}
+.sign-qr img,.sign-qr canvas{width:3.6in !important;height:3.6in !important}
+.sign-house{font-family:var(--head);font-weight:600;font-size:1.3rem;margin:.3in 0 .05in}
+.sign-url{color:#555;font-size:.95rem;margin:0}
+.sign-agent{margin-top:auto;padding-top:.3in;border-top:2px solid var(--grey);width:100%;display:flex;flex-direction:column;gap:2px;font-size:1.05rem}
+@media print{
+  @page{size:letter;margin:0}
+  .no-print{display:none !important}
+  .page-sign{background:#fff}
+  .sign-page{box-shadow:none;margin:0;width:8.5in;height:11in;min-height:0}
+}

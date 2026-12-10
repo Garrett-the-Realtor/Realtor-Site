@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open House Sign-In | Garrett Smith, REALTOR®</title>
+<meta name="description" content="Sign in to the open house.">
+<meta name="theme-color" content="#076789">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&family=Anton&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/styles.css?v=25">
+</head>
+<body class="page-signin">
+<main class="signin-main">
+  <div class="signin-card">
+    <img class="signin-logo" src="/assets/logo-black.png" alt="Blue Marlin Real Estate">
+    <div id="signin-body">
+      <p class="eyebrow">Welcome</p>
+      <h1>Open House Sign-In</h1>
+      <p class="signin-house" id="signin-house"></p>
+      <form id="signin-form" novalidate>
+        <div class="vf-fields">
+          <label>First Name <input type="text" name="first_name" autocomplete="given-name" required></label>
+          <label>Last Name <input type="text" name="last_name" autocomplete="family-name" required></label>
+          <label class="vf-wide">Email Address <input type="email" name="email" autocomplete="email" inputmode="email"></label>
+          <label class="vf-wide">Phone Number <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="(321) 555-0123"></label>
+          <p class="vf-wide signin-hint">Email or phone is required so Garrett can follow up.</p>
+          <fieldset class="vf-wide signin-q">
+            <legend>Are you working with a real estate agent?</legend>
+            <label><input type="radio" name="has_agent" value="No"> No</label>
+            <label><input type="radio" name="has_agent" value="Yes"> Yes</label>
+          </fieldset>
+          <label class="vf-wide signin-agent" hidden>Agent&rsquo;s Name <span class="vf-opt">(optional)</span> <input type="text" name="agent_name" autocomplete="off"></label>
+          <fieldset class="vf-wide signin-q">
+            <legend>Do you have a home to sell?</legend>
+            <label><input type="radio" name="selling" value="No"> No</label>
+            <label><input type="radio" name="selling" value="Yes"> Yes</label>
+            <label><input type="radio" name="selling" value="Maybe"> Maybe</label>
+          </fieldset>
+          <div class="vf-hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+        </div>
+        <button type="submit" class="btn oh-btn-full">Sign In</button>
+        <p class="vf-status" role="status" aria-live="polite"></p>
+        <p class="vf-fine">By signing in, you agree to be contacted by Garrett Smith about this and other homes.</p>
+      </form>
+    </div>
+  </div>
+</main>
+<script src="/open-houses/data.js?v=1"></script>
+<script src="/open-houses/oh.js?v=1"></script>
+<script src="/open-houses/signin.js?v=1"></script>
+</body>
+</html>

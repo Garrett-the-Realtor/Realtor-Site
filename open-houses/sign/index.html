@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open House Door Sign | Garrett Smith</title>
+<meta name="description" content="Printable open house sign-in sign.">
+<meta name="theme-color" content="#076789">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&family=Anton&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="/styles.css?v=25">
+</head>
+<body class="page-sign">
+<div class="sign-tools no-print">
+  <button type="button" class="btn" onclick="window.print()">Print This Sign</button>
+  <span>Prints on one letter-size page.</span>
+</div>
+<main class="sign-page" id="sign-page">
+  <img class="sign-logo" src="/assets/logo-black.png" alt="Blue Marlin Real Estate">
+  <p class="sign-eyebrow">Welcome to the Open House</p>
+  <h1 class="sign-title">Please Sign In</h1>
+  <p class="sign-sub">Scan with your phone camera</p>
+  <div class="sign-qr" id="sign-qr" role="img" aria-label="QR code for the sign-in page"></div>
+  <p class="sign-house" id="sign-house"></p>
+  <p class="sign-url" id="sign-url"></p>
+  <div class="sign-agent">
+    <strong>Garrett Smith, REALTOR&reg;</strong>
+    <span>Blue Marlin Real Estate &middot; 321.497.4898</span>
+  </div>
+</main>
+<script src="/open-houses/data.js?v=1"></script>
+<script src="/open-houses/oh.js?v=1"></script>
+<script>
+(function () {
+  var o = OH.find(OH.param("id"));
+  var page = document.getElementById("sign-page");
+  if (!o) { page.innerHTML = "<h1 class=\"sign-title\">Open house not found</h1><p>Check the link and try again.</p>"; return; }
+  var url = OH.signInUrl(o);
+  document.getElementById("sign-house").textContent = OH.address(o);
+  document.getElementById("sign-url").textContent = url.replace(/^https?:\/\//, "");
+  var box = document.getElementById("sign-qr");
+  if (window.QRCode) {
+    new QRCode(box, { text: url, width: 360, height: 360, colorDark: "#000000", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+  } else {
+    box.innerHTML = "<p>QR code could not load. Visitors can type the address below.</p>";
+  }
+})();
+</script>
+</body>
+</html>
