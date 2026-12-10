@@ -1,366 +1,1534 @@
 [
-  {
-    "id": "titusville",
-    "name": "Titusville",
-    "region": "North Brevard",
-    "side": "Mainland",
-    "buy": "Titusville",
-    "tagline": "Front-row seat to the launch pads",
-    "overview": "Titusville sits on the Indian River directly across from Kennedy Space Center, so it has some of the best launch views anywhere. It has a historic downtown, a strong space heritage and easy access to wild, undeveloped nature to the east.",
-    "highlights": [
-      "Space View Park and the U.S. Space Walk of Fame, a riverfront park with space program monuments and a popular launch-viewing spot",
-      "American Space Museum downtown",
-      "Merritt Island National Wildlife Refuge and the 7-mile Black Point Wildlife Drive",
-      "Playalinda Beach in Canaveral National Seashore, the longest undeveloped beach on Florida's east coast",
-      "Chain of Lakes Park and Sand Point Park"
-    ],
-    "dining": ["Dixie Crossroads (seafood, famous for rock shrimp)", "Playalinda Brewing Company", "Loyd Have Mercy (soul food)", "Vine & Olive (Italian)"],
-    "entertainment": "Launch viewing from the river, the Titusville Playhouse, downtown breweries and wildlife tours on the lagoon.",
-    "consider": [
-      "Launch days bring crowds and traffic, and some launches are loud.",
-      "Titusville is not on the ocean. Playalinda Beach is a drive through the wildlife refuge, and its hours can change around launches.",
-      "Mainland homes often give you more space for the money than beachside homes."
-    ],
-    "link": "https://bluemarlinre.com/community/titusville/"
+ {
+  "id": "titusville",
+  "name": "Titusville",
+  "region": "North Brevard",
+  "side": "Mainland",
+  "buy": "Titusville",
+  "tagline": "Front-row seat to the launch pads",
+  "overview": "Titusville sits on the Indian River directly across from Kennedy Space Center, so it has some of the best launch views anywhere. It has a historic downtown, a strong space heritage and easy access to wild, undeveloped nature to the east.",
+  "highlights": [
+   "Space View Park and the U.S. Space Walk of Fame, a riverfront park with space program monuments and a popular launch-viewing spot",
+   "American Space Museum downtown",
+   "Merritt Island National Wildlife Refuge and the 7-mile Black Point Wildlife Drive",
+   "Playalinda Beach in Canaveral National Seashore, the longest undeveloped beach on Florida's east coast",
+   "Chain of Lakes Park and Sand Point Park"
+  ],
+  "dining": [
+   "Dixie Crossroads (seafood, famous for rock shrimp)",
+   "Playalinda Brewing Company",
+   "Loyd Have Mercy (soul food)",
+   "Vine & Olive (Italian)"
+  ],
+  "entertainment": "Launch viewing from the river, the Titusville Playhouse, downtown breweries and wildlife tours on the lagoon.",
+  "consider": [
+   "Launch days bring crowds and traffic, and some launches are loud.",
+   "Titusville is not on the ocean. Playalinda Beach is a drive through the wildlife refuge, and its hours can change around launches.",
+   "Mainland homes often give you more space for the money than beachside homes."
+  ],
+  "link": "https://bluemarlinre.com/community/titusville/",
+  "schools": {
+   "list": [
+    {
+     "name": "Apollo Elementary School",
+     "type": "Elementary",
+     "grade": "C",
+     "prior": "C",
+     "charter": false,
+     "id": "0061"
+    },
+    {
+     "name": "Coquina Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "0091"
+    },
+    {
+     "name": "Imperial Estates Elementary School",
+     "type": "Elementary",
+     "grade": "C",
+     "prior": "C",
+     "charter": false,
+     "id": "0151"
+    },
+    {
+     "name": "Oak Park Elementary School",
+     "type": "Elementary",
+     "grade": "B",
+     "prior": "B",
+     "charter": false,
+     "id": "0051"
+    },
+    {
+     "name": "South Lake Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "0122"
+    },
+    {
+     "name": "Andrew Jackson Middle School",
+     "type": "Middle",
+     "grade": "C",
+     "prior": "C",
+     "charter": false,
+     "id": "0141"
+    },
+    {
+     "name": "James Madison Middle School",
+     "type": "Middle",
+     "grade": "B",
+     "prior": "C",
+     "charter": false,
+     "id": "0052"
+    },
+    {
+     "name": "Astronaut High School",
+     "type": "High",
+     "grade": "C",
+     "prior": "C",
+     "charter": false,
+     "id": "0161"
+    },
+    {
+     "name": "Titusville High School",
+     "type": "High",
+     "grade": "B",
+     "prior": "B",
+     "charter": false,
+     "id": "0011"
+    },
+    {
+     "name": "Sculptor Charter School",
+     "type": "Combination",
+     "grade": "A",
+     "prior": "A",
+     "charter": true,
+     "id": "6508"
+    }
+   ],
+   "counts": {
+    "A": 3,
+    "B": 3,
+    "C": 4,
+    "D": 0,
+    "F": 0
+   },
+   "note": ""
   },
-  {
-    "id": "mims-port-st-john",
-    "name": "Mims and Port St. John",
-    "region": "North Brevard",
-    "side": "Mainland",
-    "buy": "Mims, Port St. John",
-    "tagline": "Room to spread out, close to the river",
-    "overview": "These quiet unincorporated communities sit between Titusville and Cocoa. Mims has a rural feel with larger lots, and Port St. John runs along the Indian River with river views and easy access to US 1 and I-95.",
-    "highlights": [
-      "Close to Merritt Island National Wildlife Refuge and Canaveral National Seashore",
-      "River views and launch views across the lagoon",
-      "Larger lots, room for boats, RVs and workshops"
-    ],
-    "dining": [],
-    "diningNote": "Dining here is mostly casual and local. Titusville and Cocoa are a short drive for more choices.",
-    "entertainment": "Fishing, boating, launch watching and nature trails. Titusville and Cocoa Village are close by for nights out.",
-    "consider": [
-      "Ask whether a home is on city water and sewer or a well and septic system.",
-      "Fewer shops and services nearby, so plan for some driving.",
-      "Check the flood zone on lower-lying lots near the river."
-    ],
-    "link": "https://bluemarlinre.com/community/mims/"
-  },
-  {
-    "id": "cocoa",
-    "name": "Cocoa",
-    "region": "Central Brevard",
-    "side": "Mainland",
-    "buy": "Cocoa",
-    "tagline": "Historic village charm on the Indian River",
-    "overview": "Cocoa is home to Historic Cocoa Village, a walkable district of shops, restaurants and a riverfront park. It mixes historic homes near the river with established neighborhoods and quick access to the Cocoa Beach causeway. Nearby Sharpes offers a quieter option to the north.",
-    "highlights": [
-      "Historic Cocoa Village shops and galleries",
-      "Cocoa Riverfront Park and its amphitheater concerts",
-      "Cocoa Village Playhouse"
-    ],
-    "dining": ["Ryan's Pizza & Pub (rooftop river views)", "Café Margaux (French and European)", "Thai Thai Cocoa Village", "Peacock Indian Kitchen", "Milpa Tacos y Tortillas"],
-    "entertainment": "Village street festivals, live music on weekends, community theater and riverfront events.",
-    "consider": [
-      "Older and historic homes may need a 4-point inspection to get insured.",
-      "Homes close to the river can be in a flood zone.",
-      "A short drive over the causeway to the beaches."
-    ],
-    "link": "https://bluemarlinre.com/community/cocoa/"
-  },
-  {
-    "id": "rockledge",
-    "name": "Rockledge",
-    "region": "Central Brevard",
-    "side": "Mainland",
-    "buy": "Rockledge",
-    "tagline": "Riverfront roots between Cocoa and Viera",
-    "overview": "Rockledge pairs scenic, older riverfront streets with newer subdivisions to the south and west. It sits between Cocoa and Viera, so shopping, schools and I-95 are close.",
-    "highlights": [
-      "Scenic drives and walks along the Indian River",
-      "Helen and Allan Cruickshank Sanctuary trails",
-      "Quick access to Viera shopping and the Brevard Zoo"
-    ],
-    "dining": ["River Rocks (waterfront seafood)", "Pineda Inn Bar & Grill", "Long Doggers"],
-    "entertainment": "Riverfront dining, nearby Cocoa Village events and Viera's shops and restaurants.",
-    "consider": [
-      "Older riverfront homes and newer subdivisions differ a lot in insurance cost, so get quotes early.",
-      "Newer neighborhoods may have HOA fees.",
-      "Check the flood zone near the river."
-    ],
-    "link": "https://bluemarlinre.com/community/rockledge-florida-real-estate/"
-  },
-  {
-    "id": "merritt-island",
-    "name": "Merritt Island",
-    "region": "Central Brevard",
-    "side": "Island",
-    "buy": "Merritt Island",
-    "tagline": "Boating life between two rivers",
-    "overview": "Merritt Island lies between the Indian River and the Banana River, with canals that give many homes water access. It is close to Kennedy Space Center and a quick causeway drive to the beaches and to Cocoa.",
-    "highlights": [
-      "Kennedy Space Center Visitor Complex",
-      "Merritt Island National Wildlife Refuge",
-      "Canal and river boating, fishing and paddling"
-    ],
-    "dining": ["Island Pancake House", "Causeway Diner", "Sunrise Diner (Greek, Italian and American)", "Brano's Italian Grill", "Hawksbill Bar and Grill"],
-    "entertainment": "Boating, fishing, launch viewing and wildlife, with Cocoa Beach and Cocoa Village minutes away.",
-    "consider": [
-      "Merritt Island is in Brevard's Zone A, which is ordered to evacuate first when a hurricane threatens.",
-      "Canal homes: have seawalls, docks and lifts inspected.",
-      "Flood insurance is often required for waterfront homes with a mortgage."
-    ],
-    "link": "https://bluemarlinre.com/community/merritt-island/"
-  },
-  {
-    "id": "cape-canaveral",
-    "name": "Cape Canaveral",
-    "region": "Barrier Island",
-    "side": "Beachside",
-    "buy": "Cape Canaveral",
-    "tagline": "Cruise port, seafood and the beach",
-    "overview": "Cape Canaveral is a small beach city next to Port Canaveral, one of the busiest cruise ports in the world. The Cove, a stretch of waterfront restaurants at the port, is a local favorite. Condos and beach cottages are common.",
-    "highlights": [
-      "Port Canaveral and the waterfront dining at The Cove",
-      "Jetty Park with its fishing pier, beach and campground",
-      "Launch views from the beach"
-    ],
-    "dining": ["Grills Seafood Deck & Tiki Bar", "Fishlips Waterfront Bar & Grill", "Seafood Atlantic", "Preacher Bar", "Southern Charm Cafe"],
-    "entertainment": "Waterfront bars and live music at The Cove, fishing charters, beaches and watching ships come in.",
-    "consider": [
-      "Cruise days bring port traffic.",
-      "Buying a condo? Ask about the association's reserves, recent inspections and any planned assessments.",
-      "Barrier island homes are in Zone A for hurricane evacuation."
-    ],
-    "link": "https://bluemarlinre.com/community/cape-canaveral-florida-real-estate/"
-  },
-  {
-    "id": "cocoa-beach",
-    "name": "Cocoa Beach",
-    "region": "Barrier Island",
-    "side": "Beachside",
-    "buy": "Cocoa Beach",
-    "tagline": "The classic Florida surf town",
-    "overview": "Cocoa Beach is the Space Coast's best-known beach town, with surf shops, a lively downtown and the historic Cocoa Beach Pier. Homes range from beach condos to riverfront homes on the Banana River side.",
-    "highlights": [
-      "Westgate Cocoa Beach Pier",
-      "Ron Jon Surf Shop",
-      "Lori Wilson Park, a beach backed by an oak forest",
-      "Surfing, paddleboarding and launch views from the sand"
-    ],
-    "dining": ["The Fat Snook (fresh local seafood)", "Coconuts on the Beach", "Florida's Fresh Grill", "Pompano Grill", "Florida's Seafood Bar & Grill"],
-    "entertainment": "Surf contests, live music on the pier and downtown, beach bars and sunset spots on the river.",
-    "consider": [
-      "Tourist season and weekends bring more traffic and busier beaches.",
-      "Short-term rental rules differ by city, so check them if you plan to rent your home.",
-      "Barrier island homes are in Zone A for hurricane evacuation, and flood insurance is often required."
-    ],
-    "link": "https://bluemarlinre.com/community/cocoa-beach-florida-real-estate/"
-  },
-  {
-    "id": "viera",
-    "name": "Viera and Suntree",
-    "region": "Central Brevard",
-    "side": "Mainland",
-    "buy": "Viera, Suntree",
-    "tagline": "Master-planned living with everything nearby",
-    "overview": "Viera is a large master-planned community with newer homes, parks and schools, and it is home to Brevard County's government center. Neighboring Suntree is an established community built around golf. Both have quick I-95 access.",
-    "highlights": [
-      "The Avenue Viera, an open-air shopping and dining district",
-      "Brevard Zoo",
-      "Ritch Grissom Memorial Wetlands (Viera Wetlands) for birding and photography",
-      "USSSA Space Coast Complex sports fields"
-    ],
-    "dining": ["28 North Gastropub", "Pizza Gallery & Grill", "Urban Prime (steaks and sushi)", "The Melting Pot"],
-    "entertainment": "Family events at The Avenue, youth sports tournaments, the zoo and golf.",
-    "consider": [
-      "Many neighborhoods have both HOA fees and community development district (CDD) fees. Ask for both before you buy.",
-      "Newer construction often means lower insurance costs than older homes.",
-      "The beaches are a 20 to 30 minute drive across the Pineda Causeway."
-    ],
-    "link": "https://bluemarlinre.com/community/viera-florida-real-estate/"
-  },
-  {
-    "id": "satellite-beach",
-    "name": "Satellite Beach",
-    "region": "Barrier Island",
-    "side": "Beachside",
-    "buy": "Satellite Beach",
-    "tagline": "Garrett's hometown, a true beach neighborhood",
-    "overview": "Satellite Beach is a residential beach city with a small-town feel. About 40% of its beachfront is publicly owned, with 17 beach crossovers and several beach parks. Homes sit between the ocean and the Banana River. South Patrick Shores, just north, is a similar unincorporated beach neighborhood.",
-    "highlights": [
-      "Pelican Beach Park and Hightower Beach Park",
-      "Great surfing with fewer crowds than Cocoa Beach",
-      "Banana River kayaking and manatee watching in winter",
-      "Launch views from the beach"
-    ],
-    "dining": ["Long Doggers", "Whiskey Beach Pub", "Beachside Bagel World", "Sun on the Beach (café)"],
-    "entertainment": "Beach days, surf, community events at Pelican Beach Park and quick trips to Cocoa Beach and Melbourne.",
-    "consider": [
-      "Parking at city beach parks requires a pass, which residents can get free.",
-      "Pets are not allowed on city beaches.",
-      "Barrier island homes are in Zone A for hurricane evacuation."
-    ],
-    "link": "https://bluemarlinre.com/community/satellite-beach-florida-real-estate/"
-  },
-  {
-    "id": "indian-harbour-beach",
-    "name": "Indian Harbour Beach",
-    "region": "Barrier Island",
-    "side": "Beachside",
-    "buy": "Indian Harbour Beach",
-    "tagline": "Quiet beach living with a great park",
-    "overview": "Indian Harbour Beach is a small, mostly residential beach city just south of Satellite Beach. The Eau Gallie Causeway connects it to Melbourne's arts district in minutes.",
-    "highlights": [
-      "Gleason Park, 27 acres with a lake, trails, a pool and the city recreation center",
-      "Beach access along A1A",
-      "Quick causeway access to the Eau Gallie Arts District"
-    ],
-    "dining": ["Coasters Pub & Biergarten"],
-    "diningNote": "Satellite Beach, Indialantic and the Eau Gallie Arts District are all a few minutes away for more choices.",
-    "entertainment": "Park events and recreation programs, the beach, and nights out across the causeway in Eau Gallie.",
-    "consider": [
-      "Barrier island homes are in Zone A for hurricane evacuation.",
-      "Check flood zones on the river side.",
-      "Older homes may need a 4-point inspection for insurance."
-    ],
-    "link": "https://bluemarlinre.com/community/indian-harbour-beach/"
-  },
-  {
-    "id": "indialantic",
-    "name": "Indialantic",
-    "region": "Barrier Island",
-    "side": "Beachside",
-    "buy": "Indialantic",
-    "tagline": "A walkable little beach town",
-    "overview": "Indialantic is a small beach town at the end of the Melbourne Causeway. Its 5th Avenue area has cafés and shops a short walk from the ocean, and downtown Melbourne is just across the river.",
-    "highlights": [
-      "5th Avenue shops and cafés by the beach",
-      "Popular surf breaks",
-      "Minutes from downtown Melbourne over the causeway"
-    ],
-    "dining": ["Skewers Mediterranean Grille", "Nini's Cuban Cuisine", "Beachside Cafe", "The Original Bizzarro Famous New York Pizza", "Cantina Dos Amigos"],
-    "entertainment": "Beach and surf, walkable dining, and downtown Melbourne nightlife across the causeway.",
-    "consider": [
-      "Many homes are older, so plan for a 4-point and wind mitigation inspection.",
-      "Barrier island homes are in Zone A for hurricane evacuation.",
-      "Lots are often small, close to the action."
-    ],
-    "link": "https://bluemarlinre.com/community/indialantic-florida-real-estate/"
-  },
-  {
-    "id": "melbourne-beach",
-    "name": "Melbourne Beach and the South Beaches",
-    "region": "Barrier Island",
-    "side": "Beachside",
-    "buy": "Melbourne Beach",
-    "tagline": "Laid-back beach life and protected nature",
-    "overview": "The Town of Melbourne Beach has a quaint, walkable core by the river. South of town, A1A runs past quieter beach neighborhoods, nature preserves and sea turtle nesting beaches all the way to Sebastian Inlet.",
-    "highlights": [
-      "Ryckman Park and its historic river pier",
-      "Archie Carr National Wildlife Refuge, one of the most important sea turtle nesting areas in the country",
-      "Barrier Island Sanctuary",
-      "Sebastian Inlet State Park for surfing and fishing"
-    ],
-    "dining": ["Ocean 302 (farm-to-table)", "Djon's Steak & Lobster House", "Sunnyside Cafe", "Sand on the Beach"],
-    "entertainment": "Surfing, fishing, sea turtle walks in summer and small-town events in Melbourne Beach.",
-    "consider": [
-      "The farther south you go, the longer the drive to shopping and services.",
-      "Beachfront lighting rules protect nesting sea turtles in summer.",
-      "Barrier island homes are in Zone A for hurricane evacuation."
-    ],
-    "link": "https://bluemarlinre.com/community/melbourne-florida-real-estate/"
-  },
-  {
-    "id": "melbourne",
-    "name": "Melbourne",
-    "region": "South Brevard",
-    "side": "Mainland",
-    "buy": "Melbourne",
-    "tagline": "Arts, dining and a busy downtown",
-    "overview": "Melbourne is South Brevard's hub, with Historic Downtown Melbourne, the Eau Gallie Arts District, Florida Tech and Melbourne Orlando International Airport. Neighborhoods range from historic riverfront homes to newer communities. Melbourne Village and Palm Shores are small towns nearby.",
-    "highlights": [
-      "Historic Downtown Melbourne along New Haven Avenue",
-      "Eau Gallie Arts District and the Foosaner Art Museum",
-      "King Center for the Performing Arts and the Henegar Center",
-      "Melbourne Orlando International Airport (MLB)"
-    ],
-    "dining": ["Crush XI (in the historic FlatIron building)", "Meg O'Malley's (Irish pub)", "Chart House", "FM Pizza Oven (Eau Gallie)", "The Cottage Irish Pub (Eau Gallie)", "Squid Lips"],
-    "entertainment": "Concerts and shows at the King Center, live music downtown, art walks and festivals in Eau Gallie.",
-    "consider": [
-      "Neighborhoods vary a lot, so tour a few before you decide.",
-      "Homes near the airport can hear aircraft noise.",
-      "Riverfront and low-lying areas can be in flood zones."
-    ],
-    "link": "https://bluemarlinre.com/community/melbourne-florida-real-estate/"
-  },
-  {
-    "id": "west-melbourne",
-    "name": "West Melbourne",
-    "region": "South Brevard",
-    "side": "Mainland",
-    "buy": "West Melbourne",
-    "tagline": "Convenient shopping and newer neighborhoods",
-    "overview": "West Melbourne sits along I-95 and US 192 with major shopping, newer subdivisions and easy commutes. It is a practical choice for families who want space and convenience.",
-    "highlights": [
-      "Erna Nixon Park, a 54-acre natural hammock preserve with a boardwalk trail",
-      "Large retail centers along US 192 and Palm Bay Road",
-      "Fast I-95 access north and south"
-    ],
-    "dining": ["Cerrato's Italian Market & Deli", "Bunky's Raw Bar & Grill", "Melbourne Seafood Station"],
-    "entertainment": "Shopping, dining, parks and quick trips to downtown Melbourne and the beaches.",
-    "consider": [
-      "Newer neighborhoods often have HOA fees.",
-      "US 192 traffic can be heavy at rush hour.",
-      "The beaches are a 20 to 30 minute drive."
-    ],
-    "link": "https://bluemarlinre.com/community/melbourne-florida-real-estate/"
-  },
-  {
-    "id": "palm-bay",
-    "name": "Palm Bay",
-    "region": "South Brevard",
-    "side": "Mainland",
-    "buy": "Palm Bay",
-    "tagline": "Brevard's largest city, with room to grow",
-    "overview": "Palm Bay is the most populous city in Brevard County. It offers a wide range of home ages and lot sizes, from established neighborhoods near the river to newer construction in the west.",
-    "highlights": [
-      "Turkey Creek Sanctuary, a 130-acre preserve with a boardwalk, nature center and paddling",
-      "Palm Bay Regional Park",
-      "Newer construction and larger lots in parts of the city"
-    ],
-    "dining": ["The Broken Barrel Tavern", "Long Doggers"],
-    "diningNote": "West Melbourne and Melbourne are close by for more choices.",
-    "entertainment": "Parks and nature, sports leagues and quick drives to Melbourne and the beaches.",
-    "consider": [
-      "Some neighborhoods use a well and septic system instead of city water and sewer. Ask before you buy.",
-      "Home ages and conditions vary widely, so inspections matter.",
-      "The beaches are a 25 to 35 minute drive."
-    ],
-    "link": "https://bluemarlinre.com/community/palm-bay-florida-real-estate/"
-  },
-  {
-    "id": "south-county",
-    "name": "Malabar, Grant-Valkaria and Micco",
-    "region": "South Brevard",
-    "side": "Mainland",
-    "buy": "Malabar, Grant-Valkaria, Micco",
-    "tagline": "Old Florida, acreage and a slower pace",
-    "overview": "South Brevard's rural towns offer acreage, horse properties and river views with an old Florida feel. Grant-Valkaria has celebrated its fishing village heritage with the volunteer-run Grant Seafood Festival every year since 1966. Micco includes Barefoot Bay, a large manufactured-home community.",
-    "highlights": [
-      "Grant Seafood Festival, held each year in late February or early March",
-      "Malabar Scrub Sanctuary hiking trails",
-      "Valkaria Airport for private pilots",
-      "Indian River views and fishing"
-    ],
-    "dining": ["Yellow Dog Cafe (Malabar)"],
-    "diningNote": "Palm Bay and Sebastian are a short drive for more choices.",
-    "entertainment": "Small-town festivals, fishing, horseback riding and nature trails.",
-    "consider": [
-      "A well and septic system is common, so plan for those inspections.",
-      "Longer drives to shopping, hospitals and the beaches.",
-      "Check zoning if you plan to keep horses or build outbuildings."
-    ],
-    "link": "https://bluemarlinre.com/community/grant-valkaria/"
+  "safety": {
+   "agency": "Titusville Police Department",
+   "pop": 51158,
+   "violent": 281,
+   "property": 680,
+   "vRate": 5.5,
+   "pRate": 13.3,
+   "note": ""
   }
+ },
+ {
+  "id": "mims-port-st-john",
+  "name": "Mims and Port St. John",
+  "region": "North Brevard",
+  "side": "Mainland",
+  "buy": "Mims, Port St. John",
+  "tagline": "Room to spread out, close to the river",
+  "overview": "These quiet unincorporated communities sit between Titusville and Cocoa. Mims has a rural feel with larger lots, and Port St. John runs along the Indian River with river views and easy access to US 1 and I-95.",
+  "highlights": [
+   "Close to Merritt Island National Wildlife Refuge and Canaveral National Seashore",
+   "River views and launch views across the lagoon",
+   "Larger lots, room for boats, RVs and workshops"
+  ],
+  "dining": [],
+  "diningNote": "Dining here is mostly casual and local. Titusville and Cocoa are a short drive for more choices.",
+  "entertainment": "Fishing, boating, launch watching and nature trails. Titusville and Cocoa Village are close by for nights out.",
+  "consider": [
+   "Ask whether a home is on city water and sewer or a well and septic system.",
+   "Fewer shops and services nearby, so plan for some driving.",
+   "Check the flood zone on lower-lying lots near the river."
+  ],
+  "link": "https://bluemarlinre.com/community/mims/",
+  "schools": {
+   "list": [
+    {
+     "name": "Atlantis Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "B",
+     "charter": false,
+     "id": "0201"
+    },
+    {
+     "name": "Challenger 7 Elementary School",
+     "type": "Elementary",
+     "grade": "B",
+     "prior": "A",
+     "charter": false,
+     "id": "0191"
+    },
+    {
+     "name": "Enterprise Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "0301"
+    },
+    {
+     "name": "Fairglen Elementary School",
+     "type": "Elementary",
+     "grade": "C",
+     "prior": "C",
+     "charter": false,
+     "id": "1091"
+    },
+    {
+     "name": "Mims Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "C",
+     "charter": false,
+     "id": "0101"
+    },
+    {
+     "name": "Pinewood Elementary School",
+     "type": "Elementary",
+     "grade": "B",
+     "prior": "B",
+     "charter": false,
+     "id": "0181"
+    },
+    {
+     "name": "Space Coast Junior/Senior High School",
+     "type": "Combination",
+     "grade": "B",
+     "prior": "A",
+     "charter": false,
+     "id": "0302"
+    }
+   ],
+   "counts": {
+    "A": 3,
+    "B": 3,
+    "C": 1,
+    "D": 0,
+    "F": 0
+   },
+   "note": "Port St. John schools have Cocoa (32927) mailing addresses."
+  },
+  "safety": {
+   "agency": "Brevard County Sheriff's Office",
+   "pop": 258675,
+   "violent": 371,
+   "property": 1775,
+   "vRate": 1.4,
+   "pRate": 6.9,
+   "note": "Mims and Port St. John are unincorporated. Covers all of unincorporated Brevard County plus Cape Canaveral and Palm Shores, so it is not specific to this community."
+  }
+ },
+ {
+  "id": "cocoa",
+  "name": "Cocoa",
+  "region": "Central Brevard",
+  "side": "Mainland",
+  "buy": "Cocoa",
+  "tagline": "Historic village charm on the Indian River",
+  "overview": "Cocoa is home to Historic Cocoa Village, a walkable district of shops, restaurants and a riverfront park. It mixes historic homes near the river with established neighborhoods and quick access to the Cocoa Beach causeway. Nearby Sharpes offers a quieter option to the north.",
+  "highlights": [
+   "Historic Cocoa Village shops and galleries",
+   "Cocoa Riverfront Park and its amphitheater concerts",
+   "Cocoa Village Playhouse"
+  ],
+  "dining": [
+   "Ryan's Pizza & Pub (rooftop river views)",
+   "Café Margaux (French and European)",
+   "Thai Thai Cocoa Village",
+   "Peacock Indian Kitchen",
+   "Milpa Tacos y Tortillas"
+  ],
+  "entertainment": "Village street festivals, live music on weekends, community theater and riverfront events.",
+  "consider": [
+   "Older and historic homes may need a 4-point inspection to get insured.",
+   "Homes close to the river can be in a flood zone.",
+   "A short drive over the causeway to the beaches."
+  ],
+  "link": "https://bluemarlinre.com/community/cocoa/",
+  "schools": {
+   "list": [
+    {
+     "name": "Cambridge Elementary Magnet School",
+     "type": "Elementary",
+     "grade": "B",
+     "prior": "B",
+     "charter": false,
+     "id": "1041"
+    },
+    {
+     "name": "Endeavour Elementary School",
+     "type": "Elementary",
+     "grade": "C",
+     "prior": "D",
+     "charter": false,
+     "id": "1051"
+    },
+    {
+     "name": "Saturn Elementary School",
+     "type": "Elementary",
+     "grade": "B",
+     "prior": "C",
+     "charter": false,
+     "id": "1131"
+    },
+    {
+     "name": "Cocoa High School",
+     "type": "Combination",
+     "grade": "C",
+     "prior": "C",
+     "charter": false,
+     "id": "1121"
+    },
+    {
+     "name": "Emma Jewel Charter Academy",
+     "type": "Combination",
+     "grade": "C",
+     "prior": "B",
+     "charter": true,
+     "id": "6523"
+    }
+   ],
+   "counts": {
+    "A": 0,
+    "B": 2,
+    "C": 3,
+    "D": 0,
+    "F": 0
+   },
+   "note": ""
+  },
+  "safety": {
+   "agency": "Cocoa Police Department",
+   "pop": 21518,
+   "violent": 190,
+   "property": 598,
+   "vRate": 8.8,
+   "pRate": 27.8,
+   "note": ""
+  }
+ },
+ {
+  "id": "rockledge",
+  "name": "Rockledge",
+  "region": "Central Brevard",
+  "side": "Mainland",
+  "buy": "Rockledge",
+  "tagline": "Riverfront roots between Cocoa and Viera",
+  "overview": "Rockledge pairs scenic, older riverfront streets with newer subdivisions to the south and west. It sits between Cocoa and Viera, so shopping, schools and I-95 are close.",
+  "highlights": [
+   "Scenic drives and walks along the Indian River",
+   "Helen and Allan Cruickshank Sanctuary trails",
+   "Quick access to Viera shopping and the Brevard Zoo"
+  ],
+  "dining": [
+   "River Rocks (waterfront seafood)",
+   "Pineda Inn Bar & Grill",
+   "Long Doggers"
+  ],
+  "entertainment": "Riverfront dining, nearby Cocoa Village events and Viera's shops and restaurants.",
+  "consider": [
+   "Older riverfront homes and newer subdivisions differ a lot in insurance cost, so get quotes early.",
+   "Newer neighborhoods may have HOA fees.",
+   "Check the flood zone near the river."
+  ],
+  "link": "https://bluemarlinre.com/community/rockledge-florida-real-estate/",
+  "schools": {
+   "list": [
+    {
+     "name": "Golfview Elementary Magnet School",
+     "type": "Elementary",
+     "grade": "C",
+     "prior": "D",
+     "charter": false,
+     "id": "1071"
+    },
+    {
+     "name": "Hans Christian Andersen Elementary School",
+     "type": "Elementary",
+     "grade": "B",
+     "prior": "B",
+     "charter": false,
+     "id": "1141"
+    },
+    {
+     "name": "Ralph M. Williams Jr. Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "1151"
+    },
+    {
+     "name": "John F. Kennedy Middle School",
+     "type": "Middle",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "1101"
+    },
+    {
+     "name": "McNair Magnet Middle School",
+     "type": "Middle",
+     "grade": "C",
+     "prior": "C",
+     "charter": false,
+     "id": "1081"
+    },
+    {
+     "name": "Rockledge High School",
+     "type": "High",
+     "grade": "C",
+     "prior": "B",
+     "charter": false,
+     "id": "1011"
+    }
+   ],
+   "counts": {
+    "A": 2,
+    "B": 1,
+    "C": 3,
+    "D": 0,
+    "F": 0
+   },
+   "note": ""
+  },
+  "safety": {
+   "agency": null,
+   "note": "Rockledge Police Department did not appear in the state's 2025 incident-based data."
+  }
+ },
+ {
+  "id": "merritt-island",
+  "name": "Merritt Island",
+  "region": "Central Brevard",
+  "side": "Island",
+  "buy": "Merritt Island",
+  "tagline": "Boating life between two rivers",
+  "overview": "Merritt Island lies between the Indian River and the Banana River, with canals that give many homes water access. It is close to Kennedy Space Center and a quick causeway drive to the beaches and to Cocoa.",
+  "highlights": [
+   "Kennedy Space Center Visitor Complex",
+   "Merritt Island National Wildlife Refuge",
+   "Canal and river boating, fishing and paddling"
+  ],
+  "dining": [
+   "Island Pancake House",
+   "Causeway Diner",
+   "Sunrise Diner (Greek, Italian and American)",
+   "Brano's Italian Grill",
+   "Hawksbill Bar and Grill"
+  ],
+  "entertainment": "Boating, fishing, launch viewing and wildlife, with Cocoa Beach and Cocoa Village minutes away.",
+  "consider": [
+   "Merritt Island is in Brevard's Zone A, which is ordered to evacuate first when a hurricane threatens.",
+   "Canal homes: have seawalls, docks and lifts inspected.",
+   "Flood insurance is often required for waterfront homes with a mortgage."
+  ],
+  "link": "https://bluemarlinre.com/community/merritt-island/",
+  "schools": {
+   "list": [
+    {
+     "name": "Audubon Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "B",
+     "charter": false,
+     "id": "4051"
+    },
+    {
+     "name": "Lewis Carroll Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "4121"
+    },
+    {
+     "name": "Mila Elementary School",
+     "type": "Elementary",
+     "grade": "B",
+     "prior": "C",
+     "charter": false,
+     "id": "4031"
+    },
+    {
+     "name": "Robert L. Stevenson Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "4071"
+    },
+    {
+     "name": "Tropical Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "4041"
+    },
+    {
+     "name": "Thomas Jefferson Middle School",
+     "type": "Middle",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "4111"
+    },
+    {
+     "name": "Edgewood Junior/Senior High School",
+     "type": "Combination",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "4021"
+    },
+    {
+     "name": "Merritt Island High School",
+     "type": "High",
+     "grade": "B",
+     "prior": "B",
+     "charter": false,
+     "id": "4011"
+    }
+   ],
+   "counts": {
+    "A": 6,
+    "B": 2,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "note": ""
+  },
+  "safety": {
+   "agency": "Brevard County Sheriff's Office",
+   "pop": 258675,
+   "violent": 371,
+   "property": 1775,
+   "vRate": 1.4,
+   "pRate": 6.9,
+   "note": "Merritt Island is unincorporated. Covers all of unincorporated Brevard County plus Cape Canaveral and Palm Shores, so it is not specific to this community."
+  }
+ },
+ {
+  "id": "cape-canaveral",
+  "name": "Cape Canaveral",
+  "region": "Barrier Island",
+  "side": "Beachside",
+  "buy": "Cape Canaveral",
+  "tagline": "Cruise port, seafood and the beach",
+  "overview": "Cape Canaveral is a small beach city next to Port Canaveral, one of the busiest cruise ports in the world. The Cove, a stretch of waterfront restaurants at the port, is a local favorite. Condos and beach cottages are common.",
+  "highlights": [
+   "Port Canaveral and the waterfront dining at The Cove",
+   "Jetty Park with its fishing pier, beach and campground",
+   "Launch views from the beach"
+  ],
+  "dining": [
+   "Grills Seafood Deck & Tiki Bar",
+   "Fishlips Waterfront Bar & Grill",
+   "Seafood Atlantic",
+   "Preacher Bar",
+   "Southern Charm Cafe"
+  ],
+  "entertainment": "Waterfront bars and live music at The Cove, fishing charters, beaches and watching ships come in.",
+  "consider": [
+   "Cruise days bring port traffic.",
+   "Buying a condo? Ask about the association's reserves, recent inspections and any planned assessments.",
+   "Barrier island homes are in Zone A for hurricane evacuation."
+  ],
+  "link": "https://bluemarlinre.com/community/cape-canaveral-florida-real-estate/",
+  "schools": {
+   "list": [
+    {
+     "name": "Cape View Elementary School",
+     "type": "Elementary",
+     "grade": "B",
+     "prior": "A",
+     "charter": false,
+     "id": "5031"
+    }
+   ],
+   "counts": {
+    "A": 0,
+    "B": 1,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "note": ""
+  },
+  "safety": {
+   "agency": "Brevard County Sheriff's Office",
+   "pop": 258675,
+   "violent": 371,
+   "property": 1775,
+   "vRate": 1.4,
+   "pRate": 6.9,
+   "note": "Cape Canaveral is served by the Sheriff's Office. Covers all of unincorporated Brevard County plus Cape Canaveral and Palm Shores, so it is not specific to this community."
+  }
+ },
+ {
+  "id": "cocoa-beach",
+  "name": "Cocoa Beach",
+  "region": "Barrier Island",
+  "side": "Beachside",
+  "buy": "Cocoa Beach",
+  "tagline": "The classic Florida surf town",
+  "overview": "Cocoa Beach is the Space Coast's best-known beach town, with surf shops, a lively downtown and the historic Cocoa Beach Pier. Homes range from beach condos to riverfront homes on the Banana River side.",
+  "highlights": [
+   "Westgate Cocoa Beach Pier",
+   "Ron Jon Surf Shop",
+   "Lori Wilson Park, a beach backed by an oak forest",
+   "Surfing, paddleboarding and launch views from the sand"
+  ],
+  "dining": [
+   "The Fat Snook (fresh local seafood)",
+   "Coconuts on the Beach",
+   "Florida's Fresh Grill",
+   "Pompano Grill",
+   "Florida's Seafood Bar & Grill"
+  ],
+  "entertainment": "Surf contests, live music on the pier and downtown, beach bars and sunset spots on the river.",
+  "consider": [
+   "Tourist season and weekends bring more traffic and busier beaches.",
+   "Short-term rental rules differ by city, so check them if you plan to rent your home.",
+   "Barrier island homes are in Zone A for hurricane evacuation, and flood insurance is often required."
+  ],
+  "link": "https://bluemarlinre.com/community/cocoa-beach-florida-real-estate/",
+  "schools": {
+   "list": [
+    {
+     "name": "Freedom 7 Elementary School of International Studies",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "5021"
+    },
+    {
+     "name": "Theodore Roosevelt Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "5012"
+    },
+    {
+     "name": "Cocoa Beach Junior/Senior High School",
+     "type": "Combination",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "5011"
+    }
+   ],
+   "counts": {
+    "A": 3,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "note": ""
+  },
+  "safety": {
+   "agency": null,
+   "note": "Cocoa Beach Police Department did not appear in the state's 2025 incident-based data."
+  }
+ },
+ {
+  "id": "viera",
+  "name": "Viera and Suntree",
+  "region": "Central Brevard",
+  "side": "Mainland",
+  "buy": "Viera, Suntree",
+  "tagline": "Master-planned living with everything nearby",
+  "overview": "Viera is a large master-planned community with newer homes, parks and schools, and it is home to Brevard County's government center. Neighboring Suntree is an established community built around golf. Both have quick I-95 access.",
+  "highlights": [
+   "The Avenue Viera, an open-air shopping and dining district",
+   "Brevard Zoo",
+   "Ritch Grissom Memorial Wetlands (Viera Wetlands) for birding and photography",
+   "USSSA Space Coast Complex sports fields"
+  ],
+  "dining": [
+   "28 North Gastropub",
+   "Pizza Gallery & Grill",
+   "Urban Prime (steaks and sushi)",
+   "The Melting Pot"
+  ],
+  "entertainment": "Family events at The Avenue, youth sports tournaments, the zoo and golf.",
+  "consider": [
+   "Many neighborhoods have both HOA fees and community development district (CDD) fees. Ask for both before you buy.",
+   "Newer construction often means lower insurance costs than older homes.",
+   "The beaches are a 20 to 30 minute drive across the Pineda Causeway."
+  ],
+  "link": "https://bluemarlinre.com/community/viera-florida-real-estate/",
+  "schools": {
+   "list": [
+    {
+     "name": "Manatee Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "1161"
+    },
+    {
+     "name": "Quest Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "3151"
+    },
+    {
+     "name": "Suntree Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "3121"
+    },
+    {
+     "name": "Viera Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "3161"
+    },
+    {
+     "name": "Viera Middle School",
+     "type": "Middle",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "3171"
+    },
+    {
+     "name": "Viera High School",
+     "type": "High",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "1171"
+    },
+    {
+     "name": "Pinecrest Academy Space Coast",
+     "type": "Combination",
+     "grade": "A",
+     "prior": "A",
+     "charter": true,
+     "id": "6558"
+    },
+    {
+     "name": "Viera Charter School",
+     "type": "Combination",
+     "grade": "A",
+     "prior": "A",
+     "charter": true,
+     "id": "6540"
+    }
+   ],
+   "counts": {
+    "A": 8,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "note": "Includes Suntree and Viera schools with Melbourne (32940) mailing addresses."
+  },
+  "safety": {
+   "agency": "Brevard County Sheriff's Office",
+   "pop": 258675,
+   "violent": 371,
+   "property": 1775,
+   "vRate": 1.4,
+   "pRate": 6.9,
+   "note": "Viera and Suntree are mostly unincorporated. Covers all of unincorporated Brevard County plus Cape Canaveral and Palm Shores, so it is not specific to this community."
+  }
+ },
+ {
+  "id": "satellite-beach",
+  "name": "Satellite Beach",
+  "region": "Barrier Island",
+  "side": "Beachside",
+  "buy": "Satellite Beach",
+  "tagline": "Garrett's hometown, a true beach neighborhood",
+  "overview": "Satellite Beach is a residential beach city with a small-town feel. About 40% of its beachfront is publicly owned, with 17 beach crossovers and several beach parks. Homes sit between the ocean and the Banana River. South Patrick Shores, just north, is a similar unincorporated beach neighborhood.",
+  "highlights": [
+   "Pelican Beach Park and Hightower Beach Park",
+   "Great surfing with fewer crowds than Cocoa Beach",
+   "Banana River kayaking and manatee watching in winter",
+   "Launch views from the beach"
+  ],
+  "dining": [
+   "Long Doggers",
+   "Whiskey Beach Pub",
+   "Beachside Bagel World",
+   "Sun on the Beach (café)"
+  ],
+  "entertainment": "Beach days, surf, community events at Pelican Beach Park and quick trips to Cocoa Beach and Melbourne.",
+  "consider": [
+   "Parking at city beach parks requires a pass, which residents can get free.",
+   "Pets are not allowed on city beaches.",
+   "Barrier island homes are in Zone A for hurricane evacuation."
+  ],
+  "link": "https://bluemarlinre.com/community/satellite-beach-florida-real-estate/",
+  "schools": {
+   "list": [
+    {
+     "name": "Sea Park Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "6051"
+    },
+    {
+     "name": "Spessard L. Holland Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "6013"
+    },
+    {
+     "name": "Surfside Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "6061"
+    },
+    {
+     "name": "DeLaura Middle School",
+     "type": "Middle",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "6012"
+    },
+    {
+     "name": "Satellite High School",
+     "type": "High",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "6011"
+    }
+   ],
+   "counts": {
+    "A": 5,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "note": ""
+  },
+  "safety": {
+   "agency": "Satellite Beach Police Department",
+   "pop": 11493,
+   "violent": 13,
+   "property": 61,
+   "vRate": 1.1,
+   "pRate": 5.3,
+   "note": ""
+  }
+ },
+ {
+  "id": "indian-harbour-beach",
+  "name": "Indian Harbour Beach",
+  "region": "Barrier Island",
+  "side": "Beachside",
+  "buy": "Indian Harbour Beach",
+  "tagline": "Quiet beach living with a great park",
+  "overview": "Indian Harbour Beach is a small, mostly residential beach city just south of Satellite Beach. The Eau Gallie Causeway connects it to Melbourne's arts district in minutes.",
+  "highlights": [
+   "Gleason Park, 27 acres with a lake, trails, a pool and the city recreation center",
+   "Beach access along A1A",
+   "Quick causeway access to the Eau Gallie Arts District"
+  ],
+  "dining": [
+   "Coasters Pub & Biergarten"
+  ],
+  "diningNote": "Satellite Beach, Indialantic and the Eau Gallie Arts District are all a few minutes away for more choices.",
+  "entertainment": "Park events and recreation programs, the beach, and nights out across the causeway in Eau Gallie.",
+  "consider": [
+   "Barrier island homes are in Zone A for hurricane evacuation.",
+   "Check flood zones on the river side.",
+   "Older homes may need a 4-point inspection for insurance."
+  ],
+  "link": "https://bluemarlinre.com/community/indian-harbour-beach/",
+  "schools": {
+   "list": [
+    {
+     "name": "Ocean Breeze Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "6071"
+    }
+   ],
+   "counts": {
+    "A": 1,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "note": ""
+  },
+  "safety": {
+   "agency": "Indian Harbour Beach Police Department",
+   "pop": 8998,
+   "violent": 18,
+   "property": 28,
+   "vRate": 2.0,
+   "pRate": 3.1,
+   "note": ""
+  }
+ },
+ {
+  "id": "indialantic",
+  "name": "Indialantic",
+  "region": "Barrier Island",
+  "side": "Beachside",
+  "buy": "Indialantic",
+  "tagline": "A walkable little beach town",
+  "overview": "Indialantic is a small beach town at the end of the Melbourne Causeway. Its 5th Avenue area has cafés and shops a short walk from the ocean, and downtown Melbourne is just across the river.",
+  "highlights": [
+   "5th Avenue shops and cafés by the beach",
+   "Popular surf breaks",
+   "Minutes from downtown Melbourne over the causeway"
+  ],
+  "dining": [
+   "Skewers Mediterranean Grille",
+   "Nini's Cuban Cuisine",
+   "Beachside Cafe",
+   "The Original Bizzarro Famous New York Pizza",
+   "Cantina Dos Amigos"
+  ],
+  "entertainment": "Beach and surf, walkable dining, and downtown Melbourne nightlife across the causeway.",
+  "consider": [
+   "Many homes are older, so plan for a 4-point and wind mitigation inspection.",
+   "Barrier island homes are in Zone A for hurricane evacuation.",
+   "Lots are often small, close to the action."
+  ],
+  "link": "https://bluemarlinre.com/community/indialantic-florida-real-estate/",
+  "schools": {
+   "list": [
+    {
+     "name": "Indialantic Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "6081"
+    },
+    {
+     "name": "Hoover Middle School",
+     "type": "Middle",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "6082"
+    }
+   ],
+   "counts": {
+    "A": 2,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "note": ""
+  },
+  "safety": {
+   "agency": null,
+   "note": "Indialantic Police Department began appearing in the state's incident-based data in 2026, so a full 2025 year is not available."
+  }
+ },
+ {
+  "id": "melbourne-beach",
+  "name": "Melbourne Beach and the South Beaches",
+  "region": "Barrier Island",
+  "side": "Beachside",
+  "buy": "Melbourne Beach",
+  "tagline": "Laid-back beach life and protected nature",
+  "overview": "The Town of Melbourne Beach has a quaint, walkable core by the river. South of town, A1A runs past quieter beach neighborhoods, nature preserves and sea turtle nesting beaches all the way to Sebastian Inlet.",
+  "highlights": [
+   "Ryckman Park and its historic river pier",
+   "Archie Carr National Wildlife Refuge, one of the most important sea turtle nesting areas in the country",
+   "Barrier Island Sanctuary",
+   "Sebastian Inlet State Park for surfing and fishing"
+  ],
+  "dining": [
+   "Ocean 302 (farm-to-table)",
+   "Djon's Steak & Lobster House",
+   "Sunnyside Cafe",
+   "Sand on the Beach"
+  ],
+  "entertainment": "Surfing, fishing, sea turtle walks in summer and small-town events in Melbourne Beach.",
+  "consider": [
+   "The farther south you go, the longer the drive to shopping and services.",
+   "Beachfront lighting rules protect nesting sea turtles in summer.",
+   "Barrier island homes are in Zone A for hurricane evacuation."
+  ],
+  "link": "https://bluemarlinre.com/community/melbourne-florida-real-estate/",
+  "schools": {
+   "list": [
+    {
+     "name": "Gemini Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "6101"
+    }
+   ],
+   "counts": {
+    "A": 1,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "note": ""
+  },
+  "safety": {
+   "agency": "Melbourne Beach Police Department",
+   "pop": 3334,
+   "violent": 0,
+   "property": 7,
+   "vRate": 0.0,
+   "pRate": 2.1,
+   "note": "Covers the Town of Melbourne Beach only. The town reported no offenses for January and February 2025, so the year may be incomplete. The unincorporated south beaches are covered by the Sheriff's Office."
+  }
+ },
+ {
+  "id": "melbourne",
+  "name": "Melbourne",
+  "region": "South Brevard",
+  "side": "Mainland",
+  "buy": "Melbourne",
+  "tagline": "Arts, dining and a busy downtown",
+  "overview": "Melbourne is South Brevard's hub, with Historic Downtown Melbourne, the Eau Gallie Arts District, Florida Tech and Melbourne Orlando International Airport. Neighborhoods range from historic riverfront homes to newer communities. Melbourne Village and Palm Shores are small towns nearby.",
+  "highlights": [
+   "Historic Downtown Melbourne along New Haven Avenue",
+   "Eau Gallie Arts District and the Foosaner Art Museum",
+   "King Center for the Performing Arts and the Henegar Center",
+   "Melbourne Orlando International Airport (MLB)"
+  ],
+  "dining": [
+   "Crush XI (in the historic FlatIron building)",
+   "Meg O'Malley's (Irish pub)",
+   "Chart House",
+   "FM Pizza Oven (Eau Gallie)",
+   "The Cottage Irish Pub (Eau Gallie)",
+   "Squid Lips"
+  ],
+  "entertainment": "Concerts and shows at the King Center, live music downtown, art walks and festivals in Eau Gallie.",
+  "consider": [
+   "Neighborhoods vary a lot, so tour a few before you decide.",
+   "Homes near the airport can hear aircraft noise.",
+   "Riverfront and low-lying areas can be in flood zones."
+  ],
+  "link": "https://bluemarlinre.com/community/melbourne-florida-real-estate/",
+  "schools": {
+   "list": [
+    {
+     "name": "Croton Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "C",
+     "charter": false,
+     "id": "3091"
+    },
+    {
+     "name": "Dr. W.J. Creel Elementary School",
+     "type": "Elementary",
+     "grade": "C",
+     "prior": "C",
+     "charter": false,
+     "id": "6141"
+    },
+    {
+     "name": "Harbor City Elementary School",
+     "type": "Elementary",
+     "grade": "B",
+     "prior": "C",
+     "charter": false,
+     "id": "3061"
+    },
+    {
+     "name": "Longleaf Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "3131"
+    },
+    {
+     "name": "Roy Allen Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "C",
+     "charter": false,
+     "id": "3101"
+    },
+    {
+     "name": "Sabal Elementary School",
+     "type": "Elementary",
+     "grade": "B",
+     "prior": "C",
+     "charter": false,
+     "id": "3071"
+    },
+    {
+     "name": "Sherwood Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "3041"
+    },
+    {
+     "name": "University Park Elementary School",
+     "type": "Elementary",
+     "grade": "C",
+     "prior": "C",
+     "charter": false,
+     "id": "2051"
+    },
+    {
+     "name": "Lyndon B. Johnson Middle School",
+     "type": "Middle",
+     "grade": "B",
+     "prior": "C",
+     "charter": false,
+     "id": "3031"
+    },
+    {
+     "name": "Stone Magnet Middle School",
+     "type": "Middle",
+     "grade": "C",
+     "prior": "C",
+     "charter": false,
+     "id": "2071"
+    },
+    {
+     "name": "West Shore Junior/Senior High School",
+     "type": "Combination",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "3141"
+    },
+    {
+     "name": "Eau Gallie High School",
+     "type": "High",
+     "grade": "C",
+     "prior": "C",
+     "charter": false,
+     "id": "3011"
+    },
+    {
+     "name": "Melbourne High School",
+     "type": "High",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "2011"
+    },
+    {
+     "name": "Palm Bay Magnet High School",
+     "type": "High",
+     "grade": "C",
+     "prior": "C",
+     "charter": false,
+     "id": "2021"
+    }
+   ],
+   "counts": {
+    "A": 6,
+    "B": 3,
+    "C": 5,
+    "D": 0,
+    "F": 0
+   },
+   "note": ""
+  },
+  "safety": {
+   "agency": "Melbourne Police Department",
+   "pop": 88499,
+   "violent": 436,
+   "property": 1724,
+   "vRate": 4.9,
+   "pRate": 19.5,
+   "note": ""
+  }
+ },
+ {
+  "id": "west-melbourne",
+  "name": "West Melbourne",
+  "region": "South Brevard",
+  "side": "Mainland",
+  "buy": "West Melbourne",
+  "tagline": "Convenient shopping and newer neighborhoods",
+  "overview": "West Melbourne sits along I-95 and US 192 with major shopping, newer subdivisions and easy commutes. It is a practical choice for families who want space and convenience.",
+  "highlights": [
+   "Erna Nixon Park, a 54-acre natural hammock preserve with a boardwalk trail",
+   "Large retail centers along US 192 and Palm Bay Road",
+   "Fast I-95 access north and south"
+  ],
+  "dining": [
+   "Cerrato's Italian Market & Deli",
+   "Bunky's Raw Bar & Grill",
+   "Melbourne Seafood Station"
+  ],
+  "entertainment": "Shopping, dining, parks and quick trips to downtown Melbourne and the beaches.",
+  "consider": [
+   "Newer neighborhoods often have HOA fees.",
+   "US 192 traffic can be heavy at rush hour.",
+   "The beaches are a 20 to 30 minute drive."
+  ],
+  "link": "https://bluemarlinre.com/community/melbourne-florida-real-estate/",
+  "schools": {
+   "list": [
+    {
+     "name": "Meadowlane Intermediate Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "B",
+     "charter": false,
+     "id": "2031"
+    },
+    {
+     "name": "West Melbourne Elementary School for Science",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "2042"
+    },
+    {
+     "name": "Central Middle School",
+     "type": "Middle",
+     "grade": "B",
+     "prior": "B",
+     "charter": false,
+     "id": "3021"
+    },
+    {
+     "name": "Educational Horizons Charter School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": true,
+     "id": "6511"
+    },
+    {
+     "name": "Imagine Schools at West Melbourne",
+     "type": "Combination",
+     "grade": "A",
+     "prior": "A",
+     "charter": true,
+     "id": "6515"
+    },
+    {
+     "name": "Pineapple Cove Classical Academy at West Melbourne",
+     "type": "Combination",
+     "grade": "A",
+     "prior": "A",
+     "charter": true,
+     "id": "6554"
+    }
+   ],
+   "counts": {
+    "A": 5,
+    "B": 1,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "note": ""
+  },
+  "safety": {
+   "agency": "West Melbourne Police Department",
+   "pop": 32372,
+   "violent": 57,
+   "property": 366,
+   "vRate": 1.8,
+   "pRate": 11.3,
+   "note": ""
+  }
+ },
+ {
+  "id": "palm-bay",
+  "name": "Palm Bay",
+  "region": "South Brevard",
+  "side": "Mainland",
+  "buy": "Palm Bay",
+  "tagline": "Brevard's largest city, with room to grow",
+  "overview": "Palm Bay is the most populous city in Brevard County. It offers a wide range of home ages and lot sizes, from established neighborhoods near the river to newer construction in the west.",
+  "highlights": [
+   "Turkey Creek Sanctuary, a 130-acre preserve with a boardwalk, nature center and paddling",
+   "Palm Bay Regional Park",
+   "Newer construction and larger lots in parts of the city"
+  ],
+  "dining": [
+   "The Broken Barrel Tavern",
+   "Long Doggers"
+  ],
+  "diningNote": "West Melbourne and Melbourne are close by for more choices.",
+  "entertainment": "Parks and nature, sports leagues and quick drives to Melbourne and the beaches.",
+  "consider": [
+   "Some neighborhoods use a well and septic system instead of city water and sewer. Ask before you buy.",
+   "Home ages and conditions vary widely, so inspections matter.",
+   "The beaches are a 25 to 35 minute drive."
+  ],
+  "link": "https://bluemarlinre.com/community/palm-bay-florida-real-estate/",
+  "schools": {
+   "list": [
+    {
+     "name": "Christa McAuliffe Elementary School",
+     "type": "Elementary",
+     "grade": "B",
+     "prior": "B",
+     "charter": false,
+     "id": "2161"
+    },
+    {
+     "name": "Columbia Elementary School",
+     "type": "Elementary",
+     "grade": "B",
+     "prior": "B",
+     "charter": false,
+     "id": "2131"
+    },
+    {
+     "name": "Discovery Elementary School",
+     "type": "Elementary",
+     "grade": "B",
+     "prior": "C",
+     "charter": false,
+     "id": "2151"
+    },
+    {
+     "name": "John F. Turner Sr. Elementary School",
+     "type": "Elementary",
+     "grade": "C",
+     "prior": "C",
+     "charter": false,
+     "id": "2121"
+    },
+    {
+     "name": "Jupiter Elementary School",
+     "type": "Elementary",
+     "grade": "B",
+     "prior": "C",
+     "charter": false,
+     "id": "2191"
+    },
+    {
+     "name": "Lockmar Elementary School",
+     "type": "Elementary",
+     "grade": "C",
+     "prior": "B",
+     "charter": false,
+     "id": "2111"
+    },
+    {
+     "name": "Palm Bay Elementary School",
+     "type": "Elementary",
+     "grade": "B",
+     "prior": "B",
+     "charter": false,
+     "id": "2081"
+    },
+    {
+     "name": "Port Malabar Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "C",
+     "charter": false,
+     "id": "2061"
+    },
+    {
+     "name": "Riviera Elementary School",
+     "type": "Elementary",
+     "grade": "A",
+     "prior": "A",
+     "charter": false,
+     "id": "2171"
+    },
+    {
+     "name": "Sunrise Elementary School",
+     "type": "Elementary",
+     "grade": "B",
+     "prior": "B",
+     "charter": false,
+     "id": "2221"
+    },
+    {
+     "name": "Westside Elementary School",
+     "type": "Elementary",
+     "grade": "B",
+     "prior": "B",
+     "charter": false,
+     "id": "2212"
+    },
+    {
+     "name": "Southwest Middle School",
+     "type": "Middle",
+     "grade": "C",
+     "prior": "C",
+     "charter": false,
+     "id": "2122"
+    },
+    {
+     "name": "Bayside High School",
+     "type": "High",
+     "grade": "B",
+     "prior": "B",
+     "charter": false,
+     "id": "2211"
+    },
+    {
+     "name": "Heritage High School",
+     "type": "High",
+     "grade": "B",
+     "prior": "B",
+     "charter": false,
+     "id": "2311"
+    },
+    {
+     "name": "Odyssey Preparatory Charter Academy",
+     "type": "Elementary",
+     "grade": "B",
+     "prior": "B",
+     "charter": true,
+     "id": "6541"
+    },
+    {
+     "name": "Odyssey Charter School",
+     "type": "Combination",
+     "grade": "A",
+     "prior": "A",
+     "charter": true,
+     "id": "6507"
+    },
+    {
+     "name": "Palm Bay Academy Charter School",
+     "type": "Combination",
+     "grade": "C",
+     "prior": "C",
+     "charter": true,
+     "id": "6501"
+    },
+    {
+     "name": "Pineapple Cove Classical Academy (Palm Bay)",
+     "type": "Combination",
+     "grade": "A",
+     "prior": "A",
+     "charter": true,
+     "id": "6543"
+    },
+    {
+     "name": "Pineapple Cove Classical Academy at Lockmar",
+     "type": "Combination",
+     "grade": "B",
+     "prior": "B",
+     "charter": true,
+     "id": "6529"
+    },
+    {
+     "name": "Royal Palm Charter School",
+     "type": "Combination",
+     "grade": "B",
+     "prior": "C",
+     "charter": true,
+     "id": "6509"
+    }
+   ],
+   "counts": {
+    "A": 4,
+    "B": 12,
+    "C": 4,
+    "D": 0,
+    "F": 0
+   },
+   "note": ""
+  },
+  "safety": {
+   "agency": "Palm Bay Police Department",
+   "pop": 146929,
+   "violent": 437,
+   "property": 1421,
+   "vRate": 3.0,
+   "pRate": 9.7,
+   "note": ""
+  }
+ },
+ {
+  "id": "south-county",
+  "name": "Malabar, Grant-Valkaria and Micco",
+  "region": "South Brevard",
+  "side": "Mainland",
+  "buy": "Malabar, Grant-Valkaria, Micco",
+  "tagline": "Old Florida, acreage and a slower pace",
+  "overview": "South Brevard's rural towns offer acreage, horse properties and river views with an old Florida feel. Grant-Valkaria has celebrated its fishing village heritage with the volunteer-run Grant Seafood Festival every year since 1966. Micco includes Barefoot Bay, a large manufactured-home community.",
+  "highlights": [
+   "Grant Seafood Festival, held each year in late February or early March",
+   "Malabar Scrub Sanctuary hiking trails",
+   "Valkaria Airport for private pilots",
+   "Indian River views and fishing"
+  ],
+  "dining": [
+   "Yellow Dog Cafe (Malabar)"
+  ],
+  "diningNote": "Palm Bay and Sebastian are a short drive for more choices.",
+  "entertainment": "Small-town festivals, fishing, horseback riding and nature trails.",
+  "consider": [
+   "A well and septic system is common, so plan for those inspections.",
+   "Longer drives to shopping, hospitals and the beaches.",
+   "Check zoning if you plan to keep horses or build outbuildings."
+  ],
+  "link": "https://bluemarlinre.com/community/grant-valkaria/",
+  "schools": {
+   "list": [],
+   "counts": {
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "F": 0
+   },
+   "note": "No graded public schools are located in Malabar, Grant-Valkaria or Micco. Students attend schools in nearby communities."
+  },
+  "safety": {
+   "agency": "Brevard County Sheriff's Office",
+   "pop": 258675,
+   "violent": 371,
+   "property": 1775,
+   "vRate": 1.4,
+   "pRate": 6.9,
+   "note": "Malabar and Grant-Valkaria are not reported separately. Micco is unincorporated. Covers all of unincorporated Brevard County plus Cape Canaveral and Palm Shores, so it is not specific to this community."
+  }
+ }
 ]
