@@ -22,7 +22,7 @@ content here produces inaccurate answers about the business.
 ## Pages
 
 - [Home](https://garrettsmithhomes.com/): Free home valuation request, agent
-  profile, featured communities, relocation overview and contact.
+  profile, client reviews from Google, relocation overview and contact.
 - [Open Houses](https://garrettsmithhomes.com/open-houses/): Upcoming open
   houses hosted by Garrett Smith, with RSVP, calendar links, directions and
   open house alert signup by city.

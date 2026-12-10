@@ -34,7 +34,7 @@
 <meta name="geo.region" content="US-FL">
 <meta name="geo.placename" content="Brevard County, Florida">
 
-<link rel="stylesheet" href="/styles.css?v=29">
+<link rel="stylesheet" href="/styles.css?v=30">
 
 <!-- Structured data. TODO: replace telephone, email and address with real values. -->
 <script type="application/ld+json">
@@ -82,7 +82,7 @@
       <a href="/open-houses/">Open Houses</a>
       <a href="/relocating/">Relocating</a>
       <a href="#about">About</a>
-      <a href="#communities">Communities</a>
+      <a href="#reviews">Reviews</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="header-icons">
@@ -220,17 +220,21 @@
     </div>
   </section>
 
-  <section class="section" id="communities">
+  <section class="section" id="reviews" aria-labelledby="rv-title">
     <div class="wrap">
-      <p class="eyebrow center">Local Knowledge</p>
-      <h2 class="center">Explore Brevard Communities</h2>
-      <ul class="communities">
-        <li><a href="https://bluemarlinre.com/community/mims/" target="_blank" rel="noopener">Mims</a></li><li><a href="https://bluemarlinre.com/community/titusville/" target="_blank" rel="noopener">Titusville</a></li><li><a href="https://bluemarlinre.com/community/port-st-john/" target="_blank" rel="noopener">Port St. John</a></li>
-        <li><a href="https://bluemarlinre.com/community/cocoa/" target="_blank" rel="noopener">Cocoa</a></li><li><a href="https://bluemarlinre.com/community/cape-canaveral-florida-real-estate/" target="_blank" rel="noopener">Cape Canaveral</a></li><li><a href="https://bluemarlinre.com/community/cocoa-beach-florida-real-estate/" target="_blank" rel="noopener">Cocoa Beach</a></li>
-        <li><a href="https://bluemarlinre.com/community/rockledge-florida-real-estate/" target="_blank" rel="noopener">Rockledge</a></li><li><a href="https://bluemarlinre.com/community/merritt-island/" target="_blank" rel="noopener">Merritt Island</a></li><li><a href="https://bluemarlinre.com/community/viera-florida-real-estate/" target="_blank" rel="noopener">Viera</a></li>
-        <li><a href="https://bluemarlinre.com/community/satellite-beach-florida-real-estate/" target="_blank" rel="noopener">Satellite Beach</a></li><li><a href="https://bluemarlinre.com/community/melbourne-florida-real-estate/" target="_blank" rel="noopener">Melbourne</a></li><li><a href="https://bluemarlinre.com/community/indialantic-florida-real-estate/" target="_blank" rel="noopener">Indialantic</a></li>
-        <li><a href="https://bluemarlinre.com/community/palm-bay-florida-real-estate/" target="_blank" rel="noopener">Palm Bay</a></li><li><a href="https://bluemarlinre.com/community/indian-harbour-beach/" target="_blank" rel="noopener">Indian Harbour Beach</a></li><li><a href="https://bluemarlinre.com/community/grant-valkaria/" target="_blank" rel="noopener">Grant-Valkaria</a></li>
-      </ul>
+      <p class="eyebrow center">Client Reviews</p>
+      <h2 class="center" id="rv-title">What Clients Say About Garrett</h2>
+      <div class="rv-summary" data-rv-summary hidden></div>
+      <div class="rv-list" data-rv-list hidden></div>
+      <div class="rv-empty" data-rv-empty hidden>
+        <p class="rv-empty-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <p><strong>Worked with Garrett?</strong> His Google profile is new, so your review would be one of the first. It only takes a minute and helps other buyers and sellers on the Space Coast.</p>
+      </div>
+      <p class="rv-actions">
+        <a class="btn" href="https://search.google.com/local/writereview?placeid=ChIJec3_oLhvBSMRZOS1IvLyhdU" target="_blank" rel="noopener">Leave a Google Review</a>
+        <a class="btn outline" data-rv-all href="https://maps.google.com/?cid=15385970823759520868" target="_blank" rel="noopener">See Garrett on Google</a>
+      </p>
+      <p class="rv-attr">Ratings and reviews from Google Maps</p>
     </div>
   </section>
 
@@ -476,5 +480,6 @@
     .catch(function () { window.vfAddressReady = false; });
 })();
 </script>
+<script src="/reviews.js?v=1" defer></script>
 </body>
 </html>
