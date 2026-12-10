@@ -416,3 +416,7 @@ section[id]{scroll-margin-top:84px}
   .page-sign{background:#fff}
   .sign-page{box-shadow:none;margin:0;width:8.5in;height:11in;min-height:0}
 }
+/* Anything marked hidden stays hidden, even when a layout rule sets display */
+[hidden]{display:none !important}
+.oh-list{grid-template-columns:repeat(auto-fill,minmax(320px,380px));justify-content:center}
+@media (max-width:640px){.oh-list{grid-template-columns:1fr}}
