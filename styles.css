@@ -418,5 +418,5 @@ section[id]{scroll-margin-top:84px}
 }
 /* Anything marked hidden stays hidden, even when a layout rule sets display */
 [hidden]{display:none !important}
-.oh-list{grid-template-columns:repeat(auto-fill,minmax(320px,380px));justify-content:center}
+.oh-list{grid-template-columns:repeat(auto-fit,minmax(320px,380px));justify-content:center}
 @media (max-width:640px){.oh-list{grid-template-columns:1fr}}
