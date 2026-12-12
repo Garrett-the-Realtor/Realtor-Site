@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Portal | Garrett Smith, REALTOR®</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/portal.css?v=1">
+</head>
+<body>
+<section class="auth" id="login" hidden>
+  <form class="auth-card" id="login-form" novalidate>
+    <img src="/logo-black.png" alt="Blue Marlin Real Estate">
+    <h1>Client Portal</h1>
+    <p class="lead">Sign in to see where your sale or purchase stands, your key dates and your team.</p>
+    <p class="msg err" id="login-err" role="alert" hidden></p>
+    <label class="field"><span>Email</span><input type="email" id="email" autocomplete="username" required></label>
+    <label class="field"><span>Password</span><input type="password" id="password" autocomplete="current-password" required></label>
+    <button class="btn" type="submit" id="login-btn">Sign In</button>
+    <p class="auth-foot">New here? Use the invite link Garrett sent you.<br>Forgot your password? Call or text Garrett at <a href="tel:+13214974898">321-497-4898</a> for a new link.</p>
+    <p class="auth-foot"><a href="https://garrettsmithhomes.com/">Back to garrettsmithhomes.com</a></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="pbar"><div class="pbar-in">
+    <a href="https://garrettsmithhomes.com/"><img src="/logo-black.png" alt="Blue Marlin Real Estate"></a>
+    <span class="pbar-title">Client Portal</span>
+    <span class="pbar-sp"></span>
+    <a class="linkbtn" id="admin-link" href="/admin" hidden>Admin</a>
+    <span class="pbar-user" id="user-name"></span>
+    <button class="linkbtn" id="logout" type="button">Sign out</button>
+  </div></header>
+  <main class="wrap" id="main"></main>
+</div>
+<script src="/common.js?v=1"></script>
+<script src="/app.js?v=1"></script>
+</body>
+</html>

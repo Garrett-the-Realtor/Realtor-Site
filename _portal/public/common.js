@@ -1,0 +1,60 @@
+/* Shared helpers for the client portal pages. Everything is built with DOM methods, never innerHTML, so client data can't inject markup. */
+window.GS = (function () {
+  function h(tag, attrs, ...kids) {
+    const n = document.createElement(tag);
+    if (attrs) for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === "class") n.className = v;
+      else if (k === "text") n.textContent = v;
+      else if (k === "style") n.style.cssText = v; // CSSOM, allowed by the strict CSP
+      else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? "" : v);
+    }
+    for (const k of kids.flat()) if (k != null && k !== false) n.append(k.nodeType ? k : String(k));
+    return n;
+  }
+  async function api(path, opts = {}) {
+    const init = { method: opts.method || "GET", headers: {}, credentials: "same-origin" };
+    if (opts.body !== undefined) { init.headers["Content-Type"] = "application/json"; init.body = JSON.stringify(opts.body); }
+    const r = await fetch(path, init);
+    let data = {};
+    try { data = await r.json(); } catch (e) {}
+    if (!r.ok) { const err = new Error(data.error || "Something went wrong."); err.status = r.status; throw err; }
+    return data;
+  }
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function parseDate(s) { if (!s) return null; const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); }
+  function fmtDate(s, long) {
+    const d = parseDate(s); if (!d) return "";
+    const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getDay()];
+    return (long ? day + ", " : "") + MONTHS[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
+  }
+  function daysUntil(s) {
+    const d = parseDate(s); if (!d) return null;
+    const t = new Date(); t.setHours(0, 0, 0, 0);
+    return Math.round((d - t) / 86400000);
+  }
+  function relDays(n) {
+    if (n == null) return "";
+    if (n === 0) return "Today";
+    if (n === 1) return "Tomorrow";
+    if (n === -1) return "Yesterday";
+    return n > 0 ? "In " + n + " days" : Math.abs(n) + " days ago";
+  }
+  function telHref(p) { const d = (p || "").replace(/[^\d+]/g, ""); return d ? "tel:" + (d.length === 10 ? "+1" + d : d) : null; }
+  function ics(title, date, detail) {
+    const d = parseDate(date); if (!d) return;
+    const pad = (n) => String(n).padStart(2, "0");
+    const ymd = (x) => x.getFullYear() + pad(x.getMonth() + 1) + pad(x.getDate());
+    const end = new Date(d); end.setDate(end.getDate() + 1);
+    const esc = (s) => String(s || "").replace(/[\\;,]/g, (m) => "\\" + m).replace(/\n/g, "\\n");
+    const body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Garrett Smith//Client Portal//EN", "BEGIN:VEVENT",
+      "UID:" + Date.now() + "@portal.garrettsmithhomes.com", "DTSTAMP:" + ymd(new Date()) + "T000000Z",
+      "DTSTART;VALUE=DATE:" + ymd(d), "DTEND;VALUE=DATE:" + ymd(end), "SUMMARY:" + esc(title), "DESCRIPTION:" + esc(detail),
+      "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const a = h("a", { href: URL.createObjectURL(new Blob([body], { type: "text/calendar" })), download: title.replace(/[^\w ]+/g, "").trim().replace(/\s+/g, "-") + ".ics" });
+    document.body.append(a); a.click(); a.remove();
+  }
+  function initials(name) { return (name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join(""); }
+  return { h, api, fmtDate, daysUntil, relDays, telHref, ics, initials, parseDate };
+})();

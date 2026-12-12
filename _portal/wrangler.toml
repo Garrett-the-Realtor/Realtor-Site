@@ -1,0 +1,24 @@
+# Garrett Smith client portal (portal.garrettsmithhomes.com)
+# Deployed by .github/workflows/deploy-portal.yml whenever files in _portal/ change.
+name = "garrett-client-portal"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+routes = [
+  { pattern = "portal.garrettsmithhomes.com", custom_domain = true }
+]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "none"
+not_found_handling = "none"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "garrett-client-portal"
+database_id = "60f36965-b067-4393-9222-5b324cbda947"
+
+[observability]
+enabled = true
