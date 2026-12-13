@@ -290,11 +290,21 @@ section[id]{scroll-margin-top:84px}
 .vf-suggest li.is-active,.vf-suggest li:hover{background:#e9f7fd}
 .vf-suggest li.vf-credit{cursor:default;font-size:.7rem;color:#888;text-align:right;padding:4px 12px;background:none}
 /* Buyer / Seller switch */
-.vf-toggle{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 20px;background:#eef3f6;border-radius:8px}
+.vf-toggle{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin:0 0 20px;background:#eef3f6;border-radius:8px}
 .vf-tab{font-family:var(--head);font-weight:600;font-size:.9rem;padding:10px 12px;border:0;border-radius:6px;background:transparent;color:var(--deep);cursor:pointer}
 .vf-tab.is-active{background:var(--deep);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 .vf-tab:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-.valuation-form[data-mode="seller"] .vf-buyer-only,.valuation-form[data-mode="buyer"] .vf-seller-only{display:none}
+.valuation-form:not([data-mode="seller"]) .vf-seller-only,.valuation-form:not([data-mode="buyer"]) .vf-buyer-only,.valuation-form:not([data-mode="rental"]) .vf-rental-only,.valuation-form[data-mode="seller"] .vf-search-only{display:none}
+/* Rental: tenant or landlord */
+.vf-role{border:0;margin:0;padding:0;min-width:0}
+.vf-role legend{padding:0;font-family:var(--head);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--deep)}
+.vf-role-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.vf-fields .vf-role-opts label{flex-direction:row;align-items:flex-start;gap:9px;margin:0;padding:11px 12px;border:1px solid var(--grey);border-radius:6px;background:#fff;cursor:pointer;text-transform:none;letter-spacing:0;font-family:var(--body);font-weight:400;font-size:.85rem;color:#555;text-align:left;line-height:1.35}
+.vf-fields .vf-role-opts label:hover{border-color:var(--cyan)}
+.vf-fields .vf-role-opts label:has(input:checked){border-color:var(--deep);background:#e9f7fd;box-shadow:inset 0 0 0 1px var(--deep)}
+.vf-fields .vf-role-opts input[type=radio]{flex:none;width:17px;height:17px;margin:1px 0 0;padding:0;border:0;box-shadow:none;accent-color:var(--deep)}
+.vf-role-opts strong{display:block;font-family:var(--head);font-size:.95rem;color:var(--ink)}
+@media (max-width:420px){.vf-role-opts{grid-template-columns:1fr}}
 .vf-opt{text-transform:none;letter-spacing:0;font-weight:400;color:#777}
 /* Cities multi-select */
 .vf-cities{position:relative;display:flex;flex-direction:column}
@@ -557,13 +567,3 @@ section[id]{scroll-margin-top:84px}
 .home-oh-actions{text-align:center;margin:26px 0 0}
 .home-oh-empty .home-oh-actions{margin-top:18px}
 .oh-card{scroll-margin-top:110px}
-
-/* ---- contact form ---- */
-.cf{background:var(--white);border-radius:8px;padding:28px;margin:34px auto 0;max-width:640px;text-align:left;box-shadow:0 8px 26px rgba(0,0,0,.07)}
-.cf h3{font-size:1.25rem;color:var(--deep);margin:0 0 16px;text-align:center}
-.cf .vf-fields textarea{padding:12px;font-size:1rem;margin-top:6px;border:1px solid var(--grey);border-radius:3px;font-family:var(--body);resize:vertical;min-height:110px;text-transform:none;letter-spacing:0;font-weight:400;color:var(--ink)}
-.cf .vf-fields textarea:focus{outline:2px solid var(--cyan);outline-offset:1px}
-.cf-note{font-size:.78rem;color:#666;text-align:center;margin:8px 0 0}
-.cf .vf-done{text-align:center}
-.cf .vf-done h3{margin-bottom:6px}
-@media (max-width:600px){.cf{padding:22px 18px}.cf .vf-fields{grid-template-columns:1fr}}

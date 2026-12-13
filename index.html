@@ -34,7 +34,7 @@
 <meta name="geo.region" content="US-FL">
 <meta name="geo.placename" content="Brevard County, Florida">
 
-<link rel="stylesheet" href="/styles.css?v=34">
+<link rel="stylesheet" href="/styles.css?v=35">
 
 <!-- Structured data. TODO: replace telephone, email and address with real values. -->
 <script type="application/ld+json">
@@ -102,9 +102,10 @@
       <h1>Find Your Place on the Space Coast</h1>
       <p class="sub">Garrett Smith, REALTOR&reg; &middot; Blue Marlin Real Estate</p>
       <form class="valuation-form" id="valuation" novalidate data-mode="seller">
-        <div class="vf-toggle" role="tablist" aria-label="I am a">
-          <button type="button" role="tab" class="vf-tab is-active" data-mode="seller" aria-selected="true">I&rsquo;m Selling</button>
-          <button type="button" role="tab" class="vf-tab" data-mode="buyer" aria-selected="false">I&rsquo;m Buying</button>
+        <div class="vf-toggle" role="tablist" aria-label="I am interested in">
+          <button type="button" role="tab" class="vf-tab is-active" data-mode="seller" aria-selected="true">Selling</button>
+          <button type="button" role="tab" class="vf-tab" data-mode="buyer" aria-selected="false">Buying</button>
+          <button type="button" role="tab" class="vf-tab" data-mode="rental" aria-selected="false">Rental</button>
         </div>
         <input type="hidden" name="lead_type" value="seller">
         <div class="vf-head">
@@ -112,13 +113,22 @@
           <p class="vf-seller-only">Get a free, personalized home valuation from Garrett within 24 hours.</p>
           <h2 class="vf-buyer-only">Find Your Space Coast Home</h2>
           <p class="vf-buyer-only">Tell Garrett where you&rsquo;re looking and he&rsquo;ll reach out with homes that fit.</p>
+          <h2 class="vf-rental-only">Rentals on the Space Coast</h2>
+          <p class="vf-rental-only">Looking for a place to rent, or have a property to rent out? Garrett will reach out within 24 hours.</p>
         </div>
         <div class="vf-fields">
           <label>First Name <input type="text" name="first_name" autocomplete="given-name" required></label>
           <label>Last Name <input type="text" name="last_name" autocomplete="family-name" required></label>
           <label class="vf-wide">Email Address <input type="email" name="email" autocomplete="email" required></label>
-          <label class="vf-wide vf-buyer-only"><span>Phone Number <span class="vf-opt">(optional)</span></span> <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="(321) 555-0123" disabled></label>
-          <div class="vf-wide vf-buyer-only vf-cities">
+          <label class="vf-wide"><span>Phone Number <span class="vf-opt">(optional)</span></span> <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="(321) 555-0123"></label>
+          <fieldset class="vf-wide vf-rental-only vf-role">
+            <legend class="vf-label">I Am A</legend>
+            <div class="vf-role-opts">
+              <label><input type="radio" name="rental_role" value="tenant" disabled> <span><strong>Tenant</strong> Looking for a place to rent</span></label>
+              <label><input type="radio" name="rental_role" value="landlord" disabled> <span><strong>Landlord</strong> Have a property to rent out</span></label>
+            </div>
+          </fieldset>
+          <div class="vf-wide vf-search-only vf-cities">
             <span class="vf-label" id="vf-cities-label">Cities of Interest</span>
             <button type="button" class="vf-cities-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="vf-cities-label">Select one or more cities</button>
             <div class="vf-cities-panel" hidden>
@@ -177,6 +187,7 @@
         <p class="vf-status" role="status" aria-live="polite"></p>
         <p class="vf-fine vf-seller-only">By submitting, you agree to be contacted by Garrett Smith about your home&rsquo;s value.</p>
         <p class="vf-fine vf-buyer-only">By submitting, you agree to be contacted by Garrett Smith about buying a home.</p>
+        <p class="vf-fine vf-rental-only">By submitting, you agree to be contacted by Garrett Smith about your rental.</p>
       </form>
     </div>
   </section>
@@ -253,38 +264,13 @@
     <div class="wrap narrow center">
       <p class="eyebrow">Contact</p>
       <h2>Let's Talk</h2>
-      <p>Call, text or email Garrett directly, or send a message below.</p>
+      <p>Call, text or email Garrett directly, or <a href="#valuation">use the form at the top of the page</a> to tell him whether you&rsquo;re selling, buying or renting.</p>
       <div class="contact-actions">
         <a class="btn" href="tel:+13214974898">Call 321.497.4898</a>
         <a class="btn" href="sms:+13214974898">Send a Text</a>
         <a class="btn outline" href="mailto:ggsmithrealestate@gmail.com?subject=Real%20estate%20inquiry%20from%20garrettsmithhomes.com">Send an Email</a>
       </div>
       <p class="contact-direct"><a href="mailto:ggsmithrealestate@gmail.com">ggsmithrealestate@gmail.com</a></p>
-      <form class="cf" id="contact-form" novalidate>
-        <h3>Send Garrett a Message</h3>
-        <input type="hidden" name="lead_type" value="contact">
-        <div class="vf-fields">
-          <label>First Name<input type="text" name="first_name" autocomplete="given-name" required></label>
-          <label>Last Name<input type="text" name="last_name" autocomplete="family-name" required></label>
-          <label>Email Address<input type="email" name="email" autocomplete="email" required></label>
-          <label>Phone (Optional)<input type="tel" name="phone" autocomplete="tel"></label>
-          <label class="vf-wide">I'm Interested In
-            <select name="interest" required>
-              <option value="" selected disabled>Choose one</option>
-              <option>Buying a home</option>
-              <option>Selling a home</option>
-              <option>Renting</option>
-              <option>Relocating to the Space Coast</option>
-              <option>Something else</option>
-            </select>
-          </label>
-          <label class="vf-wide">Message<textarea name="message" rows="4" maxlength="2000" required></textarea></label>
-          <div class="vf-hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
-        </div>
-        <button class="btn vf-submit" type="submit">Send Message</button>
-        <p class="vf-status" role="status" aria-live="polite"></p>
-        <p class="cf-note">By sending, you agree to be contacted by Garrett Smith about your message.</p>
-      </form>
     </div>
   </section>
 
@@ -329,10 +315,10 @@
   var HOOK = "https://hooks.zapier.com/hooks/catch/29761017/CAfN4Sjg3E9q8YgKC/";
   var status = form.querySelector(".vf-status");
   var btn = form.querySelector(".vf-submit");
-  var LABEL = { seller: "Get My Home Value", buyer: "Start My Home Search" };
+  var LABEL = { seller: "Get My Home Value", buyer: "Start My Home Search", rental: "Send My Rental Request" };
   function setStatus(msg, isErr) { status.textContent = msg; status.className = "vf-status" + (isErr ? " is-error" : ""); }
 
-  /* Buyer / Seller switch: inputs in the hidden half are disabled so they are not sent */
+  /* Selling / Buying / Rental switch: inputs in hidden sections are disabled so they are not sent */
   function setMode(mode) {
     form.dataset.mode = mode;
     form.elements.lead_type.value = mode;
@@ -341,6 +327,8 @@
     });
     form.querySelectorAll(".vf-seller-only input, .vf-seller-only select").forEach(function (el) { el.disabled = mode !== "seller"; });
     form.querySelectorAll(".vf-buyer-only input").forEach(function (el) { el.disabled = mode !== "buyer"; });
+    form.querySelectorAll(".vf-rental-only input").forEach(function (el) { el.disabled = mode !== "rental"; });
+    form.querySelectorAll(".vf-search-only input[type=hidden]").forEach(function (el) { el.disabled = mode === "seller"; });
     btn.textContent = LABEL[mode]; setStatus("", false); closeCities();
   }
   form.querySelectorAll(".vf-tab").forEach(function (t) { t.addEventListener("click", function () { setMode(t.dataset.mode); }); });
@@ -382,16 +370,18 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var mode = form.dataset.mode;
-    if (mode === "buyer") refresh();
+    var search = mode !== "seller";
+    if (search) refresh();
     var data = new FormData(form);
-    var need = mode === "buyer" ? ["first_name", "last_name", "email"] : ["first_name", "last_name", "email", "address", "condition"];
+    var need = search ? ["first_name", "last_name", "email"] : ["first_name", "last_name", "email", "address", "condition"];
     var missing = need.filter(function (k) { return !String(data.get(k) || "").trim(); });
     var email = String(data.get("email") || "").trim();
     if (missing.length) { setStatus("Please fill in every required field.", true); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setStatus("Please enter a valid email address.", true); return; }
-    if (mode === "buyer") {
-      var digits = String(data.get("phone") || "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
-      if (digits && digits.length !== 10) { setStatus("Please enter a 10-digit phone number, or leave it blank.", true); return; }
+    var digits = String(data.get("phone") || "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+    if (digits && digits.length !== 10) { setStatus("Please enter a 10-digit phone number, or leave it blank.", true); form.elements.phone.focus(); return; }
+    if (mode === "rental" && !data.get("rental_role")) { setStatus("Please choose Tenant or Landlord.", true); return; }
+    if (search) {
       if (!String(data.get("cities") || "").trim()) { setStatus("Please choose at least one city.", true); cbtn.focus(); return; }
     } else if (window.vfAddressReady && form.elements.address_verified.value !== "yes") {
       setStatus("Please choose your address from the dropdown list.", true); form.elements.address.focus(); return;
@@ -407,6 +397,10 @@
         var first = String(data.get("first_name")).trim().replace(/[<>&"]/g, "");
         var msg = mode === "buyer"
           ? "<p>Garrett will reach out within 24 hours to talk about homes in the areas you picked.</p>"
+          : mode === "rental"
+          ? (data.get("rental_role") === "landlord"
+            ? "<p>Garrett will reach out within 24 hours to talk about renting out your property.</p>"
+            : "<p>Garrett will reach out within 24 hours to talk about rentals in the areas you picked.</p>")
           : "<p>Garrett will email your personalized home valuation within 24 hours.</p>";
         form.innerHTML = '<div class="vf-done"><h2>Thank you, ' + first + "!</h2>" + msg +
           '<p>Questions sooner? Call or text <a href="tel:+13214974898">321.497.4898</a>.</p></div>';
@@ -510,7 +504,6 @@
 <script src="/open-houses/data.js?v=1"></script>
 <script src="/open-houses/oh.js?v=1"></script>
 <script src="/open-houses/home-preview.js?v=1"></script>
-<script src="/contact-form.js?v=1" defer></script>
 <script src="/reviews.js?v=2" defer></script>
 </body>
 </html>
