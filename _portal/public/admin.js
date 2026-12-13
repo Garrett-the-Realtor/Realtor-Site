@@ -25,7 +25,8 @@
 
   function msg(text, ok) { return h("p", { class: "msg " + (ok ? "ok" : "err"), role: ok ? "status" : "alert", text }); }
 
-  function inviteBox(link, name) {
+  const GMAIL_ACCOUNT = "ggsmithrealestate@gmail.com";
+  function inviteBox(link, name, email) {
     const input = h("input", { type: "text", readonly: true, value: link, "aria-label": "Invite link", onfocus: (e) => e.target.select() });
     const copied = h("span", { class: "hint" });
     const subject = encodeURIComponent("Your client portal with Garrett Smith");
@@ -36,7 +37,8 @@
       h("div", { class: "actions" },
         h("button", { class: "btn small", type: "button", onclick: async () => { try { await navigator.clipboard.writeText(link); copied.textContent = "Copied"; } catch (e) { input.select(); copied.textContent = "Press Ctrl+C or Cmd+C to copy"; } } }, "Copy link"),
         h("a", { class: "btn small ghost", href: "sms:?&body=" + encodeURIComponent("Hi " + name.split(" ")[0] + ", here's your link to set up your client portal with me: " + link) }, "Text it"),
-        h("a", { class: "btn small ghost", href: "mailto:?subject=" + subject + "&body=" + body }, "Email it"),
+        h("a", { class: "btn small ghost", target: "_blank", rel: "noopener",
+          href: "https://mail.google.com/mail/?authuser=" + encodeURIComponent(GMAIL_ACCOUNT) + "&view=cm&fs=1&to=" + encodeURIComponent(email || "") + "&su=" + subject + "&body=" + body }, "Email it with Gmail"),
         copied));
   }
 
@@ -55,11 +57,11 @@
       e.preventDefault(); err.replaceChildren();
       try {
         const r = await api("/api/admin/clients", { method: "POST", body: { name: name.value, email: email.value, phone: phone.value } });
-        const n = name.value;
+        const n = name.value, em = email.value;
         name.value = email.value = phone.value = "";
         await listClients();
         const box = document.getElementById("c-" + r.id);
-        if (box) { box.append(inviteBox(r.invite, n)); box.scrollIntoView({ block: "center" }); }
+        if (box) { box.append(inviteBox(r.invite, n, em)); box.scrollIntoView({ block: "center" }); }
       } catch (x) { err.replaceChildren(msg(x.message)); }
     } },
       h("h2", { text: "Add a client" }), err,
@@ -92,7 +94,7 @@
           h("a", { class: "btn small ghost", href: "/?preview=" + encodeURIComponent(c.id) }, "View as client"),
           h("button", { class: "btn small ghost", type: "button", onclick: async () => {
             const reset = c.active && confirm("Reset " + c.name + "'s password? Their current password will stop working and the new link lets them choose a new one.\n\nPress Cancel to just make a fresh link without resetting.");
-            try { const r = await api("/api/admin/clients/" + c.id + "/invite", { method: "POST", body: { reset } }); out.replaceChildren(inviteBox(r.invite, c.name)); } catch (x) { out.replaceChildren(msg(x.message)); }
+            try { const r = await api("/api/admin/clients/" + c.id + "/invite", { method: "POST", body: { reset } }); out.replaceChildren(inviteBox(r.invite, c.name, c.email)); } catch (x) { out.replaceChildren(msg(x.message)); }
           } }, c.active ? "New sign-in link" : "New invite link"),
           h("button", { class: "btn small ghost", type: "button", onclick: () => editClient(c, out) }, "Edit"),
           h("button", { class: "btn small danger", type: "button", onclick: async () => {
