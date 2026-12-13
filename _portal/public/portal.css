@@ -185,3 +185,8 @@ button,input,select,textarea{font:inherit}
 .side-badge.st-search,.side-badge.st-active{background:#e3f1e9;color:var(--ok)}
 .side-badge.st-under_contract{background:#fff1dc;color:var(--warn)}
 .side-badge.st-closed{background:#eceae6;color:#555}
+
+.deal-meta a{color:var(--deep);font-weight:600}
+.deal-meta a:hover{color:var(--cyan)}
+.deal-price{font-family:var(--head);font-weight:600;color:var(--ink)}
+.field > a.hint{display:inline-block;margin-top:5px;font-weight:600;color:var(--deep)}

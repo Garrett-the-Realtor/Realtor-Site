@@ -204,7 +204,7 @@
     }
 
     async function save() {
-      const body = { title: f.title.value, side: f.side.value, status: f.status.value, property_address: f.property_address.value, price: f.price.value,
+      const body = { title: f.title.value, side: f.side.value, status: f.status.value, property_address: f.property_address.value, price: GS.money(f.price.value),
         contract_date: f.contract_date.value, closing_date: f.closing_date.value, note: f.note.value, steps, contacts };
       status.replaceChildren(h("span", { class: "hint", text: "Saving..." }));
       try {
@@ -215,7 +215,21 @@
 
     window.onbeforeunload = () => (dirty ? true : undefined);
     drawSteps(); drawContacts();
-    [inp("title"), inp("property_address"), inp("price"), inp("contract_date", "date"), inp("closing_date", "date")].forEach((el) => el.addEventListener("input", markDirty));
+    [inp("title"), inp("property_address"), inp("price", "text", { inputmode: "numeric", placeholder: "$0", autocomplete: "off" }), inp("contract_date", "date"), inp("closing_date", "date")].forEach((el) => el.addEventListener("input", markDirty));
+    f.price.value = GS.money(f.price.value);
+    f.price.addEventListener("input", () => {
+      // Keep the cursor in place relative to the digits while reformatting.
+      const el = f.price, pos = el.selectionStart, digitsBefore = el.value.slice(0, pos).replace(/\D/g, "").length;
+      el.value = GS.money(el.value);
+      let i = 0, seen = 0;
+      while (i < el.value.length && seen < digitsBefore) { if (/\d/.test(el.value[i])) seen++; i++; }
+      if (!digitsBefore) i = el.value ? 1 : 0;
+      el.setSelectionRange(i, i);
+    });
+    const zLink = h("a", { class: "hint", target: "_blank", rel: "noopener", text: "Open on Zillow" });
+    const syncZillow = () => { const u = GS.zillowUrl(f.property_address.value || (f.side.value === "seller" ? f.title.value : "")); zLink.hidden = !u; if (u) zLink.href = u; };
+    [f.property_address, f.title, f.side].forEach((el) => el.addEventListener("input", syncZillow));
+    syncZillow();
     [f.side, f.status, f.note].forEach((el) => el.addEventListener("input", markDirty));
 
     main.replaceChildren(
@@ -232,7 +246,7 @@
           h("label", { class: "field" }, h("span", { text: "Type" }), f.side),
           h("label", { class: "field" }, h("span", { text: "Status" }), f.status)),
         h("div", { class: "row" },
-          h("label", { class: "field" }, h("span", { text: "Property address" }), f.property_address),
+          h("div", { class: "field" }, h("label", null, h("span", { text: "Property address" }), f.property_address), zLink),
           h("label", { class: "field" }, h("span", { text: "Price" }), f.price),
           h("label", { class: "field" }, h("span", { text: "Contract (effective) date" }), f.contract_date),
           h("label", { class: "field" }, h("span", { text: "Closing date" }), f.closing_date)),

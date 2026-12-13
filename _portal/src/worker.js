@@ -41,6 +41,10 @@ const cleanEmail = (v) => {
   const e = clean(v, 160).toLowerCase();
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e) ? e : "";
 };
+const cleanMoney = (v) => {
+  const digits = String(v == null ? "" : v).split(".")[0].replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 12);
+  return digits ? "$" + Number(digits).toLocaleString("en-US") : "";
+};
 const cleanDate = (v) => (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
 const now = () => Date.now();
 
@@ -274,7 +278,7 @@ async function api(req, env, url) {
       const status = normalizeStatus(side, clean(body.status, 20));
       const stmts = [env.DB.prepare(
         "UPDATE deals SET title = ?, side = ?, status = ?, property_address = ?, price = ?, contract_date = ?, closing_date = ?, note = ?, updated_at = ? WHERE id = ?"
-      ).bind(clean(body.title, 160) || deal.title, side, status, clean(body.property_address, 200), clean(body.price, 40),
+      ).bind(clean(body.title, 160) || deal.title, side, status, clean(body.property_address, 200), cleanMoney(body.price),
         cleanDate(body.contract_date), cleanDate(body.closing_date), cleanText(body.note, 2000), now(), deal.id)];
       stmts.push(env.DB.prepare("DELETE FROM steps WHERE deal_id = ?").bind(deal.id));
       const steps = Array.isArray(body.steps) ? body.steps.slice(0, 60) : [];

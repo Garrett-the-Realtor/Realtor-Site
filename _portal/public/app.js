@@ -135,7 +135,7 @@
         h("span", { class: "side-badge " + deal.side, text: deal.side === "seller" ? "Selling" : "Buying" }),
         h("span", { class: "side-badge st-" + deal.status, style: "margin-left:6px", text: GS.statusLabel(deal.side, deal.status) }),
         h("h2", { text: deal.title }),
-        h("div", { class: "deal-meta", text: [deal.property_address && deal.property_address !== deal.title ? deal.property_address : "", deal.price].filter(Boolean).join(" · ") }))),
+        dealMeta(deal))),
       h("div", { class: "progress" },
         h("div", { class: "progress-top" }, h("span", null, "Step ", h("strong", { text: String(Math.min(cur + 1, steps.length)) }), " of " + steps.length + ": " + (steps[cur] ? steps[cur].title : "")), h("span", { text: pct + "% complete" })),
         h("div", { class: "bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct), "aria-label": "Progress" }, h("span", { style: "width:" + pct + "%" }))),
@@ -150,6 +150,20 @@
 
     kids.push(h("div", { class: "grid" }, h("div", null, head, timeline), sidebar(deal)));
     main.replaceChildren(...kids);
+  }
+
+  function dealMeta(deal) {
+    const addr = GS.dealAddress(deal);
+    const zurl = GS.zillowUrl(addr);
+    const showAddr = addr && addr !== deal.title;
+    const price = GS.money(deal.price);
+    const bits = [];
+    if (showAddr) bits.push(zurl ? h("a", { href: zurl, target: "_blank", rel: "noopener", text: addr }) : addr);
+    if (price) bits.push(h("span", { class: "deal-price", text: price }));
+    if (zurl && !showAddr) bits.push(h("a", { href: zurl, target: "_blank", rel: "noopener", text: "View on Zillow" }));
+    const out = h("div", { class: "deal-meta" });
+    bits.forEach((b, i) => { if (i) out.append(" · "); out.append(b); });
+    return out;
   }
 
   function sidebar(deal) {

@@ -65,5 +65,17 @@ window.GS = (function () {
     const hit = all.find(([v]) => v === status);
     return hit ? hit[1] : side === "buyer" ? "Search" : "Active";
   }
-  return { STATUSES, statusLabel, h, api, fmtDate, daysUntil, relDays, telHref, ics, initials, parseDate };
+  // "$689,000" from anything with digits ("689000", "689,000", "$689k" keeps digits only). Cents are dropped.
+  function money(v) {
+    const digits = String(v == null ? "" : v).split(".")[0].replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 12);
+    return digits ? "$" + Number(digits).toLocaleString("en-US") : "";
+  }
+  // Zillow address search; an exact address opens that home's page.
+  function zillowUrl(address) {
+    const a = String(address || "").trim();
+    if (!/\d/.test(a)) return "";
+    return "https://www.zillow.com/homes/" + encodeURIComponent(a.replace(/\s*,\s*/g, ", ").replace(/\s+/g, "-")).replace(/%2C/g, ",") + "_rb/";
+  }
+  function dealAddress(d) { return d.property_address || (d.side === "seller" ? d.title : ""); }
+  return { money, zillowUrl, dealAddress, STATUSES, statusLabel, h, api, fmtDate, daysUntil, relDays, telHref, ics, initials, parseDate };
 })();
