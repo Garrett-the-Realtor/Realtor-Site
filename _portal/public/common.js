@@ -56,5 +56,14 @@ window.GS = (function () {
     document.body.append(a); a.click(); a.remove();
   }
   function initials(name) { return (name || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join(""); }
-  return { h, api, fmtDate, daysUntil, relDays, telHref, ics, initials, parseDate };
+  const STATUSES = {
+    seller: [["prep", "Listing Prep"], ["active", "Active"], ["under_contract", "Under Contract"], ["closed", "Closed"]],
+    buyer: [["search", "Search"], ["under_contract", "Under Contract"], ["closed", "Closed"]],
+  };
+  function statusLabel(side, status) {
+    const all = STATUSES.seller.concat(STATUSES.buyer);
+    const hit = all.find(([v]) => v === status);
+    return hit ? hit[1] : side === "buyer" ? "Search" : "Active";
+  }
+  return { STATUSES, statusLabel, h, api, fmtDate, daysUntil, relDays, telHref, ics, initials, parseDate };
 })();

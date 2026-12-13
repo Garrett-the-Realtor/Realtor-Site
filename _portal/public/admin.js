@@ -104,7 +104,8 @@
         h("div", null,
           h("span", { class: "side-badge " + d.side, text: d.side === "seller" ? "Selling" : "Buying" }), " ",
           h("span", { class: "t", text: d.title }),
-          h("div", { class: "s", text: [d.status === "closed" ? "Closed" : d.current_step ? "Now: " + d.current_step : "", d.closing_date ? "Closing " + fmtDate(d.closing_date) : ""].filter(Boolean).join(" · ") })),
+          h("span", { class: "side-badge st-" + d.status, style: "margin-left:6px", text: GS.statusLabel(d.side, d.status) }),
+          h("div", { class: "s", text: [d.status !== "closed" && d.current_step ? "Now: " + d.current_step : "", d.closing_date ? "Closing " + fmtDate(d.closing_date) : ""].filter(Boolean).join(" · ") })),
         h("a", { class: "btn small", href: "#deal/" + encodeURIComponent(d.id) }, "Update")));
     }
     if (!c.deals.length) box.append(h("p", { class: "hint", text: "No transactions yet. Add a buying or selling transaction. A client can have both." }));
@@ -144,7 +145,15 @@
     const f = {};
     const inp = (k, type, extra) => (f[k] = h("input", Object.assign({ type: type || "text", value: deal[k] || "" }, extra || {})));
     f.side = h("select", null, h("option", { value: "buyer", text: "Buying", selected: deal.side === "buyer" }), h("option", { value: "seller", text: "Selling", selected: deal.side === "seller" }));
-    f.status = h("select", null, h("option", { value: "active", text: "Active", selected: deal.status !== "closed" }), h("option", { value: "closed", text: "Closed", selected: deal.status === "closed" }));
+    f.status = h("select");
+    function fillStatus(side, current) {
+      const list = GS.STATUSES[side];
+      let pick = current;
+      if (!list.some(([v]) => v === pick)) pick = pick === "active" && side === "buyer" ? "search" : pick === "search" && side === "seller" ? "prep" : list[0][0];
+      f.status.replaceChildren(...list.map(([v, label]) => h("option", { value: v, text: label, selected: v === pick })));
+    }
+    fillStatus(deal.side, deal.status);
+    f.side.addEventListener("change", () => fillStatus(f.side.value, f.status.value));
     f.note = h("textarea", { placeholder: "Optional message shown at the top of the client's page" });
     f.note.value = deal.note || "";
     const stepsBox = h("div");

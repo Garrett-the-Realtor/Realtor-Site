@@ -179,3 +179,9 @@ button,input,select,textarea{font:inherit}
   .toggle button{flex-direction:column;align-items:flex-start;gap:2px;border-radius:9px;padding:9px 12px;text-align:left}
   .toggle button small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 }
+
+/* transaction status badges */
+.side-badge.st-prep{background:#efeafc;color:#5b3fa0}
+.side-badge.st-search,.side-badge.st-active{background:#e3f1e9;color:var(--ok)}
+.side-badge.st-under_contract{background:#fff1dc;color:var(--warn)}
+.side-badge.st-closed{background:#eceae6;color:#555}

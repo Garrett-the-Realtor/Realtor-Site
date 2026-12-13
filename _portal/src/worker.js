@@ -44,6 +44,18 @@ const cleanEmail = (v) => {
 const cleanDate = (v) => (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null);
 const now = () => Date.now();
 
+// Transaction statuses, in order, for each side.
+const STATUSES = {
+  seller: ["prep", "active", "under_contract", "closed"],
+  buyer: ["search", "under_contract", "closed"],
+};
+function normalizeStatus(side, status) {
+  if (STATUSES[side].includes(status)) return status;
+  if (status === "active" && side === "buyer") return "search";
+  if (status === "search" && side === "seller") return "prep";
+  return STATUSES[side][0];
+}
+
 function cookie(token, maxAgeSec) {
   return `${SESSION_COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${maxAgeSec}`;
 }
@@ -240,7 +252,7 @@ async function api(req, env, url) {
     if (!user) return fail(400, "Pick a client first.");
     const id = newId();
     const title = clean(body.title, 160) || (side === "buyer" ? "Home search" : "Selling your home");
-    const stmts = [env.DB.prepare("INSERT INTO deals (id, user_id, side, title, status, created_at, updated_at) VALUES (?, ?, ?, ?, 'active', ?, ?)").bind(id, user.id, side, title, now(), now())];
+    const stmts = [env.DB.prepare("INSERT INTO deals (id, user_id, side, title, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(id, user.id, side, title, STATUSES[side][0], now(), now())];
     TEMPLATES[side].forEach(([t, detail, todo], i) => {
       stmts.push(env.DB.prepare("INSERT INTO steps (id, deal_id, pos, title, detail, client_todo, due_date, state) VALUES (?, ?, ?, ?, ?, ?, NULL, ?)").bind(newId(), id, i, t, detail, todo, i === 0 ? "current" : "upcoming"));
     });
@@ -258,10 +270,11 @@ async function api(req, env, url) {
     }
     if (!parts[2] && method === "PUT") {
       // Full save of the deal: details, steps and contacts in one batch.
-      const status = body.status === "closed" ? "closed" : "active";
+      const side = body.side === "seller" ? "seller" : "buyer";
+      const status = normalizeStatus(side, clean(body.status, 20));
       const stmts = [env.DB.prepare(
         "UPDATE deals SET title = ?, side = ?, status = ?, property_address = ?, price = ?, contract_date = ?, closing_date = ?, note = ?, updated_at = ? WHERE id = ?"
-      ).bind(clean(body.title, 160) || deal.title, body.side === "seller" ? "seller" : "buyer", status, clean(body.property_address, 200), clean(body.price, 40),
+      ).bind(clean(body.title, 160) || deal.title, side, status, clean(body.property_address, 200), clean(body.price, 40),
         cleanDate(body.contract_date), cleanDate(body.closing_date), cleanText(body.note, 2000), now(), deal.id)];
       stmts.push(env.DB.prepare("DELETE FROM steps WHERE deal_id = ?").bind(deal.id));
       const steps = Array.isArray(body.steps) ? body.steps.slice(0, 60) : [];

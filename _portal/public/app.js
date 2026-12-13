@@ -133,7 +133,7 @@
     const head = h("div", { class: "card", role: data.deals.length > 1 ? "tabpanel" : null, "aria-labelledby": data.deals.length > 1 ? "tab-" + deal.id : null },
       h("div", { class: "deal-head" }, h("div", null,
         h("span", { class: "side-badge " + deal.side, text: deal.side === "seller" ? "Selling" : "Buying" }),
-        deal.status === "closed" ? h("span", { class: "side-badge closed-badge", style: "margin-left:6px", text: "Closed" }) : null,
+        h("span", { class: "side-badge st-" + deal.status, style: "margin-left:6px", text: GS.statusLabel(deal.side, deal.status) }),
         h("h2", { text: deal.title }),
         h("div", { class: "deal-meta", text: [deal.property_address && deal.property_address !== deal.title ? deal.property_address : "", deal.price].filter(Boolean).join(" · ") }))),
       h("div", { class: "progress" },
