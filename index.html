@@ -34,7 +34,7 @@
 <meta name="geo.region" content="US-FL">
 <meta name="geo.placename" content="Brevard County, Florida">
 
-<link rel="stylesheet" href="/styles.css?v=33">
+<link rel="stylesheet" href="/styles.css?v=34">
 
 <!-- Structured data. TODO: replace telephone, email and address with real values. -->
 <script type="application/ld+json">
@@ -253,13 +253,38 @@
     <div class="wrap narrow center">
       <p class="eyebrow">Contact</p>
       <h2>Let's Talk</h2>
-      <p>Call, text or email Garrett directly.</p>
+      <p>Call, text or email Garrett directly, or send a message below.</p>
       <div class="contact-actions">
         <a class="btn" href="tel:+13214974898">Call 321.497.4898</a>
         <a class="btn" href="sms:+13214974898">Send a Text</a>
         <a class="btn outline" href="mailto:ggsmithrealestate@gmail.com?subject=Real%20estate%20inquiry%20from%20garrettsmithhomes.com">Send an Email</a>
       </div>
       <p class="contact-direct"><a href="mailto:ggsmithrealestate@gmail.com">ggsmithrealestate@gmail.com</a></p>
+      <form class="cf" id="contact-form" novalidate>
+        <h3>Send Garrett a Message</h3>
+        <input type="hidden" name="lead_type" value="contact">
+        <div class="vf-fields">
+          <label>First Name<input type="text" name="first_name" autocomplete="given-name" required></label>
+          <label>Last Name<input type="text" name="last_name" autocomplete="family-name" required></label>
+          <label>Email Address<input type="email" name="email" autocomplete="email" required></label>
+          <label>Phone (Optional)<input type="tel" name="phone" autocomplete="tel"></label>
+          <label class="vf-wide">I'm Interested In
+            <select name="interest" required>
+              <option value="" selected disabled>Choose one</option>
+              <option>Buying a home</option>
+              <option>Selling a home</option>
+              <option>Renting</option>
+              <option>Relocating to the Space Coast</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label class="vf-wide">Message<textarea name="message" rows="4" maxlength="2000" required></textarea></label>
+          <div class="vf-hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+        </div>
+        <button class="btn vf-submit" type="submit">Send Message</button>
+        <p class="vf-status" role="status" aria-live="polite"></p>
+        <p class="cf-note">By sending, you agree to be contacted by Garrett Smith about your message.</p>
+      </form>
     </div>
   </section>
 
@@ -485,6 +510,7 @@
 <script src="/open-houses/data.js?v=1"></script>
 <script src="/open-houses/oh.js?v=1"></script>
 <script src="/open-houses/home-preview.js?v=1"></script>
+<script src="/contact-form.js?v=1" defer></script>
 <script src="/reviews.js?v=2" defer></script>
 </body>
 </html>
