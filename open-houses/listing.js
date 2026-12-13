@@ -19,7 +19,7 @@
         ? '<p class="oh-host">Host tools: <a href="/open-houses/sign/?id=' + encodeURIComponent(o.id) + '" target="_blank">Print door sign</a> &middot; ' +
           '<a href="/open-houses/sign-in/?id=' + encodeURIComponent(o.id) + '" target="_blank">Open sign-in page</a></p>'
         : "";
-      return '<article class="oh-card" data-i="' + i + '">' +
+      return '<article class="oh-card" id="oh-' + e(o.id) + '" data-i="' + i + '">' +
         '<div class="oh-photo">' + photo +
           '<div class="oh-date"><span>' + e(d.dow) + '</span><strong>' + e(d.num) + '</strong><span>' + e(d.mon) + '</span></div>' +
           (o.sample ? '<span class="oh-sample">Sample</span>' : '') +
@@ -59,6 +59,10 @@
         '</div>' +
       '</article>';
     }).join("");
+
+    /* Links from the home page point at one card: scroll to it once the cards exist */
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && target.classList.contains("oh-card")) setTimeout(function () { target.scrollIntoView({ block: "start" }); }, 0);
 
     /* Search markup (public listings only) */
     var events = houses.filter(function (o) { return !o.sample; }).map(function (o) {

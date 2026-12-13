@@ -546,3 +546,14 @@ section[id]{scroll-margin-top:84px}
 /* ---- client login link ---- */
 .main-nav a.nav-login{border:2px solid currentColor;border-radius:3px;padding:6px 12px}
 .main-nav a.nav-login:hover{background:var(--cyan);border-color:var(--cyan);color:var(--white)}
+
+/* ---- home: upcoming open houses preview ---- */
+.home-oh-list{margin-top:34px}
+.home-oh-card .oh-photo{display:block}
+.home-oh-card .oh-street a{color:inherit;text-decoration:none}
+.home-oh-card .oh-street a:hover{color:var(--deep)}
+.home-oh-empty{max-width:640px;margin:30px auto 0;text-align:center;background:var(--white);border-radius:8px;padding:26px 28px;box-shadow:0 6px 22px rgba(0,0,0,.06)}
+.home-oh-empty p{margin:0}
+.home-oh-actions{text-align:center;margin:26px 0 0}
+.home-oh-empty .home-oh-actions{margin-top:18px}
+.oh-card{scroll-margin-top:110px}

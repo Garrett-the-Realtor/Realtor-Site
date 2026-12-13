@@ -34,7 +34,7 @@
 <meta name="geo.region" content="US-FL">
 <meta name="geo.placename" content="Brevard County, Florida">
 
-<link rel="stylesheet" href="/styles.css?v=32">
+<link rel="stylesheet" href="/styles.css?v=33">
 
 <!-- Structured data. TODO: replace telephone, email and address with real values. -->
 <script type="application/ld+json">
@@ -78,10 +78,10 @@
     <a class="logo" href="#top"><img class="logo-light" src="/assets/logo-white.png" alt="Blue Marlin Real Estate"><img class="logo-dark" src="/assets/logo-black.png" alt="" aria-hidden="true"></a>
     <nav class="main-nav" aria-label="Main">
       <a href="#top">Home</a>
-      <a href="https://bluemarlinre.com/homes-for-sale-search-advanced/" target="_blank" rel="noopener">Properties</a>
-      <a href="/open-houses/">Open Houses</a>
-      <a href="/relocating/">Relocating</a>
       <a href="#about">About</a>
+      <a href="https://bluemarlinre.com/homes-for-sale-search-advanced/" target="_blank" rel="noopener">Properties</a>
+      <a href="/relocating/">Relocating</a>
+      <a href="/open-houses/">Open Houses</a>
       <a href="#reviews">Reviews</a>
       <a href="#contact">Contact</a>
       <a class="nav-login" href="https://portal.garrettsmithhomes.com/">Client Login</a>
@@ -209,15 +209,16 @@
     </div>
   </section>
 
-  <section class="section dark">
+  <section class="section alt" id="open-houses" aria-labelledby="home-oh-title">
     <div class="wrap">
-      <p class="eyebrow center">Proven Performance</p>
-      <h2 class="center">By The Numbers</h2>
-      <div class="stat-grid">
-        <div><strong data-stat="total-sales">$4B</strong><span data-stat-label="total-sales">Total Sales</span></div>
-        <div><strong data-stat="annual-sales">$731M</strong><span data-stat-label="annual-sales">2025 Sales</span></div>
+      <p class="eyebrow center">Come Take a Look</p>
+      <h2 class="center" id="home-oh-title">Upcoming Open Houses</h2>
+      <div class="oh-list home-oh-list" id="home-oh-list" hidden></div>
+      <div class="home-oh-empty" id="home-oh-empty" hidden>
+        <p><strong>No open houses are scheduled right now.</strong> Check back soon, or sign up for alerts and Garrett will let you know when one opens near you.</p>
+        <p class="home-oh-actions"><a class="btn" href="/open-houses/#alerts">Get Open House Alerts</a></p>
       </div>
-      <p class="stats-note">Blue Marlin Real Estate brokerage totals, as of <span data-stats-asof>December 2026</span></p>
+      <p class="home-oh-actions"><a class="btn outline" id="home-oh-more" href="/open-houses/">See All Open Houses</a></p>
     </div>
   </section>
 
@@ -481,6 +482,9 @@
     .catch(function () { window.vfAddressReady = false; });
 })();
 </script>
+<script src="/open-houses/data.js?v=1"></script>
+<script src="/open-houses/oh.js?v=1"></script>
+<script src="/open-houses/home-preview.js?v=1"></script>
 <script src="/reviews.js?v=2" defer></script>
 </body>
 </html>
