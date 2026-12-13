@@ -52,11 +52,20 @@ const now = () => Date.now();
 const STATUSES = {
   seller: ["prep", "active", "under_contract", "closed"],
   buyer: ["search", "under_contract", "closed"],
+  landlord: ["prep", "active", "lease_pending", "leased"],
+  tenant: ["search", "applied", "lease_pending", "leased"],
 };
+const SIDES = Object.keys(STATUSES);
+const cleanSide = (v) => (SIDES.includes(v) ? v : "buyer");
 function normalizeStatus(side, status) {
   if (STATUSES[side].includes(status)) return status;
-  if (status === "active" && side === "buyer") return "search";
-  if (status === "search" && side === "seller") return "prep";
+  const MAP = {
+    buyer: { active: "search", prep: "search", applied: "search", lease_pending: "under_contract", leased: "closed" },
+    seller: { search: "prep", applied: "active", lease_pending: "under_contract", leased: "closed" },
+    landlord: { search: "prep", applied: "active", under_contract: "lease_pending", closed: "leased" },
+    tenant: { prep: "search", active: "search", under_contract: "lease_pending", closed: "leased" },
+  };
+  if (MAP[side][status]) return MAP[side][status];
   return STATUSES[side][0];
 }
 
@@ -107,7 +116,7 @@ async function newInvite(env, userId, origin) {
 
 // ---------------------------------------------------------------- data
 async function dealsFor(env, userId) {
-  const deals = (await env.DB.prepare("SELECT * FROM deals WHERE user_id = ? ORDER BY status = 'closed', side DESC, created_at").bind(userId).all()).results;
+  const deals = (await env.DB.prepare("SELECT * FROM deals WHERE user_id = ? ORDER BY status IN ('closed', 'leased'), CASE side WHEN 'seller' THEN 0 WHEN 'buyer' THEN 1 WHEN 'landlord' THEN 2 ELSE 3 END, created_at").bind(userId).all()).results;
   for (const d of deals) {
     d.steps = (await env.DB.prepare("SELECT id, pos, title, detail, client_todo, due_date, state FROM steps WHERE deal_id = ? ORDER BY pos").bind(d.id).all()).results;
     d.contacts = (await env.DB.prepare("SELECT id, pos, role, name, company, phone, email FROM contacts WHERE deal_id = ? ORDER BY pos").bind(d.id).all()).results;
@@ -251,11 +260,11 @@ async function api(req, env, url) {
   }
 
   if (parts[0] === "deals" && parts.length === 1 && method === "POST") {
-    const side = body.side === "seller" ? "seller" : "buyer";
+    const side = cleanSide(body.side);
     const user = await env.DB.prepare("SELECT id FROM users WHERE id = ? AND role = 'client'").bind(clean(body.user_id, 40)).first();
     if (!user) return fail(400, "Pick a client first.");
     const id = newId();
-    const title = clean(body.title, 160) || (side === "buyer" ? "Home search" : "Selling your home");
+    const title = clean(body.title, 160) || ({ buyer: "Home search", seller: "Selling your home", tenant: "Rental search", landlord: "Your rental property" })[side];
     const stmts = [env.DB.prepare("INSERT INTO deals (id, user_id, side, title, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(id, user.id, side, title, STATUSES[side][0], now(), now())];
     TEMPLATES[side].forEach(([t, detail, todo], i) => {
       stmts.push(env.DB.prepare("INSERT INTO steps (id, deal_id, pos, title, detail, client_todo, due_date, state) VALUES (?, ?, ?, ?, ?, ?, NULL, ?)").bind(newId(), id, i, t, detail, todo, i === 0 ? "current" : "upcoming"));
@@ -274,7 +283,7 @@ async function api(req, env, url) {
     }
     if (!parts[2] && method === "PUT") {
       // Full save of the deal: details, steps and contacts in one batch.
-      const side = body.side === "seller" ? "seller" : "buyer";
+      const side = cleanSide(body.side);
       const status = normalizeStatus(side, clean(body.status, 20));
       const stmts = [env.DB.prepare(
         "UPDATE deals SET title = ?, side = ?, status = ?, property_address = ?, price = ?, contract_date = ?, closing_date = ?, note = ?, updated_at = ? WHERE id = ?"

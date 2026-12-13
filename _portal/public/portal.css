@@ -190,3 +190,17 @@ button,input,select,textarea{font:inherit}
 .deal-meta a:hover{color:var(--cyan)}
 .deal-price{font-family:var(--head);font-weight:600;color:var(--ink)}
 .field > a.hint{display:inline-block;margin-top:5px;font-weight:600;color:var(--deep)}
+
+.side-badge.landlord{background:#e4f2ef;color:#1c6b5e}
+.side-badge.tenant{background:#eaf0fb;color:#2f4f8f}
+.side-badge.st-lease_pending,.side-badge.st-applied{background:#fff1dc;color:var(--warn)}
+.side-badge.st-leased{background:#eceae6;color:#555}
+
+/* switch with 3 or more transactions */
+.toggle{border-radius:14px}
+.toggle button{border-radius:10px}
+@media (max-width:700px){
+  .toggle{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toggle button{min-width:0}
+  .toggle button small{display:block;width:100%}
+}

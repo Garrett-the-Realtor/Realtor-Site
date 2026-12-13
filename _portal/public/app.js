@@ -1,4 +1,4 @@
-/* Client dashboard: sign in, buyer/seller toggle, step-by-step tracker, key dates and contacts. */
+/* Client dashboard: sign in, buying/selling/rental toggle, step-by-step tracker, key dates and contacts. */
 (function () {
   const { h, api, fmtDate, daysUntil, relDays, telHref, ics, initials } = GS;
   const $ = (id) => document.getElementById(id);
@@ -40,7 +40,7 @@
     $("admin-link").hidden = !(previewId || data.user.role === "admin");
     const want = (location.hash || "").slice(1);
     const idx = data.deals.findIndex((d) => d.id === want);
-    active = idx >= 0 ? idx : Math.max(0, data.deals.findIndex((d) => d.status !== "closed"));
+    active = idx >= 0 ? idx : Math.max(0, data.deals.findIndex((d) => !GS.isDone(d.status)));
     render();
   }
 
@@ -114,7 +114,7 @@
       const tabs = h("div", { class: "toggle", role: "tablist", "aria-label": "Your transactions" });
       data.deals.forEach((d, i) => tabs.append(h("button", { type: "button", role: "tab", "aria-selected": String(i === active), id: "tab-" + d.id,
         onclick: () => { active = i; history.replaceState(null, "", (previewId ? "?preview=" + encodeURIComponent(previewId) : location.pathname) + "#" + d.id); render(); } },
-        d.side === "seller" ? "Selling" : "Buying", h("small", { text: d.title }))));
+        GS.sideTab(d.side), h("small", { text: d.title }))));
       kids.push(tabs);
     }
 
@@ -132,7 +132,7 @@
 
     const head = h("div", { class: "card", role: data.deals.length > 1 ? "tabpanel" : null, "aria-labelledby": data.deals.length > 1 ? "tab-" + deal.id : null },
       h("div", { class: "deal-head" }, h("div", null,
-        h("span", { class: "side-badge " + deal.side, text: deal.side === "seller" ? "Selling" : "Buying" }),
+        h("span", { class: "side-badge " + deal.side, text: GS.sideLabel(deal.side) }),
         h("span", { class: "side-badge st-" + deal.status, style: "margin-left:6px", text: GS.statusLabel(deal.side, deal.status) }),
         h("h2", { text: deal.title }),
         dealMeta(deal))),
@@ -178,8 +178,14 @@
       if (up.length) out.push(h("div", { class: "card" }, h("h2", { text: "Upcoming dates" }),
         h("ul", { class: "upcoming-list" }, up.map((s) => h("li", null, h("span", { text: s.title }), h("time", { datetime: s.due_date, text: fmtDate(s.due_date) }))))));
     }
-    out.push(h("div", { class: "card warn-card" }, h("h3", { text: "Protect yourself from wire fraud" }),
-      h("p", { text: "Garrett and this portal will never send you wiring instructions. Before you wire any money, call the title company at a phone number you looked up yourself to confirm the instructions. Emails asking you to wire money or change wiring details are a common scam." })));
+    const rental = deal && (deal.side === "tenant" || deal.side === "landlord");
+    out.push(rental
+      ? h("div", { class: "card warn-card" }, h("h3", { text: "Protect yourself from rental scams" }),
+          h("p", { text: deal.side === "tenant"
+            ? "Garrett and this portal will never ask you to wire money or pay with gift cards or payment apps. Before you pay an application fee, deposit or rent, confirm the payment details with Garrett by phone. Listings priced far below similar homes, or landlords who can't meet you or show the home, are common scams."
+            : "Garrett and this portal will never ask you to wire money. Confirm any request to change where rent or a deposit is sent with Garrett by phone. Be wary of applicants who overpay and ask for a refund, or who want to rent without seeing the home." }))
+      : h("div", { class: "card warn-card" }, h("h3", { text: "Protect yourself from wire fraud" }),
+          h("p", { text: "Garrett and this portal will never send you wiring instructions. Before you wire any money, call the title company at a phone number you looked up yourself to confirm the instructions. Emails asking you to wire money or change wiring details are a common scam." })));
     out.push(h("p", { class: "foot", text: "Garrett Smith, REALTOR® · Blue Marlin Real Estate · Equal Housing Opportunity" }));
     return h("aside", null, out);
   }

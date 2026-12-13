@@ -1,4 +1,4 @@
-/* Admin: add clients, send invite links, create buyer and seller deals, edit steps, dates and contacts. */
+/* Admin: add clients, send invite links, create buying, selling and rental transactions, edit steps, dates and contacts. */
 (function () {
   const { h, api, fmtDate } = GS;
   const main = document.getElementById("main");
@@ -91,6 +91,12 @@
         h("div", { class: "actions" },
           h("button", { class: "btn small", type: "button", onclick: () => newDeal(c.id, "buyer") }, "+ Buying"),
           h("button", { class: "btn small", type: "button", onclick: () => newDeal(c.id, "seller") }, "+ Selling"),
+          h("button", { class: "btn small", type: "button", onclick: () => out.replaceChildren(h("div", { class: "invite-box" },
+            h("strong", { text: "New rental for " + c.name + ": which side is your client on?" }),
+            h("div", { class: "actions", style: "margin-top:8px" },
+              h("button", { class: "btn small", type: "button", onclick: () => newDeal(c.id, "landlord") }, "Landlord (renting a home out)"),
+              h("button", { class: "btn small", type: "button", onclick: () => newDeal(c.id, "tenant") }, "Tenant (looking to rent)"),
+              h("button", { class: "btn small ghost", type: "button", onclick: () => out.replaceChildren() }, "Cancel")))) }, "+ Rental"),
           h("a", { class: "btn small ghost", href: "/?preview=" + encodeURIComponent(c.id) }, "View as client"),
           h("button", { class: "btn small ghost", type: "button", onclick: async () => {
             const reset = c.active && confirm("Reset " + c.name + "'s password? Their current password will stop working and the new link lets them choose a new one.\n\nPress Cancel to just make a fresh link without resetting.");
@@ -104,10 +110,10 @@
     for (const d of c.deals) {
       box.append(h("div", { class: "deal-row" },
         h("div", null,
-          h("span", { class: "side-badge " + d.side, text: d.side === "seller" ? "Selling" : "Buying" }), " ",
+          h("span", { class: "side-badge " + d.side, text: GS.sideLabel(d.side) }), " ",
           h("span", { class: "t", text: d.title }),
           h("span", { class: "side-badge st-" + d.status, style: "margin-left:6px", text: GS.statusLabel(d.side, d.status) }),
-          h("div", { class: "s", text: [d.status !== "closed" && d.current_step ? "Now: " + d.current_step : "", d.closing_date ? "Closing " + fmtDate(d.closing_date) : ""].filter(Boolean).join(" · ") })),
+          h("div", { class: "s", text: [!GS.isDone(d.status) && d.current_step ? "Now: " + d.current_step : "", d.closing_date ? "Closing " + fmtDate(d.closing_date) : ""].filter(Boolean).join(" · ") })),
         h("a", { class: "btn small", href: "#deal/" + encodeURIComponent(d.id) }, "Update")));
     }
     if (!c.deals.length) box.append(h("p", { class: "hint", text: "No transactions yet. Add a buying or selling transaction. A client can have both." }));
@@ -129,7 +135,13 @@
   }
 
   async function newDeal(userId, side) {
-    const title = prompt(side === "buyer" ? "Name this purchase (for example: Home search, or the address once under contract):" : "Address of the home being sold:", side === "buyer" ? "Home search" : "");
+    const ask = {
+      buyer: ["Name this purchase (for example: Home search, or the address once under contract):", "Home search"],
+      seller: ["Address of the home being sold:", ""],
+      landlord: ["Address of the rental property:", ""],
+      tenant: ["Name this rental (for example: Rental search, or the address once approved):", "Rental search"],
+    }[side];
+    const title = prompt(ask[0], ask[1]);
     if (title === null) return;
     try {
       const r = await api("/api/admin/deals", { method: "POST", body: { user_id: userId, side, title } });
@@ -146,12 +158,20 @@
     let contacts = deal.contacts.map((c) => ({ ...c }));
     const f = {};
     const inp = (k, type, extra) => (f[k] = h("input", Object.assign({ type: type || "text", value: deal[k] || "" }, extra || {})));
-    f.side = h("select", null, h("option", { value: "buyer", text: "Buying", selected: deal.side === "buyer" }), h("option", { value: "seller", text: "Selling", selected: deal.side === "seller" }));
+    f.side = h("select", null,
+      h("optgroup", { label: "Sale" }, ["buyer", "seller"].map((v) => h("option", { value: v, text: GS.sideLabel(v), selected: deal.side === v }))),
+      h("optgroup", { label: "Rental" }, ["landlord", "tenant"].map((v) => h("option", { value: v, text: GS.sideLabel(v), selected: deal.side === v }))));
     f.status = h("select");
     function fillStatus(side, current) {
       const list = GS.STATUSES[side];
       let pick = current;
-      if (!list.some(([v]) => v === pick)) pick = pick === "active" && side === "buyer" ? "search" : pick === "search" && side === "seller" ? "prep" : list[0][0];
+      const MAP = {
+        buyer: { active: "search", prep: "search", applied: "search", lease_pending: "under_contract", leased: "closed" },
+        seller: { search: "prep", applied: "active", lease_pending: "under_contract", leased: "closed" },
+        landlord: { search: "prep", applied: "active", under_contract: "lease_pending", closed: "leased" },
+        tenant: { prep: "search", active: "search", under_contract: "lease_pending", closed: "leased" },
+      };
+      if (!list.some(([v]) => v === pick)) pick = MAP[side][pick] || list[0][0];
       f.status.replaceChildren(...list.map(([v, label]) => h("option", { value: v, text: label, selected: v === pick })));
     }
     fillStatus(deal.side, deal.status);
@@ -227,7 +247,7 @@
       el.setSelectionRange(i, i);
     });
     const zLink = h("a", { class: "hint", target: "_blank", rel: "noopener", text: "Open on Zillow" });
-    const syncZillow = () => { const u = GS.zillowUrl(f.property_address.value || (f.side.value === "seller" ? f.title.value : "")); zLink.hidden = !u; if (u) zLink.href = u; };
+    const syncZillow = () => { const u = GS.zillowUrl(f.property_address.value || (f.side.value === "seller" || f.side.value === "landlord" ? f.title.value : "")); zLink.hidden = !u; if (u) zLink.href = u; };
     [f.property_address, f.title, f.side].forEach((el) => el.addEventListener("input", syncZillow));
     syncZillow();
     [f.side, f.status, f.note].forEach((el) => el.addEventListener("input", markDirty));

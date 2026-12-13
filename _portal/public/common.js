@@ -59,10 +59,20 @@ window.GS = (function () {
   const STATUSES = {
     seller: [["prep", "Listing Prep"], ["active", "Active"], ["under_contract", "Under Contract"], ["closed", "Closed"]],
     buyer: [["search", "Search"], ["under_contract", "Under Contract"], ["closed", "Closed"]],
+    landlord: [["prep", "Listing Prep"], ["active", "Active"], ["lease_pending", "Lease Pending"], ["leased", "Leased"]],
+    tenant: [["search", "Search"], ["applied", "Applied"], ["lease_pending", "Lease Pending"], ["leased", "Leased"]],
   };
+  const SIDES = {
+    seller: { label: "Selling", tab: "Selling" },
+    buyer: { label: "Buying", tab: "Buying" },
+    landlord: { label: "Rental: Landlord", tab: "Renting Out" },
+    tenant: { label: "Rental: Tenant", tab: "Renting" },
+  };
+  const sideLabel = (side) => (SIDES[side] || SIDES.buyer).label;
+  const sideTab = (side) => (SIDES[side] || SIDES.buyer).tab;
+  const isDone = (status) => status === "closed" || status === "leased";
   function statusLabel(side, status) {
-    const all = STATUSES.seller.concat(STATUSES.buyer);
-    const hit = all.find(([v]) => v === status);
+    const hit = (STATUSES[side] || []).find(([v]) => v === status) || [].concat(...Object.values(STATUSES)).find(([v]) => v === status);
     return hit ? hit[1] : side === "buyer" ? "Search" : "Active";
   }
   // "$689,000" from anything with digits ("689000", "689,000", "$689k" keeps digits only). Cents are dropped.
@@ -76,6 +86,6 @@ window.GS = (function () {
     if (!/\d/.test(a)) return "";
     return "https://www.zillow.com/homes/" + encodeURIComponent(a.replace(/\s*,\s*/g, ", ").replace(/\s+/g, "-")).replace(/%2C/g, ",") + "_rb/";
   }
-  function dealAddress(d) { return d.property_address || (d.side === "seller" ? d.title : ""); }
-  return { money, zillowUrl, dealAddress, STATUSES, statusLabel, h, api, fmtDate, daysUntil, relDays, telHref, ics, initials, parseDate };
+  function dealAddress(d) { return d.property_address || (d.side === "seller" || d.side === "landlord" ? d.title : ""); }
+  return { SIDES, sideLabel, sideTab, isDone, money, zillowUrl, dealAddress, STATUSES, statusLabel, h, api, fmtDate, daysUntil, relDays, telHref, ics, initials, parseDate };
 })();
