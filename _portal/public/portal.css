@@ -204,3 +204,7 @@ button,input,select,textarea{font:inherit}
   .toggle button{min-width:0}
   .toggle button small{display:block;width:100%}
 }
+
+.fub-link{display:grid;grid-template-columns:220px 1fr;gap:0 16px;align-items:start;border-top:1px solid var(--grey);padding-top:14px;margin-top:4px}
+.fub-link .hint{margin:22px 0 0}
+@media (max-width:700px){.fub-link{grid-template-columns:1fr}.fub-link .hint{margin:0}}

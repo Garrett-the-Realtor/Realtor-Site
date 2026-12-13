@@ -10,3 +10,10 @@ CREATE INDEX IF NOT EXISTS steps_deal ON steps(deal_id, pos);
 CREATE TABLE IF NOT EXISTS contacts (id TEXT PRIMARY KEY, deal_id TEXT NOT NULL, pos INTEGER NOT NULL, role TEXT, name TEXT, company TEXT, phone TEXT, email TEXT);
 CREATE INDEX IF NOT EXISTS contacts_deal ON contacts(deal_id, pos);
 CREATE TABLE IF NOT EXISTS rate_limits (key TEXT PRIMARY KEY, count INTEGER NOT NULL, window_start INTEGER NOT NULL);
+
+-- Follow Up Boss sync (added Dec 2026)
+ALTER TABLE deals ADD COLUMN fub_deal_id INTEGER;
+ALTER TABLE deals ADD COLUMN fub_stage TEXT;
+ALTER TABLE deals ADD COLUMN fub_synced_at INTEGER;
+CREATE INDEX IF NOT EXISTS deals_fub ON deals(fub_deal_id);
+CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);

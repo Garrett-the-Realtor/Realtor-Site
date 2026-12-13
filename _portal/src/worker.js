@@ -1,6 +1,7 @@
 // Garrett Smith client portal: API on Cloudflare Workers with a D1 database.
 // Static pages (login, dashboard, admin) are served from ./public by the assets binding.
 import { TEMPLATES } from "./templates.js";
+import { applyFubDeal } from "./fubsync.js";
 
 const SESSION_COOKIE = "gs_session";
 const SESSION_DAYS = 30;
@@ -120,7 +121,7 @@ async function dealsFor(env, userId) {
   for (const d of deals) {
     d.steps = (await env.DB.prepare("SELECT id, pos, title, detail, client_todo, due_date, state FROM steps WHERE deal_id = ? ORDER BY pos").bind(d.id).all()).results;
     d.contacts = (await env.DB.prepare("SELECT id, pos, role, name, company, phone, email FROM contacts WHERE deal_id = ? ORDER BY pos").bind(d.id).all()).results;
-    delete d.user_id;
+    delete d.user_id; delete d.fub_deal_id; delete d.fub_stage; delete d.fub_synced_at;
   }
   return deals;
 }
@@ -138,6 +139,16 @@ function agentInfo(env) {
 async function api(req, env, url) {
   const path = url.pathname;
   const method = req.method;
+
+  // Follow Up Boss deal updates, sent by Zapier with a private key (not from a browser).
+  if (path === "/api/hooks/fub-deal" && method === "POST") {
+    const row = await env.DB.prepare("SELECT value FROM settings WHERE key = 'fub_hook_key'").first();
+    const given = req.headers.get("X-Portal-Key") || "";
+    if (!row || !safeEqual(await sha256(given), await sha256(row.value))) return fail(401, "Bad key");
+    const payload = await req.json().catch(() => null);
+    if (!payload || !payload.deal) return fail(400, "Missing deal");
+    return json(await applyFubDeal(env, payload, { clean, cleanMoney, newId, now }));
+  }
 
   // Requests that change data must come from this site (blocks cross-site form posts).
   if (method !== "GET") {
@@ -285,10 +296,16 @@ async function api(req, env, url) {
       // Full save of the deal: details, steps and contacts in one batch.
       const side = cleanSide(body.side);
       const status = normalizeStatus(side, clean(body.status, 20));
+      const fubRaw = String(body.fub_deal_id == null ? "" : body.fub_deal_id).replace(/\D/g, "").slice(0, 10);
+      const fubId = fubRaw ? Number(fubRaw) : null;
+      if (fubId) {
+        const taken = await env.DB.prepare("SELECT id FROM deals WHERE fub_deal_id = ? AND id != ?").bind(fubId, deal.id).first();
+        if (taken) return fail(409, "That Follow Up Boss deal is already linked to another portal transaction.");
+      }
       const stmts = [env.DB.prepare(
-        "UPDATE deals SET title = ?, side = ?, status = ?, property_address = ?, price = ?, contract_date = ?, closing_date = ?, note = ?, updated_at = ? WHERE id = ?"
+        "UPDATE deals SET title = ?, side = ?, status = ?, property_address = ?, price = ?, contract_date = ?, closing_date = ?, note = ?, fub_deal_id = ?, updated_at = ? WHERE id = ?"
       ).bind(clean(body.title, 160) || deal.title, side, status, clean(body.property_address, 200), cleanMoney(body.price),
-        cleanDate(body.contract_date), cleanDate(body.closing_date), cleanText(body.note, 2000), now(), deal.id)];
+        cleanDate(body.contract_date), cleanDate(body.closing_date), cleanText(body.note, 2000), fubId, now(), deal.id)];
       stmts.push(env.DB.prepare("DELETE FROM steps WHERE deal_id = ?").bind(deal.id));
       const steps = Array.isArray(body.steps) ? body.steps.slice(0, 60) : [];
       steps.forEach((s, i) => {
