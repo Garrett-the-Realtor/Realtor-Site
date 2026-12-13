@@ -121,7 +121,7 @@ async function dealsFor(env, userId) {
   for (const d of deals) {
     d.steps = (await env.DB.prepare("SELECT id, pos, title, detail, client_todo, due_date, state FROM steps WHERE deal_id = ? ORDER BY pos").bind(d.id).all()).results;
     d.contacts = (await env.DB.prepare("SELECT id, pos, role, name, company, phone, email FROM contacts WHERE deal_id = ? ORDER BY pos").bind(d.id).all()).results;
-    delete d.user_id; delete d.fub_deal_id; delete d.fub_stage; delete d.fub_synced_at;
+    delete d.user_id; delete d.fub_deal_id; delete d.fub_stage; delete d.fub_synced_at; delete d.notify_client;
   }
   return deals;
 }
@@ -303,9 +303,9 @@ async function api(req, env, url) {
         if (taken) return fail(409, "That Follow Up Boss deal is already linked to another portal transaction.");
       }
       const stmts = [env.DB.prepare(
-        "UPDATE deals SET title = ?, side = ?, status = ?, property_address = ?, price = ?, contract_date = ?, closing_date = ?, note = ?, fub_deal_id = ?, updated_at = ? WHERE id = ?"
+        "UPDATE deals SET title = ?, side = ?, status = ?, property_address = ?, price = ?, contract_date = ?, closing_date = ?, note = ?, fub_deal_id = ?, notify_client = ?, updated_at = ? WHERE id = ?"
       ).bind(clean(body.title, 160) || deal.title, side, status, clean(body.property_address, 200), cleanMoney(body.price),
-        cleanDate(body.contract_date), cleanDate(body.closing_date), cleanText(body.note, 2000), fubId, now(), deal.id)];
+        cleanDate(body.contract_date), cleanDate(body.closing_date), cleanText(body.note, 2000), fubId, body.notify_client === false ? 0 : 1, now(), deal.id)];
       stmts.push(env.DB.prepare("DELETE FROM steps WHERE deal_id = ?").bind(deal.id));
       const steps = Array.isArray(body.steps) ? body.steps.slice(0, 60) : [];
       steps.forEach((s, i) => {

@@ -1,3 +1,5 @@
+import { stageEmail } from "./emails.js";
+
 // Applies a Follow Up Boss deal (sent by Zapier when a deal changes stage) to the linked portal transaction.
 
 // Follow Up Boss stage -> portal status and the step the client is on.
@@ -64,6 +66,7 @@ export async function applyFubDeal(env, payload, h) {
 
   // 3. Status and progress. Steps only move forward, so manual progress is never undone.
   const target = STAGE_MAP[side][norm(fd.stageName)];
+  let movedTo = -1;
   let status = deal.status;
   if (target) {
     if (status !== target.status) { changes.push(`status ${status} -> ${target.status}`); status = target.status; }
@@ -74,6 +77,7 @@ export async function applyFubDeal(env, payload, h) {
     if (t >= 0 && t > c) {
       steps.forEach((s, i) => { s.state = i < t ? "done" : i === t ? "current" : s.state === "done" ? "upcoming" : s.state === "current" ? "upcoming" : s.state; });
       changes.push(`now on "${steps[t].title}"`);
+      movedTo = t;
     }
   }
 
@@ -96,5 +100,23 @@ export async function applyFubDeal(env, payload, h) {
   ).bind(status, contract, closing, price, fubId, h.clean(fd.stageName || "", 60), h.now(), h.now(), deal.id)];
   for (const s of steps) stmts.push(env.DB.prepare("UPDATE steps SET state = ?, due_date = ? WHERE id = ?").bind(s.state, s.due_date, s.id));
   await env.DB.batch(stmts);
-  return { ok: true, matched: true, linkedNow, portalDealId: deal.id, stage: fd.stageName, changes };
+
+  // 5. Email the client when they reach a new step (and the transaction allows it).
+  let notify = null;
+  if (movedTo >= 0 && deal.notify_client !== 0) {
+    const user = await env.DB.prepare("SELECT name, email, pw_hash IS NOT NULL AS active FROM users WHERE id = ?").bind(deal.user_id).first();
+    if (user && user.email) {
+      const msg = stageEmail({
+        firstName: (user.name || "").split(" ")[0] || "there",
+        deal: { ...deal, status, contract_date: contract, closing_date: closing, price },
+        step: steps[movedTo],
+        next: steps[movedTo + 1] || null,
+        portalUrl: `https://portal.garrettsmithhomes.com/#${deal.id}`,
+        accountActive: !!user.active,
+        agent: { name: env.AGENT_NAME || "Garrett Smith", phone: env.AGENT_PHONE || "321-497-4898" },
+      });
+      notify = { to: user.email, ...msg };
+    }
+  }
+  return { ok: true, matched: true, linkedNow, portalDealId: deal.id, stage: fd.stageName, changes, notify };
 }

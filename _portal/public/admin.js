@@ -181,6 +181,7 @@
     const fubNote = deal.fub_synced_at
       ? "Last update from Follow Up Boss: " + (deal.fub_stage || "stage change") + ", " + new Date(deal.fub_synced_at).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })
       : deal.fub_deal_id ? "Linked. The next stage change in Follow Up Boss will update this transaction." : "Not linked yet.";
+    f.notify = h("input", { type: "checkbox", checked: deal.notify_client !== 0 });
     f.note = h("textarea", { placeholder: "Optional message shown at the top of the client's page" });
     f.note.value = deal.note || "";
     const stepsBox = h("div");
@@ -230,7 +231,7 @@
 
     async function save() {
       const body = { title: f.title.value, side: f.side.value, status: f.status.value, property_address: f.property_address.value, price: GS.money(f.price.value),
-        contract_date: f.contract_date.value, closing_date: f.closing_date.value, note: f.note.value, fub_deal_id: f.fub.value, steps, contacts };
+        contract_date: f.contract_date.value, closing_date: f.closing_date.value, note: f.note.value, fub_deal_id: f.fub.value, notify_client: f.notify.checked, steps, contacts };
       status.replaceChildren(h("span", { class: "hint", text: "Saving..." }));
       try {
         await api("/api/admin/deals/" + encodeURIComponent(deal.id), { method: "PUT", body });
@@ -256,6 +257,7 @@
     [f.property_address, f.title, f.side].forEach((el) => el.addEventListener("input", syncZillow));
     syncZillow();
     [f.side, f.status, f.note, f.fub].forEach((el) => el.addEventListener("input", markDirty));
+    f.notify.addEventListener("change", markDirty);
 
     main.replaceChildren(
       h("div", { class: "admin-top" }, h("div", null, h("a", { href: "#", text: "← All clients", onclick: (e) => { if (dirty && !confirm("Leave without saving?")) { e.preventDefault(); return; } dirty = false; } }), h("h1", { text: "Update transaction" })),
@@ -278,7 +280,8 @@
         h("label", { class: "field" }, h("span", { text: "Note to client" }), f.note),
         h("div", { class: "fub-link" },
           h("label", { class: "field" }, h("span", { text: "Follow Up Boss deal number" }), f.fub),
-          h("p", { class: "hint" }, "Link this transaction to its deal in Follow Up Boss (the number at the end of the deal's web address). When the deal changes stage, the client's status, progress, key dates and price update here automatically. ", h("strong", { text: fubNote })))),
+          h("p", { class: "hint" }, "Link this transaction to its deal in Follow Up Boss (the number at the end of the deal's web address). When the deal changes stage, the client's status, progress, key dates and price update here automatically. ", h("strong", { text: fubNote }),
+            h("label", { class: "check" }, f.notify, " Email the client from my Gmail when Follow Up Boss moves this deal to a new step")))),
       h("div", { class: "card editor" },
         h("div", { class: "admin-top", style: "margin-bottom:10px" }, h("h2", { style: "margin:0", text: "Steps" }),
           h("div", { class: "actions" },

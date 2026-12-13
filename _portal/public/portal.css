@@ -208,3 +208,6 @@ button,input,select,textarea{font:inherit}
 .fub-link{display:grid;grid-template-columns:220px 1fr;gap:0 16px;align-items:start;border-top:1px solid var(--grey);padding-top:14px;margin-top:4px}
 .fub-link .hint{margin:22px 0 0}
 @media (max-width:700px){.fub-link{grid-template-columns:1fr}.fub-link .hint{margin:0}}
+
+.check{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-weight:600;color:var(--ink);font-size:.9rem;cursor:pointer}
+.check input{margin-top:3px;width:16px;height:16px;accent-color:var(--deep)}
