@@ -34,7 +34,7 @@
 <meta name="geo.region" content="US-FL">
 <meta name="geo.placename" content="Brevard County, Florida">
 
-<link rel="stylesheet" href="/styles.css?v=35">
+<link rel="stylesheet" href="/styles.css?v=36">
 
 <!-- Structured data. TODO: replace telephone, email and address with real values. -->
 <script type="application/ld+json">
@@ -124,7 +124,7 @@
           <fieldset class="vf-wide vf-rental-only vf-role">
             <legend class="vf-label">I Am A</legend>
             <div class="vf-role-opts">
-              <label><input type="radio" name="rental_role" value="tenant" disabled> <span><strong>Tenant</strong> Looking for a place to rent</span></label>
+              <label><input type="radio" name="rental_role" value="tenant" checked disabled> <span><strong>Tenant</strong> Looking for a place to rent</span></label>
               <label><input type="radio" name="rental_role" value="landlord" disabled> <span><strong>Landlord</strong> Have a property to rent out</span></label>
             </div>
           </fieldset>
@@ -164,8 +164,8 @@
             </div>
             <input type="hidden" name="cities" disabled>
           </div>
-          <div class="vf-wide vf-addr vf-seller-only">
-            <label for="vf-address">Home Address</label>
+          <div class="vf-wide vf-addr vf-address-block">
+            <label for="vf-address"><span class="vf-not-landlord">Home Address</span><span class="vf-landlord-only">Rental Property Address</span></label>
             <input type="text" id="vf-address" name="address" autocomplete="off" placeholder="Start typing your address" required
               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="vf-suggest">
             <ul id="vf-suggest" class="vf-suggest" role="listbox" hidden></ul>
@@ -328,9 +328,18 @@
     form.querySelectorAll(".vf-seller-only input, .vf-seller-only select").forEach(function (el) { el.disabled = mode !== "seller"; });
     form.querySelectorAll(".vf-buyer-only input").forEach(function (el) { el.disabled = mode !== "buyer"; });
     form.querySelectorAll(".vf-rental-only input").forEach(function (el) { el.disabled = mode !== "rental"; });
-    form.querySelectorAll(".vf-search-only input[type=hidden]").forEach(function (el) { el.disabled = mode === "seller"; });
+    applyRole();
     btn.textContent = LABEL[mode]; setStatus("", false); closeCities();
   }
+  /* Rental: a tenant picks cities, a landlord gives the rental property's address */
+  function role() { var r = form.querySelector("[name=rental_role]:checked"); return r ? r.value : "tenant"; }
+  function applyRole() {
+    var mode = form.dataset.mode, landlord = mode === "rental" && role() === "landlord";
+    form.dataset.role = landlord ? "landlord" : "other";
+    form.querySelectorAll(".vf-address-block input").forEach(function (el) { el.disabled = !(mode === "seller" || landlord); });
+    form.querySelectorAll(".vf-search-only input[type=hidden]").forEach(function (el) { el.disabled = mode === "seller" || landlord; });
+  }
+  form.querySelectorAll("[name=rental_role]").forEach(function (r) { r.addEventListener("change", function () { applyRole(); closeCities(); setStatus("", false); }); });
   form.querySelectorAll(".vf-tab").forEach(function (t) { t.addEventListener("click", function () { setMode(t.dataset.mode); }); });
 
   /* Cities multi-select */
@@ -370,10 +379,11 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var mode = form.dataset.mode;
-    var search = mode !== "seller";
+    var landlord = mode === "rental" && role() === "landlord";
+    var search = mode !== "seller" && !landlord;
     if (search) refresh();
     var data = new FormData(form);
-    var need = search ? ["first_name", "last_name", "email"] : ["first_name", "last_name", "email", "address", "condition"];
+    var need = search ? ["first_name", "last_name", "email"] : landlord ? ["first_name", "last_name", "email", "address"] : ["first_name", "last_name", "email", "address", "condition"];
     var missing = need.filter(function (k) { return !String(data.get(k) || "").trim(); });
     var email = String(data.get("email") || "").trim();
     if (missing.length) { setStatus("Please fill in every required field.", true); return; }
@@ -384,7 +394,7 @@
     if (search) {
       if (!String(data.get("cities") || "").trim()) { setStatus("Please choose at least one city.", true); cbtn.focus(); return; }
     } else if (window.vfAddressReady && form.elements.address_verified.value !== "yes") {
-      setStatus("Please choose your address from the dropdown list.", true); form.elements.address.focus(); return;
+      setStatus("Please choose the address from the dropdown list.", true); form.elements.address.focus(); return;
     }
     var body = new URLSearchParams();
     data.forEach(function (v, k) { body.append(k, String(v).trim()); });

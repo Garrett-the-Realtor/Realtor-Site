@@ -295,6 +295,8 @@ section[id]{scroll-margin-top:84px}
 .vf-tab.is-active{background:var(--deep);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 .vf-tab:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .valuation-form:not([data-mode="seller"]) .vf-seller-only,.valuation-form:not([data-mode="buyer"]) .vf-buyer-only,.valuation-form:not([data-mode="rental"]) .vf-rental-only,.valuation-form[data-mode="seller"] .vf-search-only{display:none}
+.valuation-form[data-role="landlord"] .vf-search-only,.valuation-form[data-role="landlord"] .vf-not-landlord,.valuation-form:not([data-role="landlord"]) .vf-landlord-only{display:none}
+.valuation-form:not([data-mode="seller"]):not([data-role="landlord"]) .vf-address-block{display:none}
 /* Rental: tenant or landlord */
 .vf-role{border:0;margin:0;padding:0;min-width:0}
 .vf-role legend{padding:0;font-family:var(--head);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--deep)}
