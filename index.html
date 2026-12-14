@@ -530,6 +530,10 @@
   if (rm || saver) return;
   var player, shown = false, visible = true;
 
+  /* Keep YouTube's captions off, even if the viewer's YouTube settings turn them on */
+  function noCaptions() {
+    try { player.unloadModule("captions"); player.unloadModule("cc"); player.setOption("captions", "track", {}); } catch (e) {}
+  }
   function loop() {
     if (!player || !player.getCurrentTime) return;
     if (player.getCurrentTime() >= END - 0.4) player.seekTo(START, true);
@@ -538,10 +542,11 @@
     player = new YT.Player("hero-yt", {
       host: "https://www.youtube-nocookie.com",
       videoId: VIDEO,
-      playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, playsinline: 1, rel: 0, start: START, end: END },
+      playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, playsinline: 1, rel: 0, cc_load_policy: 0, start: START, end: END },
       events: {
-        onReady: function (e) { e.target.mute(); e.target.playVideo(); setInterval(loop, 250); },
+        onReady: function (e) { e.target.mute(); noCaptions(); e.target.playVideo(); setInterval(loop, 250); },
         onStateChange: function (e) {
+          if (e.data === YT.PlayerState.PLAYING) noCaptions();
           if (e.data === YT.PlayerState.PLAYING && !shown) {
             shown = true; setTimeout(function () { wrap.classList.add("is-playing"); }, 600);
           }
