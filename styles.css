@@ -569,3 +569,18 @@ section[id]{scroll-margin-top:84px}
 .home-oh-actions{text-align:center;margin:26px 0 0}
 .home-oh-empty .home-oh-actions{margin-top:18px}
 .oh-card{scroll-margin-top:110px}
+
+/* Newsletter signup */
+.nl .nl-sub{color:var(--pale);max-width:620px;margin:0 auto 28px}
+.nl-form{display:grid;grid-template-columns:1fr 1.4fr auto;gap:12px;align-items:end;max-width:680px;margin:0 auto;text-align:left}
+.nl-field span{display:block;font-family:var(--head);font-size:.8rem;font-weight:600;letter-spacing:.04em;margin-bottom:6px;color:var(--white)}
+.nl-field input{width:100%;padding:13px 12px;font-size:1rem;border:1px solid transparent;border-radius:2px;font-family:var(--body)}
+.nl-field input:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.nl-submit{height:49px;white-space:nowrap}
+.nl-submit:hover{background:var(--white);border-color:var(--white);color:var(--deep)}
+.nl-status{min-height:1.2em;margin:14px 0 0;font-size:.92rem}
+.nl-status.is-error{color:#ffd2cc}
+.nl-fine{font-size:.78rem;color:var(--pale);margin:10px auto 0;max-width:560px}
+.nl-done h3{color:var(--white);font-size:1.35rem;margin-bottom:6px}
+.nl-done p{color:var(--pale);margin:0}
+@media(max-width:640px){.nl-form{grid-template-columns:1fr}.nl-submit{width:100%}}
