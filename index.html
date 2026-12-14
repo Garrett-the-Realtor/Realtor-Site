@@ -34,7 +34,7 @@
 <meta name="geo.region" content="US-FL">
 <meta name="geo.placename" content="Brevard County, Florida">
 
-<link rel="stylesheet" href="/styles.css?v=36">
+<link rel="stylesheet" href="/styles.css?v=37">
 
 <!-- Structured data. TODO: replace telephone, email and address with real values. -->
 <script type="application/ld+json">
@@ -96,6 +96,8 @@
 <main id="top">
 
   <section class="hero">
+    <div class="hero-video" aria-hidden="true"><div id="hero-yt"></div></div>
+    <div class="hero-shade" aria-hidden="true"></div>
     <img class="marlin-mark" src="/assets/marlin-white.png" alt="" aria-hidden="true">
     <div class="wrap hero-content">
       <p class="eyebrow">The Brand Locals Use &amp; Trust</p>
@@ -515,5 +517,55 @@
 <script src="/open-houses/oh.js?v=1"></script>
 <script src="/open-houses/home-preview.js?v=1"></script>
 <script src="/reviews.js?v=2" defer></script>
+<script>
+/* Hero background video: a muted loop of drone footage from Blue Marlin Real Estate's YouTube video.
+   It fades in only once it is actually playing, so visitors never see YouTube's loading screen.
+   Skipped for visitors who ask for reduced motion or data saving. */
+(function () {
+  var wrap = document.querySelector(".hero-video");
+  if (!wrap) return;
+  var VIDEO = "4gCRu0hECdE", START = 12, END = 47;
+  var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var saver = navigator.connection && navigator.connection.saveData;
+  if (rm || saver) return;
+  var player, shown = false, visible = true;
+
+  function loop() {
+    if (!player || !player.getCurrentTime) return;
+    if (player.getCurrentTime() >= END - 0.4) player.seekTo(START, true);
+  }
+  window.onYouTubeIframeAPIReady = function () {
+    player = new YT.Player("hero-yt", {
+      host: "https://www.youtube-nocookie.com",
+      videoId: VIDEO,
+      playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, playsinline: 1, rel: 0, start: START, end: END },
+      events: {
+        onReady: function (e) { e.target.mute(); e.target.playVideo(); setInterval(loop, 250); },
+        onStateChange: function (e) {
+          if (e.data === YT.PlayerState.PLAYING && !shown) {
+            shown = true; setTimeout(function () { wrap.classList.add("is-playing"); }, 600);
+          }
+          if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(START, true); e.target.playVideo(); }
+          if (e.data === YT.PlayerState.PAUSED && visible) e.target.playVideo();
+        }
+      }
+    });
+  };
+  /* Pause while the top of the page is scrolled out of view, to save battery and data */
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) {
+      visible = en[0].isIntersecting;
+      if (!player || !player.playVideo) return;
+      if (visible) player.playVideo(); else player.pauseVideo();
+    }).observe(wrap);
+  }
+  function load() {
+    var s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api"; s.async = true;
+    document.head.appendChild(s);
+  }
+  if (document.readyState === "complete") load(); else window.addEventListener("load", load);
+})();
+</script>
 </body>
 </html>

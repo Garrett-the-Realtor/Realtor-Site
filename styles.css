@@ -67,6 +67,10 @@ p{margin:0 0 1em}
 .hero{position:relative;min-height:640px;display:flex;align-items:center;color:var(--white);
   background:linear-gradient(145deg,var(--ink) 0%,var(--deep) 45%,var(--teal) 100%);overflow:hidden}
 .hero .marlin-mark{position:absolute;right:-6%;top:8%;width:78%;opacity:.07;pointer-events:none}
+.hero-video{position:absolute;inset:0;overflow:hidden;pointer-events:none;container-type:size;opacity:0;transition:opacity 1.4s ease}
+.hero-video.is-playing,.hero-video.is-playing+.hero-shade{opacity:1}
+.hero-video iframe{position:absolute;top:50%;left:50%;width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);transform:translate(-50%,-50%) scale(1.18);border:0}
+.hero-shade{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.4s ease;background:linear-gradient(145deg,rgba(0,0,0,.72) 0%,rgba(7,103,137,.55) 50%,rgba(51,144,164,.45) 100%)}
 .hero-content{position:relative;text-align:center;padding:80px 24px}
 .hero .eyebrow{color:var(--pale)}
 .hero h1{font-family:var(--head);font-size:clamp(2.3rem,5.4vw,4.2rem);font-weight:700;margin-bottom:14px}
