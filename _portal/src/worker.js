@@ -386,7 +386,7 @@ async function ratesRoute(req, env, ctx) {
     } catch (err) {
       console.error("rates", err);
       const row = await env.DB.prepare("SELECT value FROM settings WHERE key = 'rates_json'").first();
-      if (!row) return fail(502, "Rates are unavailable right now.");
+      if (!row) return json({ error: "Rates are unavailable right now.", detail: String(err && err.message || err).slice(0, 200) }, 502);
       body = row.value;
     }
     res = new Response(body, { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=21600" } });
