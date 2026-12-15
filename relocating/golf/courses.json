@@ -637,9 +637,9 @@
   "lng": -80.61161,
   "address": "861 Marina Rd, Patrick Space Force Base, FL 32925",
   "phone": "(321) 494-7856",
-  "web": "http://gopatrickfl.com/",
+  "web": "https://www.gopatrickfl.com/golf-course.html",
   "design": "Robert Trent Jones Sr.",
-  "about": "The base course at Patrick Space Force Base, between the ocean and the Banana River. It hosted the 2024 Armed Forces Golf Championships. Civilians need approved base access to play.",
+  "about": "The base course at Patrick Space Force Base, on 260 acres between the Banana River and the Atlantic. It hosted the 2024 Armed Forces Golf Championships. Civilians can play by applying for base access through the course's civilian access form.",
   "tees": [
    [
     "Sharks (Blue)",
@@ -663,12 +663,14 @@
    ]
   ],
   "amenities": [
-   "Base access required",
+   "Civilians can apply",
    "Driving range",
    "Practice greens",
    "Lessons",
-   "Pro shop"
-  ]
+   "Pro shop",
+   "Hackers grill and bar"
+  ],
+  "access_link": "https://www.gopatrickfl.com/golf-course.html"
  },
  {
   "id": "harbor-city",
