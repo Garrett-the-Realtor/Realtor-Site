@@ -339,6 +339,66 @@ async function api(req, env, url) {
   return fail(404, "Not found");
 }
 
+// ---------------------------------------------------------------- mortgage rates (public, for garrettsmithhomes.com)
+// Daily national averages of locked 30-year fixed rates from the Optimal Blue Mortgage Market Indices,
+// published on FRED (Federal Reserve Bank of St. Louis). Cached for 6 hours; the last good copy is kept
+// in D1 so the home page still has numbers if FRED is briefly unavailable.
+const RATE_SERIES = { conventional: "OBMMIC30YF", fha: "OBMMIFHA30YF", va: "OBMMIVA30YF" };
+const RATE_ORIGINS = ["https://garrettsmithhomes.com", "https://www.garrettsmithhomes.com"];
+
+async function loadRates() {
+  const ids = Object.values(RATE_SERIES);
+  const since = new Date(Date.now() - 75 * 86400000).toISOString().slice(0, 10);
+  const r = await fetch(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${ids.join(",")}&cosd=${since}`, {
+    headers: { "User-Agent": "garrettsmithhomes.com mortgage rate bar" },
+  });
+  if (!r.ok) throw new Error(`FRED returned ${r.status}`);
+  const lines = (await r.text()).trim().split(/\r?\n/);
+  const head = lines.shift().split(",");
+  const col = {};
+  for (const [name, id] of Object.entries(RATE_SERIES)) col[name] = head.indexOf(id);
+  const out = {};
+  for (const name of Object.keys(RATE_SERIES)) out[name] = [];
+  for (const line of lines) {
+    const cells = line.split(",");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(cells[0])) continue;
+    for (const name of Object.keys(RATE_SERIES)) {
+      const v = parseFloat(cells[col[name]]);
+      if (col[name] > 0 && Number.isFinite(v) && v > 0 && v < 25) out[name].push([cells[0], Math.round(v * 1000) / 1000]);
+    }
+  }
+  for (const name of Object.keys(out)) {
+    out[name] = out[name].slice(-30);
+    if (out[name].length < 2) throw new Error(`Not enough ${name} data`);
+  }
+  return { source: "Optimal Blue Mortgage Market Indices, via FRED (Federal Reserve Bank of St. Louis)", fetched: new Date().toISOString(), series: out };
+}
+
+async function ratesRoute(req, env, ctx) {
+  const cache = caches.default;
+  const key = new Request("https://portal.garrettsmithhomes.com/api/rates?cache=v1");
+  let res = await cache.match(key);
+  if (!res) {
+    let body;
+    try {
+      body = JSON.stringify(await loadRates());
+      ctx.waitUntil(env.DB.prepare("INSERT INTO settings (key, value) VALUES ('rates_json', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(body).run());
+    } catch (err) {
+      console.error("rates", err);
+      const row = await env.DB.prepare("SELECT value FROM settings WHERE key = 'rates_json'").first();
+      if (!row) return fail(502, "Rates are unavailable right now.");
+      body = row.value;
+    }
+    res = new Response(body, { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=21600" } });
+    ctx.waitUntil(cache.put(key, res.clone()));
+  }
+  const out = withHeaders(res);
+  const origin = req.headers.get("Origin");
+  if (origin && RATE_ORIGINS.includes(origin)) { out.headers.set("Access-Control-Allow-Origin", origin); out.headers.set("Vary", "Origin"); }
+  out.headers.set("Cache-Control", "public, max-age=3600");
+  return out;
+}
+
 const SECURITY_HEADERS = {
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
   "X-Content-Type-Options": "nosniff",
@@ -355,9 +415,10 @@ function withHeaders(res) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     try {
+      if (url.pathname === "/api/rates" && req.method === "GET") return await ratesRoute(req, env, ctx);
       if (url.pathname.startsWith("/api/")) return withHeaders(await api(req, env, url));
       // Clean page URLs map to the static pages.
       const pages = { "/": "/index.html", "/welcome": "/welcome.html", "/admin": "/admin.html" };

@@ -591,3 +591,52 @@ section[id]{scroll-margin-top:84px}
 .nl-done h3{color:var(--white);font-size:1.35rem;margin-bottom:6px}
 .nl-done p{color:var(--white);margin:0}
 @media(max-width:640px){.nl-form{grid-template-columns:1fr}.nl .nl-submit{width:100%}}
+
+/* ---- mortgage rate bar (under the hero) ---- */
+.rates-bar{background:var(--offwhite);border-bottom:1px solid var(--grey);padding:22px 0 14px}
+.rates-bar[hidden]{display:none}
+.rt-inner{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center}
+.rt-head h2{font-size:1.05rem;margin:0 0 2px;color:var(--deep)}
+.rt-head p{margin:0;font-size:.82rem;color:#555;line-height:1.4}
+.rt-head .rt-asof{color:#777;margin-top:4px}
+.rt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.rt-tile{padding:4px 22px;border-left:1px solid var(--grey);min-width:0}
+.rt-label{font-family:var(--head);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--deep)}
+.rt-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rt-value{font-family:var(--head);font-size:1.75rem;font-weight:600;line-height:1.15;color:var(--ink)}
+.rt-delta{font-size:.78rem;white-space:nowrap;color:#666}
+.rt-delta.is-down{color:#1f7a4d}
+.rt-delta.is-up{color:#a8431c}
+.rt-spark{position:relative;flex:0 1 140px;min-width:90px}
+.rt-spark svg{display:block;width:100%;height:auto;overflow:visible;cursor:crosshair;touch-action:pan-y}
+.rt-line{fill:none;stroke:#8DB4C6;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.rt-dot{fill:var(--deep);stroke:var(--offwhite);stroke-width:2}
+.rt-hover{display:none}
+.rt-spark.is-hover .rt-hover{display:block}
+.rt-tip{position:absolute;bottom:calc(100% + 4px);transform:translateX(-50%);background:var(--ink);color:#fff;font-size:.72rem;padding:3px 7px;border-radius:4px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s}
+.rt-spark.is-hover .rt-tip{opacity:1}
+.rt-note{font-size:.7rem;color:#777;margin:12px auto 0;line-height:1.4}
+.rt-note a{color:#555;text-decoration:underline}
+@media(max-width:980px){
+  .rt-inner{grid-template-columns:1fr;gap:12px}
+  .rt-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+  .rt-head .rt-asof{margin:0}
+  .rt-tile:first-child{border-left:0;padding-left:0}
+}
+.rt-vs-note,.rt-note-date{display:none}
+@media(max-width:640px){
+  .rates-bar{padding:16px 0 10px}
+  .rt-inner{gap:10px}
+  .rt-head h2{font-size:1rem}
+  .rt-vs,.rt-head .rt-asof{display:none}
+  .rt-vs-note,.rt-note-date{display:inline}
+  .rt-tile{padding:0 10px}
+  .rt-tile:first-child{padding-left:0}
+  .rt-tile:last-child{padding-right:0}
+  .rt-label{font-size:.64rem;letter-spacing:.06em}
+  .rt-row{flex-direction:column;align-items:stretch;gap:4px}
+  .rt-value{font-size:1.25rem}
+  .rt-delta{font-size:.72rem}
+  .rt-spark{flex:none;min-width:0;width:100%}
+  .rt-note{font-size:.64rem;margin-top:10px}
+}

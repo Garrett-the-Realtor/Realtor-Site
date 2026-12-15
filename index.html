@@ -34,7 +34,7 @@
 <meta name="geo.region" content="US-FL">
 <meta name="geo.placename" content="Brevard County, Florida">
 
-<link rel="stylesheet" href="/styles.css?v=38">
+<link rel="stylesheet" href="/styles.css?v=39">
 
 <!-- Structured data. TODO: replace telephone, email and address with real values. -->
 <script type="application/ld+json">
@@ -192,6 +192,18 @@
         <p class="vf-fine vf-rental-only">By submitting, you agree to be contacted by Garrett Smith about your rental.</p>
       </form>
     </div>
+  </section>
+
+  <section class="rates-bar" id="rates" aria-labelledby="rates-title" hidden>
+    <div class="wrap rt-inner">
+      <div class="rt-head">
+        <h2 id="rates-title">Today&rsquo;s Mortgage Rates</h2>
+        <p>30-year fixed, national average<span class="rt-vs-note">, change vs last week</span></p>
+        <p class="rt-asof"></p>
+      </div>
+      <div class="rt-grid"></div>
+    </div>
+    <p class="wrap rt-note"><span class="rt-note-date"></span>Daily average of rates locked nationwide. Source: Optimal Blue Mortgage Market Indices, via <a href="https://fred.stlouisfed.org/release?rid=473" target="_blank" rel="noopener">FRED</a>. Not a rate quote or offer to lend; your rate depends on your credit, down payment, loan amount and lender.</p>
   </section>
 
   <section class="section" id="about">
@@ -570,6 +582,7 @@
 <script src="/open-houses/oh.js?v=1"></script>
 <script src="/open-houses/home-preview.js?v=1"></script>
 <script src="/reviews.js?v=2" defer></script>
+<script src="/rates.js?v=3" defer></script>
 <script>
 /* Hero background video: a muted loop of drone footage from Blue Marlin Real Estate's YouTube video.
    It fades in only once it is actually playing, so visitors never see YouTube's loading screen.
