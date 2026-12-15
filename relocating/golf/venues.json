@@ -1,0 +1,336 @@
+[
+ {
+  "id": "back-nine-merritt-island",
+  "cat": "sim",
+  "name": "Back Nine Golf",
+  "city": "Merritt Island",
+  "region": "Central",
+  "lat": 28.38443,
+  "lng": -80.70555,
+  "address": "255 Crockett Blvd, Merritt Island, FL 32953",
+  "phone": "(321) 378-4653",
+  "web": "https://thebackninegolf.com/local/merritt-island-fl/",
+  "about": "Indoor golf on Full Swing simulators. Book a bay by the hour with friends, take a lesson, or join as a member for around-the-clock access.",
+  "tags": [
+   "Full Swing simulators",
+   "Members get 24/7 access",
+   "Lessons",
+   "No membership needed"
+  ]
+ },
+ {
+  "id": "launch-pad-rockledge",
+  "cat": "sim",
+  "name": "Launch Pad Golf Club",
+  "city": "Rockledge",
+  "region": "Central",
+  "lat": 28.29766,
+  "lng": -80.72255,
+  "address": "3650 Murrell Rd, Ste 116, Rockledge, FL 32955",
+  "phone": "(321) 423-1783",
+  "web": "http://www.lpgcbrevard.com/",
+  "about": "A veteran-owned, family-run simulator club with TrackMan technology and 400+ virtual courses. Private, scheduled bays for solo practice or rounds with friends.",
+  "tags": [
+   "TrackMan",
+   "Open 24/7",
+   "Leagues and tournaments",
+   "Memberships"
+  ]
+ },
+ {
+  "id": "dinks-and-drives",
+  "cat": "sim",
+  "name": "Dinks & Drives",
+  "city": "Melbourne (Suntree)",
+  "region": "Central",
+  "lat": 28.22933,
+  "lng": -80.67751,
+  "address": "3280 Suntree Blvd #101, Melbourne, FL 32940",
+  "phone": "(321) 209-1269",
+  "web": "https://www.dinksanddrivesofficial.com/",
+  "about": "Indoor golf simulators in Suntree, with pickleball under the same roof.",
+  "tags": [
+   "Golf simulators",
+   "Pickleball"
+  ]
+ },
+ {
+  "id": "swing-suite",
+  "cat": "sim",
+  "name": "Swing Suite Golf Club",
+  "city": "Melbourne (Viera)",
+  "region": "Central",
+  "lat": 28.19134,
+  "lng": -80.73219,
+  "address": "8738 Gansus Pl, Melbourne, FL 32940",
+  "phone": "",
+  "web": "",
+  "about": "A dedicated golf simulator facility in the Viera area that is listed as open 24 hours. It has no public phone or website, so check the listing before you go.",
+  "tags": [
+   "Dedicated simulator facility",
+   "Listed as open 24 hours"
+  ]
+ },
+ {
+  "id": "golf-lounge",
+  "cat": "sim",
+  "name": "Golf Lounge",
+  "city": "Satellite Beach",
+  "region": "Central",
+  "lat": 28.17413,
+  "lng": -80.58978,
+  "address": "1357 Jimmy Buffett Memorial Hwy, Satellite Beach, FL 32937",
+  "phone": "(321) 614-5203",
+  "web": "https://golfloungellc.com/",
+  "about": "A private, single-bay simulator studio for members. Reserve a session, show up and practice with real-time swing data. Clubs are available.",
+  "tags": [
+   "Private single bay",
+   "Members",
+   "Clubs available"
+  ]
+ },
+ {
+  "id": "back-nine-melbourne",
+  "cat": "sim",
+  "name": "Back Nine Golf",
+  "city": "Melbourne (Eau Gallie)",
+  "region": "South",
+  "lat": 28.12375,
+  "lng": -80.6897,
+  "address": "3905 W Eau Gallie Blvd #116, Melbourne, FL 32934",
+  "phone": "(321) 503-3673",
+  "web": "https://thebackninegolf.com/local/melbourne-fl/",
+  "about": "Indoor golf on Full Swing simulators. Book a bay by the hour with friends, take a lesson, or join as a member for around-the-clock access.",
+  "tags": [
+   "Full Swing simulators",
+   "Members get 24/7 access",
+   "Lessons",
+   "No membership needed"
+  ]
+ },
+ {
+  "id": "launch-pad-melbourne",
+  "cat": "sim",
+  "name": "Launch Pad Golf Club",
+  "city": "Melbourne",
+  "region": "South",
+  "lat": 28.10297,
+  "lng": -80.67314,
+  "address": "238 S Wickham Rd, Melbourne, FL 32904",
+  "phone": "(321) 423-1783",
+  "web": "http://www.launchpadgolfclub.com/",
+  "about": "A veteran-owned, family-run simulator club with TrackMan technology and 400+ virtual courses. Private, scheduled bays for solo practice or rounds with friends.",
+  "tags": [
+   "TrackMan",
+   "Open 24/7",
+   "Leagues and tournaments",
+   "Memberships"
+  ]
+ },
+ {
+  "id": "golf-garage",
+  "cat": "sim",
+  "name": "Golf Garage",
+  "city": "Melbourne (Downtown)",
+  "region": "South",
+  "lat": 28.07924,
+  "lng": -80.63457,
+  "address": "804 W New Haven Ave, Melbourne, FL 32901",
+  "phone": "(321) 272-7752",
+  "web": "http://golfgarage.co/",
+  "about": "Simulator bays near downtown Melbourne. Bring a group, pick a course and play in the air conditioning. Pool, darts, beer and wine too.",
+  "tags": [
+   "Simulator bays",
+   "Pool and darts",
+   "Beer and wine",
+   "Memberships"
+  ]
+ },
+ {
+  "id": "sim-cup",
+  "cat": "sim",
+  "name": "Sim Cup Golf",
+  "city": "Palm Bay",
+  "region": "South",
+  "lat": 28.03195,
+  "lng": -80.66035,
+  "address": "1320 Culver Dr NE #5, Palm Bay, FL 32907",
+  "phone": "(321) 272-1113",
+  "web": "https://simcupgolf.com/",
+  "about": "Four simulator bays in northeast Palm Bay, booked online by the hour. Good for practice, groups and private events.",
+  "tags": [
+   "4 bays",
+   "24/7 online booking",
+   "Lessons",
+   "Memberships"
+  ]
+ },
+ {
+  "id": "back-nine-palm-bay",
+  "cat": "sim",
+  "name": "Back Nine Golf",
+  "city": "Palm Bay",
+  "region": "South",
+  "lat": 28.03301,
+  "lng": -80.64956,
+  "address": "1415 Sportsman Ln NE #103, Palm Bay, FL 32905",
+  "phone": "(321) 348-4653",
+  "web": "https://thebackninegolf.com/local/palm-bay-fl/",
+  "about": "Indoor golf on Full Swing simulators. Book a bay by the hour with friends, take a lesson, or join as a member for around-the-clock access.",
+  "tags": [
+   "Full Swing simulators",
+   "Members get 24/7 access",
+   "Lessons",
+   "No membership needed"
+  ]
+ },
+ {
+  "id": "fairway-to-heaven",
+  "cat": "range",
+  "name": "Fairway to Heaven Golf",
+  "city": "Titusville",
+  "region": "North",
+  "lat": 28.62411,
+  "lng": -80.83874,
+  "address": "695 N Singleton Ave, Titusville, FL 32796",
+  "phone": "(321) 269-2000",
+  "web": "https://fairwaytoheavengolf.co/",
+  "status": "The website says the range is closed due to flooding until further notice. Call before you go.",
+  "about": "A driving range with 15 Toptracer bays under cover, a putting green and bright lights for night practice. Self-serve ball machines, plus a full-service pro shop.",
+  "tags": [
+   "15 Toptracer bays",
+   "Covered and lighted",
+   "Putting green",
+   "Lessons",
+   "Pro shop, repairs and fitting"
+  ]
+ },
+ {
+  "id": "efsc-fred-gay",
+  "cat": "range",
+  "name": "EFSC Fred Gay Golf Academy",
+  "city": "Cocoa",
+  "region": "Central",
+  "lat": 28.39436,
+  "lng": -80.77524,
+  "address": "3570 State Road 524, Cocoa, FL 32926",
+  "phone": "(321) 504-2073",
+  "web": "https://www.efsctitans.com/information/facilities",
+  "about": "Eastern Florida State College's 13-acre practice range in west Cocoa, with a public tee. A free Junior Hour runs Saturdays at noon.",
+  "tags": [
+   "Public tee",
+   "Open 7 days",
+   "Free junior hour"
+  ]
+ },
+ {
+  "id": "us1-golf-center",
+  "cat": "range",
+  "name": "US 1 Golf Center",
+  "city": "Rockledge",
+  "region": "Central",
+  "lat": 28.27547,
+  "lng": -80.69234,
+  "address": "4775 US-1, Rockledge, FL 32955",
+  "phone": "(321) 632-5461",
+  "web": "http://www.us1golfcenter.com/",
+  "about": "A family-run practice facility opened in 1988 by a PGA professional, with lighted mat stations, a wide grass tee and lessons.",
+  "tags": [
+   "18 lighted mat stations",
+   "Grass tee area",
+   "Lessons"
+  ]
+ },
+ {
+  "id": "moon-golf",
+  "cat": "shop",
+  "name": "Moon Golf",
+  "city": "Melbourne (Viera)",
+  "region": "Central",
+  "lat": 28.21372,
+  "lng": -80.67377,
+  "address": "6300 N Wickham Rd #124b, Melbourne, FL 32940",
+  "phone": "(321) 752-0078",
+  "web": "http://www.moongolf.com/",
+  "about": "A full golf store with clubs, shoes, apparel and accessories. Try clubs on their simulators before you buy, and get custom fitting and in-house repairs.",
+  "tags": [
+   "Clubs and apparel",
+   "Custom fitting",
+   "Try on simulators",
+   "Grips, shafts and repairs"
+  ]
+ },
+ {
+  "id": "florida-golf-supply",
+  "cat": "shop",
+  "name": "Florida Golf Supply",
+  "city": "Melbourne (Viera)",
+  "region": "Central",
+  "lat": 28.2274,
+  "lng": -80.6759,
+  "address": "335 Pineda Ct #105, Melbourne, FL 32940",
+  "phone": "(321) 622-4233",
+  "web": "https://www.flgolfsupply.com/",
+  "about": "New and used clubs and parts from the major brands, with a trade-in program. Lessons and a simulator bay you can book in 30-minute slots.",
+  "tags": [
+   "New and used clubs",
+   "Trade-ins",
+   "Lessons",
+   "Simulator bay"
+  ]
+ },
+ {
+  "id": "coombs-golf-studio",
+  "cat": "shop",
+  "name": "Coombs Golf Studio",
+  "city": "Melbourne (Suntree)",
+  "region": "Central",
+  "lat": 28.22913,
+  "lng": -80.67717,
+  "address": "3270 Suntree Blvd, Ste 112, Melbourne, FL 32940",
+  "phone": "(321) 499-5144",
+  "web": "https://www.coombsgolfstudio.com/",
+  "about": "One-on-one indoor instruction led by PGA Professional Frank Coombs, using swing analysis technology. Programs for beginners through advanced players, plus juniors.",
+  "tags": [
+   "PGA instruction",
+   "Swing analysis",
+   "Junior programs",
+   "Indoor, year-round"
+  ]
+ },
+ {
+  "id": "golflab",
+  "cat": "shop",
+  "name": "GolfLab",
+  "city": "Cocoa Beach",
+  "region": "Central",
+  "lat": 28.32116,
+  "lng": -80.61036,
+  "address": "142 N Orlando Ave, Ste 400, Cocoa Beach, FL 32931",
+  "phone": "(321) 613-5300",
+  "web": "",
+  "about": "An indoor golf instruction facility in Cocoa Beach that teaches on golf simulators.",
+  "tags": [
+   "Indoor instruction",
+   "Simulators"
+  ]
+ },
+ {
+  "id": "precise-golf",
+  "cat": "shop",
+  "name": "Precise Golf Club Fitting Studio",
+  "city": "Melbourne",
+  "region": "South",
+  "lat": 28.15152,
+  "lng": -80.64071,
+  "address": "2740 N Harbor City Blvd #4, Melbourne, FL 32935",
+  "phone": "(321) 255-9240",
+  "web": "https://precisegolfstudio.com/",
+  "about": "A locally owned custom fitting and club building studio run by a master club technician with over 20 years of experience. A PING Top 100 Fitter.",
+  "tags": [
+   "Custom fitting",
+   "Club building",
+   "PING Top 100 Fitter"
+  ]
+ }
+]
