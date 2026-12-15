@@ -1,0 +1,945 @@
+[
+ {
+  "id": "indian-river-preserve",
+  "name": "Indian River Preserve Golf Club",
+  "city": "Mims",
+  "region": "North",
+  "access": "Public",
+  "holes": "18",
+  "par": "72",
+  "lat": 28.69138,
+  "lng": -80.86928,
+  "address": "3950 Clubhouse Dr, Mims, FL 32754",
+  "phone": "(321) 385-2099",
+  "web": "https://www.indianriverpreservegolfclub.com/",
+  "design": "Perry Dye and Jan Stephenson, 2003",
+  "about": "The longest course in north Brevard, a links-style layout with heavy mounding, white sand and native wetlands. It was called Walkabout until it was renamed. A bonus par-3 19th hole has a green shaped like Australia.",
+  "tees": [
+   [
+    "Black",
+    7146,
+    "74.5 / 143"
+   ],
+   [
+    "Gold",
+    6671,
+    "72.4 / 135"
+   ],
+   [
+    "Blue",
+    6174,
+    "70.3 / 129"
+   ],
+   [
+    "White",
+    5593,
+    "68.1 / 118"
+   ]
+  ],
+  "amenities": [
+   "Driving range",
+   "Putting green",
+   "Chipping area",
+   "Teaching pro",
+   "Cart rental",
+   "Bonus 19th hole"
+  ]
+ },
+ {
+  "id": "willow-lakes",
+  "name": "Willow Lakes Golf",
+  "city": "Titusville",
+  "region": "North",
+  "access": "Public",
+  "holes": "9",
+  "par": "29",
+  "lat": 28.65654,
+  "lng": -80.83899,
+  "address": "Payne Stewart Dr, Titusville, FL 32796",
+  "phone": "(321) 269-7440",
+  "web": "http://www.willowlakes.com/",
+  "design": "",
+  "about": "A short 9-hole executive course inside the Willow Lakes community near I-95. Good for a quick round or beginners. Call ahead for tee times and visitor rules.",
+  "tees": [
+   [
+    "Regular",
+    1308,
+    ""
+   ]
+  ],
+  "amenities": [
+   "9-hole executive",
+   "Quick rounds"
+  ]
+ },
+ {
+  "id": "la-cita",
+  "name": "La Cita Golf & Country Club",
+  "city": "Titusville",
+  "region": "North",
+  "access": "Semi-private",
+  "holes": "18",
+  "par": "72",
+  "lat": 28.57452,
+  "lng": -80.81154,
+  "address": "777 Country Club Dr, Titusville, FL 32780",
+  "phone": "(321) 383-2582",
+  "web": "http://www.lacitacc.com/",
+  "design": "Ron Garl and Lee Trevino, 1982",
+  "about": "A rolling, tree-lined championship course among lakes and woods, at the center of the La Cita neighborhood. Memberships are offered and the public can book tee times.",
+  "tees": [
+   [
+    "Blue",
+    6614,
+    "71.9 / 136"
+   ],
+   [
+    "Blend",
+    6310,
+    "70.6 / 133"
+   ],
+   [
+    "White",
+    6087,
+    "69.8 / 130"
+   ],
+   [
+    "Senior Blend",
+    5780,
+    "68.5 / 125"
+   ],
+   [
+    "Green",
+    5467,
+    "67.1 / 123"
+   ],
+   [
+    "Red",
+    4651,
+    ""
+   ]
+  ],
+  "amenities": [
+   "Driving range",
+   "Putting green",
+   "Chipping area",
+   "Teaching pro",
+   "Club rental",
+   "Clubhouse and banquet room"
+  ]
+ },
+ {
+  "id": "great-outdoors",
+  "name": "The Great Outdoors Golf Club",
+  "city": "Titusville",
+  "region": "North",
+  "access": "Public",
+  "holes": "18",
+  "par": "72",
+  "lat": 28.52354,
+  "lng": -80.86423,
+  "address": "137 Plantation Dr, Titusville, FL 32780",
+  "phone": "(321) 269-5524",
+  "web": "http://www.thegreatoutdoorsgolf.com/",
+  "design": "Ron Garl, 1988",
+  "status": "Google lists this course as temporarily closed. Call before you go.",
+  "about": "Set inside The Great Outdoors RV, nature and golf resort on about 2,800 acres west of Titusville. Wooden bridges cross the wetlands, and golfers often praise the greens.",
+  "tees": [
+   [
+    "Blue",
+    6336,
+    "71.5 / 136"
+   ],
+   [
+    "White",
+    5940,
+    "69.7 / 131"
+   ],
+   [
+    "Gold",
+    5503,
+    "67.3 / 125"
+   ],
+   [
+    "Silver",
+    5034,
+    "65.1 / 114"
+   ],
+   [
+    "Red",
+    4579,
+    "62.6 / 110"
+   ],
+   [
+    "Green",
+    4182,
+    ""
+   ]
+  ],
+  "amenities": [
+   "Driving range",
+   "Putting green",
+   "Chipping area",
+   "Teaching pro",
+   "Club rental"
+  ]
+ },
+ {
+  "id": "space-coast-gc",
+  "name": "Space Coast Golf Club",
+  "city": "Merritt Island",
+  "region": "Central",
+  "access": "Public",
+  "holes": "18",
+  "par": "72",
+  "lat": 28.42569,
+  "lng": -80.67761,
+  "address": "3915 Savannahs Trail, Merritt Island, FL 32953",
+  "phone": "(321) 848-0582",
+  "web": "https://www.spacecoastgc.com/",
+  "design": "Gordon Lewis, 1989",
+  "about": "Formerly The Savannahs. A Gordon Lewis layout through hardwoods, wetlands and lakes, with launch pads at Cape Canaveral visible from some holes. It has tees for every level, including a short family set.",
+  "tees": [
+   [
+    "Gold",
+    6422,
+    "71.4 / 124"
+   ],
+   [
+    "Blue",
+    5866,
+    "69.0 / 118"
+   ],
+   [
+    "White",
+    5355,
+    "66.4 / 112"
+   ],
+   [
+    "Green",
+    4857,
+    "64.1 / 107"
+   ],
+   [
+    "Red",
+    4491,
+    "62.6 / 105"
+   ],
+   [
+    "Family (par 67)",
+    3581,
+    "59.3 / 99"
+   ]
+  ],
+  "amenities": [
+   "Aqua driving range",
+   "Putting green",
+   "Chipping area",
+   "Golf academy",
+   "Restaurant and bar",
+   "Banquet room"
+  ]
+ },
+ {
+  "id": "cocoa-beach-cc",
+  "name": "Cocoa Beach Country Club",
+  "city": "Cocoa Beach",
+  "region": "Central",
+  "access": "Municipal",
+  "holes": "27",
+  "par": "72",
+  "lat": 28.31284,
+  "lng": -80.6356,
+  "address": "5000 Tom Warriner Blvd, Cocoa Beach, FL 32931",
+  "phone": "(321) 868-3351",
+  "web": "http://www.cityofcocoabeach.com/413/Golf",
+  "design": "Charles Ankrom, 1968",
+  "about": "The City of Cocoa Beach's 27-hole facility, with three nines (River, Lakes and Dolphin) almost surrounded by the Banana River. Rounds pair any two nines. The River nine runs along the water.",
+  "cols": [
+   "Lakes / River",
+   "River / Dolphin",
+   "Lakes / Dolphin"
+  ],
+  "tees": [
+   [
+    "Gold",
+    [
+     6714,
+     6363,
+     6393
+    ]
+   ],
+   [
+    "Blue",
+    [
+     6272,
+     5890,
+     5952
+    ]
+   ],
+   [
+    "White",
+    [
+     5861,
+     5459,
+     5496
+    ]
+   ],
+   [
+    "Red",
+    [
+     5294,
+     4903,
+     4985
+    ]
+   ]
+  ],
+  "amenities": [
+   "27 holes",
+   "Driving range",
+   "Putting green",
+   "Restaurant and bar",
+   "Beverage cart",
+   "Pool"
+  ]
+ },
+ {
+  "id": "rockledge-cc",
+  "name": "Rockledge Country Club",
+  "city": "Rockledge",
+  "region": "Central",
+  "access": "Private",
+  "holes": "18",
+  "par": "71",
+  "lat": 28.33543,
+  "lng": -80.74363,
+  "address": "1591 S Fiske Blvd, Rockledge, FL 32955",
+  "phone": "(321) 636-6022",
+  "web": "http://www.rockledgecc.com/",
+  "design": "",
+  "about": "The county's oldest and most storied club, dating back to the early 1900s. A shaded, walkable members' course along Fiske Boulevard with an active schedule of member events.",
+  "tees": [
+   [
+    "Blue",
+    6436,
+    "70.9 / 124"
+   ],
+   [
+    "Gold",
+    6138,
+    "69.5 / 121"
+   ],
+   [
+    "Black",
+    5651,
+    "67.1 / 116"
+   ],
+   [
+    "Black / Green",
+    5431,
+    "66.0 / 114"
+   ],
+   [
+    "Green",
+    5026,
+    "64.4 / 110"
+   ],
+   [
+    "Green / Red",
+    4302,
+    ""
+   ]
+  ],
+  "amenities": [
+   "Members only",
+   "Driving range",
+   "Pro shop",
+   "Restaurant",
+   "Junior golf"
+  ]
+ },
+ {
+  "id": "viera-east",
+  "name": "Viera East Golf Club",
+  "city": "Viera / Rockledge",
+  "region": "Central",
+  "access": "Public",
+  "holes": "18",
+  "par": "72",
+  "lat": 28.277,
+  "lng": -80.72605,
+  "address": "2300 Clubhouse Dr, Rockledge, FL 32955",
+  "phone": "(321) 639-6500",
+  "web": "http://www.vieragolf.com/",
+  "design": "Joe Lee, 1994",
+  "about": "A highly rated public course near the Indian River, with lakes, native marsh, pines and cypress. Six sets of tees and generous landing areas make it friendly for every level.",
+  "tees": [
+   [
+    "Black",
+    6669,
+    "72.2 / 132"
+   ],
+   [
+    "Gold",
+    6449,
+    "71.3 / 129"
+   ],
+   [
+    "Blue",
+    6223,
+    "70.3 / 128"
+   ],
+   [
+    "Green",
+    5694,
+    "67.5 / 123"
+   ],
+   [
+    "Sky",
+    4849,
+    "63.9 / 114"
+   ],
+   [
+    "Lime",
+    4179,
+    "61.7 / 109"
+   ]
+  ],
+  "amenities": [
+   "Cart included",
+   "Club rental",
+   "Dining room",
+   "Six tee options"
+  ]
+ },
+ {
+  "id": "duran",
+  "name": "Duran Golf Club",
+  "city": "Viera",
+  "region": "Central",
+  "access": "Public",
+  "holes": "18 + 9",
+  "par": "72",
+  "lat": 28.23737,
+  "lng": -80.73602,
+  "address": "7032 Stadium Pkwy, Viera, FL 32940",
+  "phone": "(321) 504-7776",
+  "web": "http://www.durangolf.com/",
+  "design": "Chip Powell, 2005",
+  "about": "A local favorite and often called the best public course in Brevard, built on a former sod farm in Viera. It also has the area's only lighted 9-hole par-3 course and a large practice range.",
+  "tees": [
+   [
+    "Onyx",
+    7050,
+    "73.1 / 128"
+   ],
+   [
+    "Gold",
+    6687,
+    "71.5 / 125"
+   ],
+   [
+    "Royal",
+    6198,
+    "69.3 / 119"
+   ],
+   [
+    "Ivory",
+    5780,
+    "67.5 / 114"
+   ],
+   [
+    "Ruby",
+    5184,
+    ""
+   ],
+   [
+    "Green",
+    4112,
+    "60.5 / 99"
+   ]
+  ],
+  "amenities": [
+   "Driving range",
+   "Lighted par-3 course",
+   "Putting green",
+   "Clubhouse",
+   "Banquet room",
+   "Beverage cart"
+  ]
+ },
+ {
+  "id": "indian-river-colony",
+  "name": "Indian River Colony Club",
+  "city": "Viera",
+  "region": "Central",
+  "access": "Private",
+  "holes": "18",
+  "par": "72",
+  "lat": 28.24979,
+  "lng": -80.71542,
+  "address": "1936 Freedom Dr, Melbourne, FL 32940",
+  "phone": "(321) 255-6000",
+  "web": "https://colonyclub.com/",
+  "design": "Gordon Lewis, 1986",
+  "about": "The private course of a 55+ golf community in Viera. The course winds among homes, ponds and preserves, and many blue-tee drives carry water.",
+  "tees": [
+   [
+    "Blue",
+    6031,
+    "70.3 / 128"
+   ],
+   [
+    "Blue / White",
+    5682,
+    "68.7 / 123"
+   ],
+   [
+    "White",
+    5344,
+    "67.4 / 117"
+   ],
+   [
+    "Red / Green",
+    3829,
+    ""
+   ],
+   [
+    "Green",
+    3444,
+    ""
+   ]
+  ],
+  "amenities": [
+   "Members and guests",
+   "55+ community",
+   "Driving range",
+   "Putting green",
+   "19th hole grill"
+  ]
+ },
+ {
+  "id": "suntree",
+  "name": "Suntree Country Club",
+  "city": "Melbourne (Suntree)",
+  "region": "Central",
+  "access": "Private",
+  "holes": "36",
+  "par": "72",
+  "lat": 28.22538,
+  "lng": -80.6803,
+  "address": "300 Country Club Dr, Melbourne, FL 32940",
+  "phone": "(321) 242-6230",
+  "web": "http://www.suntree.com/",
+  "design": "Classic 1975; Challenge by Arnold Palmer, 1989",
+  "about": "A private, member-owned club with two championship courses, the Classic and the Challenge. It hosted the PGA Senior Tour in the 1980s. The Classic was renovated by Mark McCumber in 2024.",
+  "cols": [
+   "Classic",
+   "Challenge"
+  ],
+  "tees": [
+   [
+    "Black",
+    [
+     6953,
+     6945
+    ]
+   ],
+   [
+    "Gold",
+    [
+     6590,
+     6367
+    ]
+   ],
+   [
+    "Green",
+    [
+     6133,
+     5895
+    ]
+   ],
+   [
+    "White",
+    [
+     5343,
+     null
+    ]
+   ]
+  ],
+  "amenities": [
+   "Members only",
+   "Two 18-hole courses",
+   "Driving range",
+   "Tennis"
+  ]
+ },
+ {
+  "id": "baytree",
+  "name": "Baytree National Golf Links",
+  "city": "Melbourne (Viera area)",
+  "region": "Central",
+  "access": "Semi-private",
+  "holes": "18",
+  "par": "72",
+  "lat": 28.21738,
+  "lng": -80.70963,
+  "address": "8207 National Dr, Melbourne, FL 32940",
+  "phone": "(321) 259-9060",
+  "web": "http://www.baytreenational.com/",
+  "design": "Gary Player, 1992",
+  "about": "A Gary Player design with wide, links-style fairways and plenty of water that rewards smart, target golf. Semi-private, so the public can book tee times and memberships are available.",
+  "tees": [
+   [
+    "Black",
+    7043,
+    "74.0 / 135"
+   ],
+   [
+    "Gold",
+    6557,
+    "71.0 / 129"
+   ],
+   [
+    "Blue",
+    6081,
+    "69.7 / 123"
+   ],
+   [
+    "White",
+    5403,
+    "66.0 / 114"
+   ],
+   [
+    "Red",
+    4803,
+    ""
+   ]
+  ],
+  "amenities": [
+   "Driving range",
+   "Practice bunker",
+   "Golf academy",
+   "Teaching pro",
+   "Bar and grill",
+   "Club rental"
+  ]
+ },
+ {
+  "id": "manatee-cove",
+  "name": "Manatee Cove Golf Course",
+  "city": "Patrick Space Force Base",
+  "region": "Central",
+  "access": "Military",
+  "holes": "18",
+  "par": "72",
+  "lat": 28.21478,
+  "lng": -80.61161,
+  "address": "861 Marina Rd, Patrick Space Force Base, FL 32925",
+  "phone": "(321) 494-7856",
+  "web": "http://gopatrickfl.com/",
+  "design": "Robert Trent Jones Sr.",
+  "about": "The base course at Patrick Space Force Base, between the ocean and the Banana River. It hosted the 2024 Armed Forces Golf Championships. Civilians need approved base access to play.",
+  "tees": [
+   [
+    "Sharks (Blue)",
+    6810,
+    "72.1 / 124"
+   ],
+   [
+    "Manatees (White)",
+    6378,
+    "69.4 / 121"
+   ],
+   [
+    "Marlins (Gold)",
+    5752,
+    "66.0 / 109"
+   ],
+   [
+    "Dolphins (Red)",
+    5055,
+    "63.3 / 97"
+   ]
+  ],
+  "amenities": [
+   "Base access required",
+   "Driving range",
+   "Practice greens",
+   "Lessons",
+   "Pro shop"
+  ]
+ },
+ {
+  "id": "harbor-city",
+  "name": "Harbor City Golf Course",
+  "city": "Melbourne",
+  "region": "South",
+  "access": "Municipal",
+  "holes": "18",
+  "par": "72",
+  "lat": 28.14801,
+  "lng": -80.66804,
+  "address": "2750 Lake Washington Rd, Melbourne, FL 32935",
+  "phone": "(321) 608-7480",
+  "web": "https://www.melbourneflorida.org/departments/parks-recreation/golf",
+  "design": "Bill Amick, 1969",
+  "about": "The City of Melbourne's championship-length course near the airport. It was known for years as Mallards Landing. A long layout with some stout par 4s and an affordable everyday round.",
+  "tees": [
+   [
+    "Blue",
+    6956,
+    "71.8 / 118"
+   ],
+   [
+    "White",
+    6161,
+    "69.0 / 113"
+   ],
+   [
+    "Gold",
+    5797,
+    "67.3 / 110"
+   ],
+   [
+    "Red",
+    4927,
+    "63.3 / 102"
+   ]
+  ],
+  "amenities": [
+   "Driving range",
+   "Putting green",
+   "Club rental",
+   "Snack bar",
+   "Locker rooms",
+   "FootGolf"
+  ]
+ },
+ {
+  "id": "crane-creek",
+  "name": "Crane Creek Reserve Golf Course",
+  "city": "Melbourne",
+  "region": "South",
+  "access": "Municipal",
+  "holes": "18",
+  "par": "71",
+  "lat": 28.07568,
+  "lng": -80.6301,
+  "address": "475 W New Haven Ave, Melbourne, FL 32901",
+  "phone": "(321) 608-7430",
+  "web": "https://www.melbourneflorida.org/departments/parks-recreation/golf",
+  "design": "Donald Ross (1926), later Bill Amick",
+  "about": "Melbourne's original city course, with roots in a 1920s Donald Ross design, close to downtown. A shorter par 71 that suits a quick, easygoing round.",
+  "tees": [
+   [
+    "Blue",
+    5886,
+    "66.7 / 113"
+   ],
+   [
+    "White",
+    5344,
+    "64.9 / 107"
+   ],
+   [
+    "Gold",
+    4960,
+    ""
+   ],
+   [
+    "Red",
+    4656,
+    ""
+   ]
+  ],
+  "amenities": [
+   "Driving range",
+   "Putting green",
+   "Chipping area",
+   "Club rental",
+   "Snack bar",
+   "Locker rooms"
+  ]
+ },
+ {
+  "id": "spessard-holland",
+  "name": "Spessard Holland Golf Course",
+  "city": "Melbourne Beach",
+  "region": "South",
+  "access": "Public",
+  "holes": "18",
+  "par": "67",
+  "lat": 28.04947,
+  "lng": -80.55062,
+  "address": "2374 Oak St, Melbourne Beach, FL 32951",
+  "phone": "(321) 952-4529",
+  "web": "https://brevard.golf/",
+  "design": "Arnold Palmer and Ed Seay, 1977",
+  "about": "A Brevard County course run by the nonprofit Golf Brevard, on the barrier island in Melbourne Beach. A stretched executive par 67 with Indian River Lagoon views on the back nine.",
+  "tees": [
+   [
+    "Gold",
+    5040,
+    "65.4 / 120"
+   ],
+   [
+    "Blue",
+    4584,
+    "63.7 / 117"
+   ],
+   [
+    "White",
+    4213,
+    "62.2 / 113"
+   ],
+   [
+    "Green",
+    3804,
+    "60.6 / 111"
+   ]
+  ],
+  "amenities": [
+   "Driving range",
+   "Putting green",
+   "Teaching pro",
+   "Club rental",
+   "Snack bar"
+  ]
+ },
+ {
+  "id": "habitat",
+  "name": "The Habitat Golf Course",
+  "city": "Valkaria",
+  "region": "South",
+  "access": "Public",
+  "holes": "18",
+  "par": "72",
+  "lat": 27.95803,
+  "lng": -80.55856,
+  "address": "3591 Fairgreen St, Valkaria, FL 32950",
+  "phone": "(321) 952-6312",
+  "web": "https://brevard.golf/",
+  "design": "Charles Ankrom, 1991",
+  "about": "Brevard County's championship course, also run by Golf Brevard. A tight, wooded layout with almost no homes in view and plenty of wildlife, including alligators and bald eagles. It has the highest slope ratings in the county.",
+  "tees": [
+   [
+    "Black",
+    6751,
+    "73.3 / 146"
+   ],
+   [
+    "Gold",
+    6448,
+    "71.9 / 143"
+   ],
+   [
+    "Blue",
+    6032,
+    "70.2 / 136"
+   ],
+   [
+    "Blue / White",
+    5652,
+    "68.5 / 128"
+   ],
+   [
+    "White",
+    5336,
+    "67.1 / 120"
+   ],
+   [
+    "Green",
+    4922,
+    ""
+   ]
+  ],
+  "amenities": [
+   "Driving range",
+   "Practice greens",
+   "Lessons",
+   "Pro shop",
+   "Snack bar"
+  ]
+ },
+ {
+  "id": "aquarina",
+  "name": "Aquarina Golf Club",
+  "city": "Melbourne Beach (South Beaches)",
+  "region": "South",
+  "access": "Semi-private",
+  "holes": "18",
+  "par": "62",
+  "lat": 27.92279,
+  "lng": -80.48458,
+  "address": "7500 S Hwy A1A, Melbourne Beach, FL 32951",
+  "phone": "(321) 676-8923",
+  "web": "https://www.aquarinacc.com/",
+  "design": "Charles Ankrom, 1996",
+  "about": "An executive course in the Aquarina community on the barrier island, between the Atlantic and the Indian River Lagoon. Eleven lakes come into play. There are no par 5s, so a round is quick.",
+  "tees": [
+   [
+    "Blue",
+    4313,
+    "62.0 / 107"
+   ],
+   [
+    "White",
+    3981,
+    "61.0 / 104"
+   ],
+   [
+    "Gold",
+    3684,
+    "60.3 / 100"
+   ],
+   [
+    "Gold / Red",
+    3217,
+    ""
+   ],
+   [
+    "Red",
+    3106,
+    ""
+   ]
+  ],
+  "amenities": [
+   "Executive length",
+   "Bar and grill",
+   "Tennis and fitness",
+   "Club rental",
+   "Teaching pro"
+  ]
+ },
+ {
+  "id": "barefoot-bay",
+  "name": "Barefoot Bay Golf Course",
+  "city": "Barefoot Bay",
+  "region": "South",
+  "access": "Public",
+  "holes": "18",
+  "par": "60",
+  "lat": 27.88962,
+  "lng": -80.52827,
+  "address": "1225 Barefoot Blvd, Barefoot Bay, FL 32976",
+  "phone": "(772) 664-3174",
+  "web": "https://www.barefootbaygolf.net/",
+  "design": "Joe Lee, 1972",
+  "about": "The centerpiece of the Barefoot Bay community at Brevard's southern end. An executive course that sharpens your short game and plays much faster than a full-length course. It is popular with seniors and juniors.",
+  "tees": [
+   [
+    "Back",
+    3689,
+    "59.1 / 104"
+   ]
+  ],
+  "amenities": [
+   "Executive length",
+   "Putting green",
+   "Practice bunker",
+   "Lessons",
+   "Restaurant"
+  ]
+ }
+]
