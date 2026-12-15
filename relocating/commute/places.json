@@ -1,0 +1,53 @@
+{
+ "corp": [
+  ["spacex", "SpaceX", "Kennedy Space Center", 28.54178, -80.66565, "Florida operations campus off Roberts Road"],
+  ["blue-origin", "Blue Origin", "Merritt Island", 28.51053, -80.67709, "Rocket Factory on Space Commerce Way"],
+  ["nasa-ksc", "NASA Kennedy Space Center", "Kennedy Space Center", 28.52469, -80.64859, "KSC Headquarters Building"],
+  ["ccsfs", "Cape Canaveral Space Force Station", "Cape Canaveral", 28.48867, -80.57282, "Launch complexes and range operations"],
+  ["patrick", "Patrick Space Force Base", "Patrick SFB", 28.21814, -80.60301, "Space Launch Delta 45 headquarters"],
+  ["l3harris", "L3Harris Technologies", "Melbourne", 28.09232, -80.63796, "Corporate headquarters on W NASA Blvd"],
+  ["northrop", "Northrop Grumman", "Melbourne", 28.09753, -80.64946, "Melbourne campus at the airport"],
+  ["collins", "Collins Aerospace", "Melbourne", 28.08701, -80.63913, "W Hibiscus Blvd campus"],
+  ["embraer", "Embraer", "Melbourne", 28.11065, -80.64663, "Engineering and Technology Center"],
+  ["lockheed", "Lockheed Martin", "Titusville", 28.5309, -80.8171, "Titusville site on John Glenn Blvd"],
+  ["health-first", "Health First", "Rockledge", 28.30448, -80.74226, "Business Center on S Fiske Blvd"],
+  ["bps", "Brevard Public Schools", "Viera", 28.24813, -80.73614, "District offices in Viera"]
+ ],
+ "hosp": [
+  ["parrish", "Parrish Medical Center", "Titusville", 28.63081, -80.82409, "Full-service hospital in north Brevard"],
+  ["cape-canaveral-hospital", "Health First Cape Canaveral Hospital", "Cocoa Beach", 28.36006, -80.623, "On the Cocoa Beach Causeway"],
+  ["viera-hospital", "Health First Viera Hospital", "Viera", 28.22823, -80.72937, "Off N Wickham Rd in Viera"],
+  ["holmes", "Health First Holmes Regional Medical Center", "Melbourne", 28.08743, -80.61437, "Brevard's trauma center"],
+  ["oh-melbourne", "Orlando Health Melbourne Hospital", "Melbourne", 28.10953, -80.6751, "On N Wickham Rd"],
+  ["palm-bay-hospital", "Health First Palm Bay Hospital", "Palm Bay", 28.00005, -80.61181, "On Malabar Rd"],
+  ["oh-sebastian", "Orlando Health Sebastian River Hospital", "Sebastian", 27.84379, -80.48853, "Just south of the county line"]
+ ],
+ "beach": [
+  ["playalinda", "Playalinda Beach", "Canaveral National Seashore", 28.65552, -80.63183, "Undeveloped national seashore, park fee"],
+  ["jetty-park", "Jetty Park", "Port Canaveral", 28.40723, -80.59083, "Fishing pier and cruise ship views"],
+  ["cocoa-beach-pier", "Cocoa Beach Pier", "Cocoa Beach", 28.36775, -80.6019, "Classic pier, surfing and restaurants"],
+  ["shepard-park", "Alan Shepard Park", "Cocoa Beach", 28.35795, -80.60531, "At the end of SR 520"],
+  ["lori-wilson", "Lori Wilson Park", "Cocoa Beach", 28.33714, -80.60948, "Boardwalk through a maritime hammock"],
+  ["pelican-beach", "Pelican Beach Park", "Satellite Beach", 28.1673, -80.58776, "Family park with pavilions"],
+  ["paradise-beach", "Paradise Beach Park", "Melbourne", 28.12302, -80.57537, "Lifeguarded beach on A1A"],
+  ["indialantic", "Indialantic Boardwalk", "Indialantic", 28.09067, -80.56596, "Walk to shops and restaurants"],
+  ["spessard-holland-beach", "Spessard Holland North Beach Park", "Melbourne Beach", 28.05485, -80.55055, "Quiet south beaches"],
+  ["sebastian-inlet", "Sebastian Inlet State Park", "Melbourne Beach", 27.85221, -80.44795, "Surfing, fishing and camping, park fee"]
+ ],
+ "attr": [
+  ["ksc-visitor", "Kennedy Space Center Visitor Complex", "Merritt Island", 28.5219, -80.68154, "Rockets, shuttle Atlantis and launch viewing"],
+  ["port-canaveral", "Port Canaveral Cruise Terminals", "Port Canaveral", 28.40773, -80.59846, "One of the world's busiest cruise ports"],
+  ["cocoa-village", "Historic Cocoa Village", "Cocoa", 28.35379, -80.72488, "Riverfront shops, dining and theater"],
+  ["brevard-zoo", "Brevard Zoo", "Viera", 28.22499, -80.71386, "Zoo with kayaking and treetop trails"],
+  ["downtown-melbourne", "Downtown Melbourne", "Melbourne", 28.07816, -80.60694, "Restaurants, bars and the riverfront"],
+  ["mlb", "Melbourne Orlando International Airport", "Melbourne", 28.10127, -80.64508, "MLB, the county's commercial airport"],
+  ["mco", "Orlando International Airport", "Orlando", 28.42444, -81.31046, "MCO, Central Florida's main airport"],
+  ["sfb", "Orlando Sanford International Airport", "Sanford", 28.77602, -81.23447, "SFB, low-cost and charter flights"],
+  ["downtown-orlando", "Downtown Orlando", "Orlando", 28.54361, -81.37278, "Lake Eola, arenas and nightlife"],
+  ["disney", "Walt Disney World Resort", "Lake Buena Vista", 28.37719, -81.57074, "Theme parks, Disney Springs and resorts"],
+  ["universal", "Universal Orlando Resort", "Orlando", 28.47235, -81.469, "Universal Studios and Islands of Adventure"],
+  ["epic-universe", "Universal Epic Universe", "Orlando", 28.44083, -81.44791, "Universal's newest theme park"],
+  ["seaworld", "SeaWorld Orlando", "Orlando", 28.41104, -81.46123, "Marine park and roller coasters"],
+  ["daytona", "Daytona International Speedway", "Daytona Beach", 29.19193, -81.06787, "Home of the Daytona 500"]
+ ]
+}
