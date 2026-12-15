@@ -346,29 +346,21 @@ async function api(req, env, url) {
 const RATE_SERIES = { conventional: "OBMMIC30YF", fha: "OBMMIFHA30YF", va: "OBMMIVA30YF" };
 const RATE_ORIGINS = ["https://garrettsmithhomes.com", "https://www.garrettsmithhomes.com"];
 
-async function loadRates() {
-  const ids = Object.values(RATE_SERIES);
+// Uses FRED's official API. The free API key is stored as the Cloudflare secret FRED_API_KEY, never in the code.
+async function loadRates(env) {
+  const key = env.FRED_API_KEY || "";
   const since = new Date(Date.now() - 75 * 86400000).toISOString().slice(0, 10);
-  const r = await fetch(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${ids.join(",")}&cosd=${since}`, {
-    headers: { "User-Agent": "garrettsmithhomes.com mortgage rate bar" },
-  });
-  if (!r.ok) throw new Error(`FRED returned ${r.status}`);
-  const lines = (await r.text()).trim().split(/\r?\n/);
-  const head = lines.shift().split(",");
-  const col = {};
-  for (const [name, id] of Object.entries(RATE_SERIES)) col[name] = head.indexOf(id);
   const out = {};
-  for (const name of Object.keys(RATE_SERIES)) out[name] = [];
-  for (const line of lines) {
-    const cells = line.split(",");
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(cells[0])) continue;
-    for (const name of Object.keys(RATE_SERIES)) {
-      const v = parseFloat(cells[col[name]]);
-      if (col[name] > 0 && Number.isFinite(v) && v > 0 && v < 25) out[name].push([cells[0], Math.round(v * 1000) / 1000]);
+  for (const [name, id] of Object.entries(RATE_SERIES)) {
+    const r = await fetch(`https://api.stlouisfed.org/fred/series/observations?series_id=${id}&api_key=${encodeURIComponent(key)}&file_type=json&observation_start=${since}`);
+    if (!r.ok) throw new Error(`FRED API returned ${r.status} for ${id}${key ? "" : " (FRED_API_KEY is not set)"}`);
+    const j = await r.json();
+    const pts = [];
+    for (const o of j.observations || []) {
+      const v = parseFloat(o.value);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(o.date) && Number.isFinite(v) && v > 0 && v < 25) pts.push([o.date, Math.round(v * 1000) / 1000]);
     }
-  }
-  for (const name of Object.keys(out)) {
-    out[name] = out[name].slice(-30);
+    out[name] = pts.slice(-30);
     if (out[name].length < 2) throw new Error(`Not enough ${name} data`);
   }
   return { source: "Optimal Blue Mortgage Market Indices, via FRED (Federal Reserve Bank of St. Louis)", fetched: new Date().toISOString(), series: out };
@@ -381,7 +373,7 @@ async function ratesRoute(req, env, ctx) {
   if (!res) {
     let body;
     try {
-      body = JSON.stringify(await loadRates());
+      body = JSON.stringify(await loadRates(env));
       ctx.waitUntil(env.DB.prepare("INSERT INTO settings (key, value) VALUES ('rates_json', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(body).run());
     } catch (err) {
       console.error("rates", err);
