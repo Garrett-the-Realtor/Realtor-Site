@@ -746,3 +746,9 @@ section[id]{scroll-margin-top:84px}
   .gt-tabs{grid-template-columns:repeat(2,1fr)}
   .gv-grid{grid-template-columns:1fr}
 }
+/* Golf guide banner: "Golf Course at Sunrise" by alleksana on Pexels (free license) */
+.hero-golf{background:#0b2a38 url("/assets/golf-hero.jpg") center 30%/cover no-repeat}
+@media (max-width:760px){.hero-golf{background-image:url("/assets/golf-hero-m.jpg");background-position:88% 30%}}
+.hero-golf::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,28,40,.58) 0%,rgba(6,28,40,.38) 48%,rgba(6,28,40,.62) 100%);pointer-events:none}
+.hero-golf .hero-content{position:relative}
+.hero-golf h1,.hero-golf .sub,.hero-golf .eyebrow{text-shadow:0 2px 14px rgba(0,0,0,.5)}
