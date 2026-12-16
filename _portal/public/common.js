@@ -69,6 +69,11 @@ window.GS = (function () {
     tenant: { label: "Rental: Tenant", tab: "Renting" },
   };
   const sideLabel = (side) => (SIDES[side] || SIDES.buyer).label;
+  const isRental = (side) => side === "landlord" || side === "tenant";
+  /* Rentals use "Date applied" and "Move-in date" in place of contract and closing dates. */
+  const dateLabels = (side) => isRental(side)
+    ? { contract: "Date applied", closing: "Move-in date", event: "Move-in" }
+    : { contract: "Contract date", closing: "Closing date", event: "Closing" };
   const sideTab = (side) => (SIDES[side] || SIDES.buyer).tab;
   const isDone = (status) => status === "closed" || status === "leased";
   function statusLabel(side, status) {
@@ -87,5 +92,5 @@ window.GS = (function () {
     return "https://www.zillow.com/homes/" + encodeURIComponent(a.replace(/\s*,\s*/g, ", ").replace(/\s+/g, "-")).replace(/%2C/g, ",") + "_rb/";
   }
   function dealAddress(d) { return d.property_address || (d.side === "seller" || d.side === "landlord" ? d.title : ""); }
-  return { SIDES, sideLabel, sideTab, isDone, money, zillowUrl, dealAddress, STATUSES, statusLabel, h, api, fmtDate, daysUntil, relDays, telHref, ics, initials, parseDate };
+  return { SIDES, sideLabel, isRental, dateLabels, sideTab, isDone, money, zillowUrl, dealAddress, STATUSES, statusLabel, h, api, fmtDate, daysUntil, relDays, telHref, ics, initials, parseDate };
 })();

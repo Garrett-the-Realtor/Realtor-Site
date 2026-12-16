@@ -125,8 +125,9 @@
     const pct = steps.length ? Math.round(done / steps.length * 100) : 0;
 
     const dates = [];
-    if (deal.contract_date) dates.push(["Contract date", deal.contract_date]);
-    if (deal.closing_date) dates.push(["Closing date", deal.closing_date]);
+    const DL = GS.dateLabels(deal.side);
+    if (deal.contract_date) dates.push([DL.contract, deal.contract_date]);
+    if (deal.closing_date) dates.push([DL.closing, deal.closing_date]);
     const nextDated = steps.find((s) => s.state !== "done" && s.due_date && daysUntil(s.due_date) >= 0);
     if (nextDated) dates.push(["Next deadline: " + nextDated.title, nextDated.due_date]);
 
@@ -174,7 +175,7 @@
     const out = [team];
     if (deal) {
       const up = (deal.steps || []).filter((s) => s.state !== "done" && s.due_date).sort((x, y) => x.due_date.localeCompare(y.due_date)).slice(0, 6);
-      if (deal.closing_date && !up.some((s) => s.due_date === deal.closing_date && /clos/i.test(s.title))) up.push({ title: "Closing", due_date: deal.closing_date });
+      if (deal.closing_date && !up.some((s) => s.due_date === deal.closing_date && /clos|move/i.test(s.title))) up.push({ title: GS.dateLabels(deal.side).event, due_date: deal.closing_date });
       if (up.length) out.push(h("div", { class: "card" }, h("h2", { text: "Upcoming dates" }),
         h("ul", { class: "upcoming-list" }, up.map((s) => h("li", null, h("span", { text: s.title }), h("time", { datetime: s.due_date, text: fmtDate(s.due_date) }))))));
     }

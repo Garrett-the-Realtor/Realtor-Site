@@ -113,7 +113,7 @@
           h("span", { class: "side-badge " + d.side, text: GS.sideLabel(d.side) }), " ",
           h("span", { class: "t", text: d.title }),
           h("span", { class: "side-badge st-" + d.status, style: "margin-left:6px", text: GS.statusLabel(d.side, d.status) }),
-          h("div", { class: "s", text: [!GS.isDone(d.status) && d.current_step ? "Now: " + d.current_step : "", d.closing_date ? "Closing " + fmtDate(d.closing_date) : ""].filter(Boolean).join(" · ") })),
+          h("div", { class: "s", text: [!GS.isDone(d.status) && d.current_step ? "Now: " + d.current_step : "", d.closing_date ? GS.dateLabels(d.side).event + " " + fmtDate(d.closing_date) : ""].filter(Boolean).join(" · ") })),
         h("a", { class: "btn small", href: "#deal/" + encodeURIComponent(d.id) }, "Update")));
     }
     if (!c.deals.length) box.append(h("p", { class: "hint", text: "No transactions yet. Add a buying or selling transaction. A client can have both." }));
@@ -175,7 +175,14 @@
       f.status.replaceChildren(...list.map(([v, label]) => h("option", { value: v, text: label, selected: v === pick })));
     }
     fillStatus(deal.side, deal.status);
-    f.side.addEventListener("change", () => fillStatus(f.side.value, f.status.value));
+    const lblContract = h("span"), lblClosing = h("span");
+    function fillDateLabels(side) {
+      const L = GS.dateLabels(side);
+      lblContract.textContent = GS.isRental(side) ? L.contract : "Contract (effective) date";
+      lblClosing.textContent = L.closing;
+    }
+    fillDateLabels(deal.side);
+    f.side.addEventListener("change", () => { fillStatus(f.side.value, f.status.value); fillDateLabels(f.side.value); });
     f.fub = h("input", { type: "text", inputmode: "numeric", placeholder: "Deal number", value: deal.fub_deal_id || "", autocomplete: "off" });
     f.fub.addEventListener("input", () => { f.fub.value = f.fub.value.replace(/\D/g, "").slice(0, 10); });
     const fubNote = deal.fub_synced_at
@@ -275,8 +282,8 @@
         h("div", { class: "row" },
           h("div", { class: "field" }, h("label", null, h("span", { text: "Property address" }), f.property_address), zLink),
           h("label", { class: "field" }, h("span", { text: "Price" }), f.price),
-          h("label", { class: "field" }, h("span", { text: "Contract (effective) date" }), f.contract_date),
-          h("label", { class: "field" }, h("span", { text: "Closing date" }), f.closing_date)),
+          h("label", { class: "field" }, lblContract, f.contract_date),
+          h("label", { class: "field" }, lblClosing, f.closing_date)),
         h("label", { class: "field" }, h("span", { text: "Note to client" }), f.note),
         h("div", { class: "fub-link" },
           h("label", { class: "field" }, h("span", { text: "Follow Up Boss deal number" }), f.fub),

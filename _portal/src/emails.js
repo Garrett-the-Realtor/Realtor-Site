@@ -7,6 +7,7 @@ const longDate = (d) => {
   const dow = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][new Date(Date.UTC(y, m - 1, day)).getUTCDay()];
   return `${dow}, ${MONTHS[m - 1]} ${day}, ${y}`;
 };
+const GS_CLOSE = (deal) => (deal.side === "landlord" || deal.side === "tenant" ? "Move-in date" : "Closing date");
 const STATUS_LABELS = { prep: "Listing Prep", active: "Active", search: "Search", under_contract: "Under Contract", closed: "Closed" };
 
 export function stageEmail({ firstName, deal, step, next, portalUrl, accountActive, agent }) {
@@ -28,7 +29,7 @@ export function stageEmail({ firstName, deal, step, next, portalUrl, accountActi
   if (step.due_date) rows.push(`<p style="margin:0;color:#333"><strong>Date:</strong> ${esc(longDate(step.due_date))}</p>`);
   const extras = [];
   if (next) extras.push(`<p style="margin:0 0 6px;color:#333"><strong>Next up:</strong> ${esc(next.title)}${next.due_date ? ` (${esc(longDate(next.due_date))})` : ""}</p>`);
-  if (deal.closing_date && !closed) extras.push(`<p style="margin:0 0 6px;color:#333"><strong>Closing date:</strong> ${esc(longDate(deal.closing_date))}</p>`);
+  if (deal.closing_date && !closed) extras.push(`<p style="margin:0 0 6px;color:#333"><strong>${GS_CLOSE(deal)}:</strong> ${esc(longDate(deal.closing_date))}</p>`);
 
   const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55;color:#111;max-width:560px">
 <p style="margin:0 0 14px">Hi ${esc(firstName)},</p>
@@ -53,7 +54,7 @@ ${closed ? "" : `<p style="margin:22px 0 0;padding-top:12px;border-top:1px solid
     step.client_todo ? `Your to-do: ${step.client_todo}` : "",
     step.due_date ? `Date: ${longDate(step.due_date)}` : "",
     next ? `Next up: ${next.title}${next.due_date ? ` (${longDate(next.due_date)})` : ""}` : "",
-    deal.closing_date && !closed ? `Closing date: ${longDate(deal.closing_date)}` : "",
+    deal.closing_date && !closed ? `${GS_CLOSE(deal)}: ${longDate(deal.closing_date)}` : "",
     "", `Your client portal: ${portalUrl}`, "",
     `Questions? Reply here or call/text ${agent.phone}.`, "", agent.name, "REALTOR®, Blue Marlin Real Estate",
   ].filter((l, i, a) => l !== "" || a[i - 1] !== "").join("\n");
