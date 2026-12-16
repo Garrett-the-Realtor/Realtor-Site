@@ -801,3 +801,12 @@ section[id]{scroll-margin-top:84px}
 .hero-commute::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,28,40,.6) 0%,rgba(6,28,40,.42) 48%,rgba(6,28,40,.68) 100%);pointer-events:none}
 .hero-commute .hero-content{position:relative}
 .hero-commute h1,.hero-commute .sub,.hero-commute .eyebrow{text-shadow:0 2px 14px rgba(0,0,0,.5)}
+/* Garrett Smith logo and header phone number */
+.logo img{height:64px;width:auto}
+.is-stuck .logo img{height:52px}
+.header-phone{font-family:var(--head);font-weight:600;font-size:.95rem;letter-spacing:.04em;color:inherit;text-decoration:none;white-space:nowrap}
+.header-phone:hover,.header-phone:focus-visible{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:900px){.logo img{height:52px}.is-stuck .logo img{height:44px}.header-phone{font-size:.88rem}}
+@media (max-width:420px){.header-phone{font-size:.8rem;letter-spacing:.02em}}
+@media (min-width:981px){.main-nav{display:flex;align-items:center;flex-wrap:nowrap}.main-nav a{white-space:nowrap;margin-left:18px}}
+@media (min-width:981px) and (max-width:1240px){.main-nav a{margin-left:12px;font-size:.78rem}.header-inner{gap:16px}.logo img{height:56px}}
