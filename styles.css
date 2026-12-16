@@ -1037,3 +1037,28 @@ body.ft-in-view .site-header.is-stuck + .side-social{opacity:0;visibility:hidden
   .is-stuck .nav-logo,.main-nav .nav-logo{margin:0 2px 0 22px}
   .is-stuck .main-nav .nav-logo + a{margin-left:22px}
 }
+
+/* ---- Home: Selling / Buying / Rental toggle in the middle of the video; the inquiry box drops down ---- */
+.hero-home{display:flex;align-items:center;justify-content:center}
+.hero-pick{position:relative;z-index:2;width:100%;max-width:700px;text-align:center;padding:130px 20px 70px}
+.hp-label{margin:0 0 16px;color:#fff;font-family:var(--head);font-weight:500;font-size:clamp(1.15rem,2.2vw,1.6rem);letter-spacing:.02em;text-shadow:0 2px 14px rgba(0,0,0,.55);transition:opacity .3s}
+.hero-pick .valuation-form{max-width:640px;margin:0 auto;text-align:left;transition:background .35s,box-shadow .35s,padding .35s}
+.hero-pick .valuation-form.is-collapsed{background:transparent;box-shadow:none;border:0;padding:0}
+.is-collapsed .vf-toggle{max-width:480px;margin:0 auto;padding:6px;border-radius:999px;background:rgba(6,34,46,.38);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.is-collapsed .vf-tab{color:#fff;font-size:1.02rem;font-weight:500;padding:15px 18px;border-radius:999px;letter-spacing:.02em;transition:background .2s,color .2s}
+.is-collapsed .vf-tab:hover,.is-collapsed .vf-tab:focus-visible{background:#fff;color:var(--deep)}
+.is-collapsed .vf-tab.is-active{background:transparent;color:#fff;box-shadow:none}
+.is-collapsed .vf-tab.is-active:hover{background:#fff;color:var(--deep)}
+.vf-panel{display:grid;grid-template-rows:1fr;transition:grid-template-rows .45s ease,opacity .35s ease;opacity:1}
+.vf-panel-in{min-height:0;overflow:hidden;position:relative}
+.is-collapsed .vf-panel{grid-template-rows:0fr;opacity:0}
+.vf-close{position:absolute;top:-6px;right:-6px;width:34px;height:34px;border:0;border-radius:50%;background:#eef3f6;color:var(--deep);font-size:1.4rem;line-height:1;cursor:pointer;z-index:2}
+.vf-close:hover{background:var(--deep);color:#fff}
+.hero-pick .vf-head{padding-right:34px}
+@media (max-width:600px){
+  .hero-pick{padding:110px 14px 50px}
+  .is-collapsed .vf-tab{font-size:.92rem;padding:13px 10px}
+}
+@media (prefers-reduced-motion:reduce){.vf-panel{transition:none}}
+.vf-panel-in{padding:4px;margin:-4px}
+.vf-close{top:0;right:0}

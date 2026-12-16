@@ -34,7 +34,7 @@
 <meta name="geo.region" content="US-FL">
 <meta name="geo.placename" content="Brevard County, Florida">
 
-<link rel="stylesheet" href="/styles.css?v=58">
+<link rel="stylesheet" href="/styles.css?v=60">
 
 <!-- Structured data. TODO: replace telephone, email and address with real values. -->
 <script type="application/ld+json">
@@ -97,9 +97,105 @@
 
 <main id="top">
 
-  <section class="hero hero-home" aria-label="Space Coast video">
+  <section class="hero hero-home">
     <div class="hero-video" aria-hidden="true"><div id="hero-yt"></div></div>
     <div class="hero-shade" aria-hidden="true"></div>
+    <div class="wrap hero-pick">
+      <p class="hp-label" id="hp-label">How can Garrett help you?</p>
+      <form class="valuation-form is-collapsed" id="valuation" novalidate data-mode="seller">
+        <div class="vf-toggle" role="tablist" aria-label="I am interested in">
+          <button type="button" role="tab" class="vf-tab is-active" data-mode="seller" aria-selected="true">Selling</button>
+          <button type="button" role="tab" class="vf-tab" data-mode="buyer" aria-selected="false">Buying</button>
+          <button type="button" role="tab" class="vf-tab" data-mode="rental" aria-selected="false">Rental</button>
+        </div>
+        <div class="vf-panel" id="vf-panel">
+          <div class="vf-panel-in">
+            <button type="button" class="vf-close" aria-label="Close the form">&times;</button>
+          <input type="hidden" name="lead_type" value="seller">
+          <div class="vf-head">
+            <h2 class="vf-seller-only">What&rsquo;s Your Home Worth?</h2>
+            <p class="vf-seller-only">Get a free, personalized home valuation from Garrett within 24 hours.</p>
+            <h2 class="vf-buyer-only">Find Your Space Coast Home</h2>
+            <p class="vf-buyer-only">Tell Garrett where you&rsquo;re looking and he&rsquo;ll reach out with homes that fit.</p>
+            <h2 class="vf-rental-only">Rentals on the Space Coast</h2>
+            <p class="vf-rental-only">Looking for a place to rent, or have a property to rent out? Garrett will reach out within 24 hours.</p>
+          </div>
+          <div class="vf-fields">
+            <label>First Name <input type="text" name="first_name" autocomplete="given-name" required></label>
+            <label>Last Name <input type="text" name="last_name" autocomplete="family-name" required></label>
+            <label class="vf-wide">Email Address <input type="email" name="email" autocomplete="email" required></label>
+            <label class="vf-wide"><span>Phone Number <span class="vf-opt">(optional)</span></span> <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="(321) 555-0123"></label>
+            <fieldset class="vf-wide vf-rental-only vf-role">
+              <legend class="vf-label">I Am A</legend>
+              <div class="vf-role-opts">
+                <label><input type="radio" name="rental_role" value="tenant" checked disabled> <span><strong>Tenant</strong> Looking for a place to rent</span></label>
+                <label><input type="radio" name="rental_role" value="landlord" disabled> <span><strong>Landlord</strong> Have a property to rent out</span></label>
+              </div>
+            </fieldset>
+            <div class="vf-wide vf-search-only vf-cities">
+              <span class="vf-label" id="vf-cities-label">Cities of Interest</span>
+              <button type="button" class="vf-cities-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="vf-cities-label">Select one or more cities</button>
+              <div class="vf-cities-panel" hidden>
+                <label class="vf-any"><input type="checkbox" value="Anywhere in Brevard"> Anywhere in Brevard County</label>
+                <ul>
+                  <li><label><input type="checkbox" value="Barefoot Bay"> Barefoot Bay</label></li>
+                  <li><label><input type="checkbox" value="Cape Canaveral"> Cape Canaveral</label></li>
+                  <li><label><input type="checkbox" value="Cocoa"> Cocoa</label></li>
+                  <li><label><input type="checkbox" value="Cocoa Beach"> Cocoa Beach</label></li>
+                  <li><label><input type="checkbox" value="Grant-Valkaria"> Grant-Valkaria</label></li>
+                  <li><label><input type="checkbox" value="Indialantic"> Indialantic</label></li>
+                  <li><label><input type="checkbox" value="Indian Harbour Beach"> Indian Harbour Beach</label></li>
+                  <li><label><input type="checkbox" value="Malabar"> Malabar</label></li>
+                  <li><label><input type="checkbox" value="Melbourne"> Melbourne</label></li>
+                  <li><label><input type="checkbox" value="Melbourne Beach"> Melbourne Beach</label></li>
+                  <li><label><input type="checkbox" value="Melbourne Village"> Melbourne Village</label></li>
+                  <li><label><input type="checkbox" value="Merritt Island"> Merritt Island</label></li>
+                  <li><label><input type="checkbox" value="Micco"> Micco</label></li>
+                  <li><label><input type="checkbox" value="Mims"> Mims</label></li>
+                  <li><label><input type="checkbox" value="Palm Bay"> Palm Bay</label></li>
+                  <li><label><input type="checkbox" value="Palm Shores"> Palm Shores</label></li>
+                  <li><label><input type="checkbox" value="Port St. John"> Port St. John</label></li>
+                  <li><label><input type="checkbox" value="Rockledge"> Rockledge</label></li>
+                  <li><label><input type="checkbox" value="Satellite Beach"> Satellite Beach</label></li>
+                  <li><label><input type="checkbox" value="Sharpes"> Sharpes</label></li>
+                  <li><label><input type="checkbox" value="South Patrick Shores"> South Patrick Shores</label></li>
+                  <li><label><input type="checkbox" value="Suntree"> Suntree</label></li>
+                  <li><label><input type="checkbox" value="Titusville"> Titusville</label></li>
+                  <li><label><input type="checkbox" value="Viera"> Viera</label></li>
+                  <li><label><input type="checkbox" value="West Melbourne"> West Melbourne</label></li>
+                </ul>
+                <button type="button" class="vf-cities-done">Done</button>
+              </div>
+              <input type="hidden" name="cities" disabled>
+            </div>
+            <div class="vf-wide vf-addr vf-address-block">
+              <label for="vf-address"><span class="vf-not-landlord">Home Address</span><span class="vf-landlord-only">Rental Property Address</span></label>
+              <input type="text" id="vf-address" name="address" autocomplete="off" placeholder="Start typing your address" required
+                role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="vf-suggest">
+              <ul id="vf-suggest" class="vf-suggest" role="listbox" hidden></ul>
+              <input type="hidden" name="street"><input type="hidden" name="city"><input type="hidden" name="state">
+              <input type="hidden" name="zip"><input type="hidden" name="lat"><input type="hidden" name="lng">
+              <input type="hidden" name="place_id"><input type="hidden" name="address_verified" value="no">
+            </div>
+            <label class="vf-wide vf-seller-only">Home Condition
+              <select name="condition" required>
+                <option value="" selected disabled>Select condition</option>
+                <option>Outdated</option>
+                <option>Partially Renovated</option>
+                <option>Fully Renovated</option>
+              </select>
+            </label>
+            <div class="vf-hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+          </div>
+          <button type="submit" class="btn vf-submit">Get My Home Value</button>
+          <p class="vf-status" role="status" aria-live="polite"></p>
+          <p class="vf-fine vf-seller-only">By submitting, you agree to be contacted by Garrett Smith about your home&rsquo;s value.</p>
+          <p class="vf-fine vf-buyer-only">By submitting, you agree to be contacted by Garrett Smith about buying a home.</p>
+          <p class="vf-fine vf-rental-only">By submitting, you agree to be contacted by Garrett Smith about your rental.</p>
+          </div>
+        </div>
+      </form>
+    </div>
   </section>
 
   <section class="home-intro" id="start">
@@ -107,94 +203,6 @@
       <p class="eyebrow">The Brand Locals Use &amp; Trust</p>
       <h1>Find Your Place on the Space Coast</h1>
       <p class="sub">Garrett Smith, REALTOR&reg; &middot; Blue Marlin Real Estate</p>
-      <form class="valuation-form" id="valuation" novalidate data-mode="seller">
-        <div class="vf-toggle" role="tablist" aria-label="I am interested in">
-          <button type="button" role="tab" class="vf-tab is-active" data-mode="seller" aria-selected="true">Selling</button>
-          <button type="button" role="tab" class="vf-tab" data-mode="buyer" aria-selected="false">Buying</button>
-          <button type="button" role="tab" class="vf-tab" data-mode="rental" aria-selected="false">Rental</button>
-        </div>
-        <input type="hidden" name="lead_type" value="seller">
-        <div class="vf-head">
-          <h2 class="vf-seller-only">What&rsquo;s Your Home Worth?</h2>
-          <p class="vf-seller-only">Get a free, personalized home valuation from Garrett within 24 hours.</p>
-          <h2 class="vf-buyer-only">Find Your Space Coast Home</h2>
-          <p class="vf-buyer-only">Tell Garrett where you&rsquo;re looking and he&rsquo;ll reach out with homes that fit.</p>
-          <h2 class="vf-rental-only">Rentals on the Space Coast</h2>
-          <p class="vf-rental-only">Looking for a place to rent, or have a property to rent out? Garrett will reach out within 24 hours.</p>
-        </div>
-        <div class="vf-fields">
-          <label>First Name <input type="text" name="first_name" autocomplete="given-name" required></label>
-          <label>Last Name <input type="text" name="last_name" autocomplete="family-name" required></label>
-          <label class="vf-wide">Email Address <input type="email" name="email" autocomplete="email" required></label>
-          <label class="vf-wide"><span>Phone Number <span class="vf-opt">(optional)</span></span> <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="(321) 555-0123"></label>
-          <fieldset class="vf-wide vf-rental-only vf-role">
-            <legend class="vf-label">I Am A</legend>
-            <div class="vf-role-opts">
-              <label><input type="radio" name="rental_role" value="tenant" checked disabled> <span><strong>Tenant</strong> Looking for a place to rent</span></label>
-              <label><input type="radio" name="rental_role" value="landlord" disabled> <span><strong>Landlord</strong> Have a property to rent out</span></label>
-            </div>
-          </fieldset>
-          <div class="vf-wide vf-search-only vf-cities">
-            <span class="vf-label" id="vf-cities-label">Cities of Interest</span>
-            <button type="button" class="vf-cities-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="vf-cities-label">Select one or more cities</button>
-            <div class="vf-cities-panel" hidden>
-              <label class="vf-any"><input type="checkbox" value="Anywhere in Brevard"> Anywhere in Brevard County</label>
-              <ul>
-                <li><label><input type="checkbox" value="Barefoot Bay"> Barefoot Bay</label></li>
-                <li><label><input type="checkbox" value="Cape Canaveral"> Cape Canaveral</label></li>
-                <li><label><input type="checkbox" value="Cocoa"> Cocoa</label></li>
-                <li><label><input type="checkbox" value="Cocoa Beach"> Cocoa Beach</label></li>
-                <li><label><input type="checkbox" value="Grant-Valkaria"> Grant-Valkaria</label></li>
-                <li><label><input type="checkbox" value="Indialantic"> Indialantic</label></li>
-                <li><label><input type="checkbox" value="Indian Harbour Beach"> Indian Harbour Beach</label></li>
-                <li><label><input type="checkbox" value="Malabar"> Malabar</label></li>
-                <li><label><input type="checkbox" value="Melbourne"> Melbourne</label></li>
-                <li><label><input type="checkbox" value="Melbourne Beach"> Melbourne Beach</label></li>
-                <li><label><input type="checkbox" value="Melbourne Village"> Melbourne Village</label></li>
-                <li><label><input type="checkbox" value="Merritt Island"> Merritt Island</label></li>
-                <li><label><input type="checkbox" value="Micco"> Micco</label></li>
-                <li><label><input type="checkbox" value="Mims"> Mims</label></li>
-                <li><label><input type="checkbox" value="Palm Bay"> Palm Bay</label></li>
-                <li><label><input type="checkbox" value="Palm Shores"> Palm Shores</label></li>
-                <li><label><input type="checkbox" value="Port St. John"> Port St. John</label></li>
-                <li><label><input type="checkbox" value="Rockledge"> Rockledge</label></li>
-                <li><label><input type="checkbox" value="Satellite Beach"> Satellite Beach</label></li>
-                <li><label><input type="checkbox" value="Sharpes"> Sharpes</label></li>
-                <li><label><input type="checkbox" value="South Patrick Shores"> South Patrick Shores</label></li>
-                <li><label><input type="checkbox" value="Suntree"> Suntree</label></li>
-                <li><label><input type="checkbox" value="Titusville"> Titusville</label></li>
-                <li><label><input type="checkbox" value="Viera"> Viera</label></li>
-                <li><label><input type="checkbox" value="West Melbourne"> West Melbourne</label></li>
-              </ul>
-              <button type="button" class="vf-cities-done">Done</button>
-            </div>
-            <input type="hidden" name="cities" disabled>
-          </div>
-          <div class="vf-wide vf-addr vf-address-block">
-            <label for="vf-address"><span class="vf-not-landlord">Home Address</span><span class="vf-landlord-only">Rental Property Address</span></label>
-            <input type="text" id="vf-address" name="address" autocomplete="off" placeholder="Start typing your address" required
-              role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="vf-suggest">
-            <ul id="vf-suggest" class="vf-suggest" role="listbox" hidden></ul>
-            <input type="hidden" name="street"><input type="hidden" name="city"><input type="hidden" name="state">
-            <input type="hidden" name="zip"><input type="hidden" name="lat"><input type="hidden" name="lng">
-            <input type="hidden" name="place_id"><input type="hidden" name="address_verified" value="no">
-          </div>
-          <label class="vf-wide vf-seller-only">Home Condition
-            <select name="condition" required>
-              <option value="" selected disabled>Select condition</option>
-              <option>Outdated</option>
-              <option>Partially Renovated</option>
-              <option>Fully Renovated</option>
-            </select>
-          </label>
-          <div class="vf-hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
-        </div>
-        <button type="submit" class="btn vf-submit">Get My Home Value</button>
-        <p class="vf-status" role="status" aria-live="polite"></p>
-        <p class="vf-fine vf-seller-only">By submitting, you agree to be contacted by Garrett Smith about your home&rsquo;s value.</p>
-        <p class="vf-fine vf-buyer-only">By submitting, you agree to be contacted by Garrett Smith about buying a home.</p>
-        <p class="vf-fine vf-rental-only">By submitting, you agree to be contacted by Garrett Smith about your rental.</p>
-      </form>
     </div>
   </section>
 
@@ -622,6 +630,42 @@
     document.head.appendChild(s);
   }
   if (document.readyState === "complete") load(); else window.addEventListener("load", load);
+})();
+</script>
+<script>
+/* Video toggle: the inquiry box stays tucked away until a visitor picks Selling, Buying or Rental */
+(function () {
+  var form = document.getElementById("valuation");
+  if (!form) return;
+  var panel = document.getElementById("vf-panel"), tabs = form.querySelectorAll(".vf-tab");
+  function collapsed() { return form.classList.contains("is-collapsed"); }
+  function open(focus) {
+    if (!collapsed()) return;
+    form.classList.remove("is-collapsed");
+    panel.inert = false;
+    tabs.forEach(function (t) { t.setAttribute("aria-expanded", "true"); });
+    if (focus) setTimeout(function () { var f = form.elements.first_name; if (f) f.focus({ preventScroll: true }); }, 350);
+  }
+  function close() {
+    form.classList.add("is-collapsed");
+    panel.inert = true;
+    tabs.forEach(function (t) { t.setAttribute("aria-expanded", "false"); });
+  }
+  tabs.forEach(function (t) {
+    t.setAttribute("aria-controls", "vf-panel");
+    t.addEventListener("click", function () { open(true); });
+  });
+  form.querySelector(".vf-close").addEventListener("click", function () { close(); tabs[0].focus(); });
+  form.addEventListener("keydown", function (e) { if (e.key === "Escape" && !collapsed() && !e.target.closest(".vf-cities-panel")) { close(); } });
+  var q = new URLSearchParams(location.search);
+  if (location.hash === "#valuation" || q.get("buy") || q.get("sell") || q.get("rent")) {
+    open(false);
+  } else close();
+  /* In-page links to the form (like the Contact section's) open it too */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href="#valuation"],a[href="/#valuation"]');
+    if (a) open(false);
+  });
 })();
 </script>
 </body>
