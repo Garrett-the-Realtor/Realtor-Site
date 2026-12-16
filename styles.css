@@ -912,3 +912,10 @@ section[id]{scroll-margin-top:84px}
   .hero-home{min-height:56vh}
   .home-intro{padding:44px 0 52px}
 }
+
+/* ---- Full-screen video banner; smaller header text ---- */
+.hero-home{min-height:100vh;min-height:100svh}
+@media (max-width:600px){.hero-home{min-height:100vh;min-height:100svh}}
+@media (min-width:981px){.main-nav a,.main-nav .nav-drop > a{font-size:.8rem}.header-phone{font-size:.92rem}}
+@media (min-width:981px) and (max-width:1360px){.main-nav a,.main-nav .nav-drop > a{font-size:.76rem}}
+@media (min-width:981px) and (max-width:1100px){.main-nav a,.main-nav .nav-drop > a{font-size:.72rem}}
