@@ -1019,3 +1019,21 @@ body.ft-in-view .site-header.is-stuck + .side-social{opacity:0;visibility:hidden
 @media (max-width:760px){.site-footer-v2{--ft-photo:url("/assets/footer-bg-m.jpg");background-position:62% 40%}}
 .site-footer-v2::before{background:linear-gradient(180deg,rgba(3,20,28,.74) 0%,rgba(3,20,28,.8) 45%,rgba(3,20,28,.9) 100%)}
 @media (max-width:1180px){.ft-rates .rt-tile:first-child{padding-left:0;border-left:0}}
+
+/* ---- Header spacing: more room between menu items and around the logo; slightly smaller text ---- */
+@media (min-width:981px){
+  .main-nav a,.main-nav .nav-drop > a{font-size:.82rem;margin-left:36px}
+  .main-nav > a:first-child{margin-left:0}
+  .is-stuck .nav-logo,.main-nav .nav-logo{margin:0 6px 0 44px}
+  .is-stuck .main-nav .nav-logo + a{margin-left:44px}
+}
+@media (min-width:981px) and (max-width:1360px){
+  .main-nav a,.main-nav .nav-drop > a{font-size:.77rem;margin-left:24px}
+  .is-stuck .nav-logo,.main-nav .nav-logo{margin:0 4px 0 32px}
+  .is-stuck .main-nav .nav-logo + a{margin-left:32px}
+}
+@media (min-width:981px) and (max-width:1100px){
+  .main-nav a,.main-nav .nav-drop > a{font-size:.72rem;margin-left:16px}
+  .is-stuck .nav-logo,.main-nav .nav-logo{margin:0 2px 0 22px}
+  .is-stuck .main-nav .nav-logo + a{margin-left:22px}
+}
