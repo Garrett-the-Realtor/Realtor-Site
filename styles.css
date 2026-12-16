@@ -1014,3 +1014,8 @@ body.ft-in-view .site-header.is-stuck + .side-social{opacity:0;visibility:hidden
 .ft-rates .rt-spark{flex:none;width:100%;max-width:170px;min-width:0}
 .ft-rates .rt-tile{padding:2px 18px}
 .ft-rates .rt-value{font-size:1.55rem}
+/* Footer photo: aerial of the Space Coast shoreline at sunrise (Sky Gallian on Unsplash, free license) */
+.site-footer-v2{--ft-photo:url("/assets/footer-bg.jpg");background-position:center 40%}
+@media (max-width:760px){.site-footer-v2{--ft-photo:url("/assets/footer-bg-m.jpg");background-position:62% 40%}}
+.site-footer-v2::before{background:linear-gradient(180deg,rgba(3,20,28,.74) 0%,rgba(3,20,28,.8) 45%,rgba(3,20,28,.9) 100%)}
+@media (max-width:1180px){.ft-rates .rt-tile:first-child{padding-left:0;border-left:0}}
