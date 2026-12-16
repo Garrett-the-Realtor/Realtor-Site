@@ -847,3 +847,42 @@ section[id]{scroll-margin-top:84px}
   .is-stuck .main-nav .nav-sub{border-left-color:#d7e3e9}
   .header-icons{margin-left:auto}
 }
+
+/* ---- Floating social holder on the side of the page ---- */
+.side-social{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:2px;background:var(--deep);border-radius:0 12px 12px 0;padding:8px 6px;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.side-social a{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;color:#fff;transition:background .2s,transform .2s}
+.side-social a:hover,.side-social a:focus-visible{background:rgba(255,255,255,.16);transform:translateX(2px)}
+.side-social svg{width:21px;height:21px;display:block}
+@media (max-width:600px){
+  .side-social{top:auto;bottom:96px;transform:none;padding:5px 4px;border-radius:0 10px 10px 0}
+  .side-social a{width:34px;height:34px}
+  .side-social svg{width:18px;height:18px}
+}
+@media print{.side-social{display:none}}
+
+/* ---- Larger header with the menu centered across the page ---- */
+@media (min-width:981px){
+  .site-header .header-inner{max-width:1440px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-top:30px;padding-bottom:30px}
+  .site-header .main-nav{grid-column:2;grid-row:1;justify-content:center}
+  .site-header .header-icons{grid-column:3;grid-row:1;justify-self:end;margin-left:0}
+  .main-nav a{font-size:.95rem;letter-spacing:.06em;margin-left:26px}
+  .main-nav > a:first-child{margin-left:0}
+  .main-nav .nav-drop > a{margin-left:26px}
+  .main-nav .nav-login{padding:10px 18px}
+  .header-phone{font-size:1.02rem}
+  .is-stuck .header-inner{padding-top:16px;padding-bottom:16px}
+  .is-stuck .nav-logo img{height:56px}
+}
+@media (min-width:981px) and (max-width:1360px){
+  .main-nav a,.main-nav .nav-drop > a{margin-left:16px;font-size:.86rem;letter-spacing:.04em}
+  .main-nav > a:first-child{margin-left:0}
+}
+@media (min-width:981px) and (max-width:1100px){
+  .main-nav a,.main-nav .nav-drop > a{margin-left:12px;font-size:.8rem}
+  .is-stuck .nav-logo img{height:44px}
+}
+.main-nav .nav-drop-btn{color:var(--white)}
+.is-stuck .main-nav .nav-drop-btn{color:var(--ink)}
+@media (min-width:981px) and (max-width:1300px){.is-stuck .header-phone{display:none}}
+@media (min-width:981px) and (max-width:1120px){.site-header .header-phone{display:none}}
+@media (max-width:600px){.side-social a{width:30px;height:30px}.side-social svg{width:16px;height:16px}}
