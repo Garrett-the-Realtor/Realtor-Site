@@ -13,11 +13,14 @@
     var email = String(data.get("email") || "").trim();
     if (!first || !email) { setStatus("Please enter your first name and email.", true); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setStatus("Please enter a valid email address.", true); return; }
+    if (!form.elements.consent || !form.elements.consent.checked) { setStatus("Please check the box to agree to receive the newsletter.", true); form.elements.consent && form.elements.consent.focus(); return; }
     var body = new URLSearchParams();
     body.append("first_name", first);
     body.append("email", email);
     body.append("company", String(data.get("company") || "").trim());
     body.append("lead_type", "newsletter");
+    body.append("consent", "yes");
+    body.append("consent_text", "I agree to receive Garrett Smith's monthly email newsletter. I can unsubscribe at any time using the link in any email.");
     body.append("page", location.href);
     btn.disabled = true; btn.textContent = "Subscribing...";
     fetch(HOOK, { method: "POST", body: body })

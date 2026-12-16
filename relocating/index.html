@@ -649,7 +649,7 @@
   <div class="wrap ft-grid">
     <div class="ft-brand">
       <a class="ft-logo" href="/" aria-label="Garrett Smith, REALTOR&reg;, home"><img src="/assets/gs-logo-light.png" alt="Garrett Smith, REALTOR&reg;" width="286" height="160" loading="lazy"></a>
-      <p class="ft-tag">Beachside real estate on Florida&rsquo;s Space Coast, from a REALTOR&reg; who made the move himself.</p>
+      <p class="ft-tag">Real estate on Florida&rsquo;s Space Coast, from a REALTOR&reg; who made the move himself.</p>
       <p class="ft-contact"><a href="tel:+13214974898">321.497.4898</a><br><a href="mailto:ggsmithrealestate@gmail.com">ggsmithrealestate@gmail.com</a></p>
       <nav class="ft-social" aria-label="Social media">
         <a href="https://www.facebook.com/GarrettGSmith" target="_blank" rel="noopener" aria-label="Garrett Smith on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg></a>
@@ -667,20 +667,22 @@
       <a href="/#contact">Contact</a>
       <a href="https://portal.garrettsmithhomes.com/">Client Login</a>
     </nav>
-    <nav class="ft-col" aria-label="Relocating pages">
-      <h4>Relocating</h4>
-      <a href="/relocating/">Relocation Guide</a>
-      <a href="/relocating/#cities">City-by-City Guide</a>
-      <a href="/relocating/#essentials">Florida Move Essentials</a>
-      <a href="/relocating/golf/">Golf Guide</a>
-      <a href="/relocating/commute/">Drive Time Map</a>
-      <a href="/relocating/#downloads">Free Downloads</a>
-    </nav>
     <div class="ft-col ft-offices">
       <h4>Offices</h4>
       <p><strong>Merritt Island</strong><br>630 Cone Park Ct.<br>Merritt Island, FL</p>
       <p><strong>Titusville</strong><br>410 S Hopkins Ave, Unit 102<br>Titusville, FL</p>
       <p><strong>Indialantic</strong><br>600 North Miramar Ave<br>Indialantic, FL</p>
+    </div>
+    <div class="ft-rates rates-bar" id="rates" aria-labelledby="rates-title" hidden>
+      <div class="rt-inner">
+        <div class="rt-head">
+          <h4 id="rates-title">Today&rsquo;s Mortgage Rates</h4>
+          <p>30-year fixed, national average<span class="rt-vs-note">, change vs last week</span></p>
+          <p class="rt-asof"></p>
+        </div>
+        <div class="rt-grid"></div>
+      </div>
+      <p class="rt-note"><span class="rt-note-date"></span>Daily average of rates locked nationwide. Source: Optimal Blue Mortgage Market Indices, via <a href="https://fred.stlouisfed.org/release?rid=473" target="_blank" rel="noopener">FRED</a>. Not a rate quote or offer to lend; your rate depends on your credit, down payment, loan amount and lender.</p>
     </div>
     <div class="ft-nl" id="newsletter">
       <h4>The Monthly Space Coast Report</h4>
@@ -689,10 +691,10 @@
         <label class="nl-field"><span>First Name</span><input type="text" name="first_name" autocomplete="given-name" required></label>
         <label class="nl-field nl-email"><span>Email Address</span><input type="email" name="email" autocomplete="email" required></label>
         <div class="vf-hp" aria-hidden="true"><label>Company <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+        <label class="nl-consent"><input type="checkbox" name="consent" value="yes" required> <span>I agree to receive Garrett Smith&rsquo;s monthly email newsletter. I can unsubscribe at any time using the link in any email.</span></label>
         <button type="submit" class="btn nl-submit">Subscribe</button>
       </form>
       <p class="nl-status" role="status" aria-live="polite"></p>
-      <p class="nl-fine">By subscribing, you agree to receive Garrett Smith&rsquo;s monthly email newsletter. You can unsubscribe at any time using the link in any email.</p>
     </div>
   </div>
   <div class="ft-bottom">
@@ -702,7 +704,8 @@
     </div>
   </div>
 </footer>
-<script src="/newsletter.js?v=1" defer></script>
+<script src="/newsletter.js?v=2" defer></script>
+<script src="/rates.js?v=4" defer></script>
 
 <script>
 (function () {

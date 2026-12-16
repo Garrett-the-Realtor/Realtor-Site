@@ -980,3 +980,37 @@ body.ft-in-view .site-header.is-stuck + .side-social{opacity:0;visibility:hidden
 .ab-family-inner{max-width:820px;text-align:center}
 .ab-family-inner p{font-size:1.05rem;line-height:1.7;color:#333}
 @media (max-width:900px){.ab-cards{grid-template-columns:1fr}}
+
+/* ---- Footer v2.1: no Relocating column, rates under the sitemap, newsletter consent box ---- */
+.ft-grid{grid-template-columns:1.25fr .8fr .95fr 1.7fr;row-gap:40px}
+.ft-nl{grid-column:4;grid-row:1 / span 2}
+.ft-rates{grid-column:1 / span 3;grid-row:2;align-self:start}
+.ft-rates.rates-bar{background:transparent;border:0;border-top:1px solid rgba(255,255,255,.14);padding:28px 0 0;margin:0}
+.ft-rates .rt-inner{grid-template-columns:190px 1fr;gap:24px}
+.ft-rates .rt-head h4{margin:0 0 6px}
+.ft-rates .rt-head p{color:#b9ccd5}
+.ft-rates .rt-head .rt-asof{color:#8fa9b4}
+.ft-rates .rt-tile{border-left-color:rgba(255,255,255,.16)}
+.ft-rates .rt-label{color:var(--cyan)}
+.ft-rates .rt-value{color:#fff}
+.ft-rates .rt-delta{color:#b9ccd5}
+.ft-rates .rt-delta.is-down{color:#6fdca5}
+.ft-rates .rt-delta.is-up{color:#ffab8a}
+.ft-rates .rt-line{stroke:#8DB4C6}
+.ft-rates .rt-dot{fill:var(--cyan);stroke:#06222e}
+.ft-rates .rt-tip{background:#fff;color:var(--ink)}
+.ft-rates .rt-note{color:#8fa9b4;margin:14px 0 0;max-width:none}
+.ft-rates .rt-note a{color:#b9ccd5}
+.nl-consent{display:flex;gap:10px;align-items:flex-start;font-size:.78rem;line-height:1.45;color:#cfe0e7;cursor:pointer;text-align:left}
+.nl-consent input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--cyan);cursor:pointer}
+@media (max-width:1180px){
+  .ft-grid{grid-template-columns:1fr 1fr}
+  .ft-nl,.ft-rates{grid-column:1 / -1;grid-row:auto}
+  .ft-rates .rt-inner{grid-template-columns:1fr}
+}
+@media (max-width:700px){.ft-offices{grid-column:auto}}
+@media (max-width:420px){.ft-grid{grid-template-columns:1fr}}
+.ft-rates .rt-row{flex-direction:column;align-items:stretch;gap:6px}
+.ft-rates .rt-spark{flex:none;width:100%;max-width:170px;min-width:0}
+.ft-rates .rt-tile{padding:2px 18px}
+.ft-rates .rt-value{font-size:1.55rem}

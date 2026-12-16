@@ -1,4 +1,4 @@
-/* Mortgage rate bar under the home page hero.
+/* Mortgage rate panel in the site footer.
    Data: daily national averages of locked 30-year fixed rates (Optimal Blue Mortgage Market Indices,
    via FRED), served and cached by the client portal at /api/rates. The bar stays hidden if the
    numbers can't be loaded, so the page never shows an empty or broken box. */
