@@ -919,3 +919,52 @@ section[id]{scroll-margin-top:84px}
 @media (min-width:981px){.main-nav a,.main-nav .nav-drop > a{font-size:.8rem}.header-phone{font-size:.92rem}}
 @media (min-width:981px) and (max-width:1360px){.main-nav a,.main-nav .nav-drop > a{font-size:.76rem}}
 @media (min-width:981px) and (max-width:1100px){.main-nav a,.main-nav .nav-drop > a{font-size:.72rem}}
+
+/* ---- Header a little larger ---- */
+@media (min-width:981px){.main-nav a,.main-nav .nav-drop > a{font-size:.86rem}.header-phone{font-size:.98rem}}
+@media (min-width:981px) and (max-width:1360px){.main-nav a,.main-nav .nav-drop > a{font-size:.8rem}}
+@media (min-width:981px) and (max-width:1100px){.main-nav a,.main-nav .nav-drop > a{font-size:.75rem}}
+
+/* ---- Large footer: logo, sitemap, offices, newsletter ---- */
+.site-footer-v2{position:relative;padding:0;font-size:.94rem;color:#d9e6ec;background:#06222e;background-image:var(--ft-photo,none),linear-gradient(160deg,#041a24 0%,#06364a 55%,#0b4f66 100%);background-size:cover;background-position:center}
+.site-footer-v2::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,20,28,.82) 0%,rgba(3,20,28,.9) 100%);pointer-events:none}
+.site-footer-v2 > *{position:relative}
+.ft-grid{display:grid;grid-template-columns:1.35fr .85fr 1fr .95fr 1.55fr;gap:44px;padding-top:84px;padding-bottom:64px}
+.site-footer-v2 h4{font-family:var(--head);font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--cyan);margin:0 0 18px}
+.site-footer-v2 a{color:#e6f1f5;text-decoration:none}
+.site-footer-v2 a:hover,.site-footer-v2 a:focus-visible{color:var(--cyan)}
+.ft-logo img{width:210px;height:auto;display:block;margin-bottom:18px}
+.ft-tag{color:#b9ccd5;margin:0 0 16px;line-height:1.55;max-width:300px}
+.ft-contact{margin:0 0 18px;line-height:1.8}
+.ft-social{display:flex;gap:12px;margin-bottom:26px}
+.ft-social a{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.28)}
+.ft-social a:hover{border-color:var(--cyan)}
+.ft-social svg{width:18px;height:18px}
+.ft-broker{display:flex;align-items:center;gap:12px;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#9fb6c0}
+.ft-broker img{height:40px;width:auto}
+.ft-col{display:flex;flex-direction:column;gap:11px}
+.ft-col a{font-size:.94rem}
+.ft-offices p{margin:0 0 14px;color:#b9ccd5;line-height:1.5}
+.ft-offices strong{color:#fff;font-weight:500}
+.ft-nl{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:26px 24px;align-self:start}
+.ft-nl-sub{color:#b9ccd5;margin:0 0 18px;line-height:1.55;font-size:.9rem}
+.ft-nl .nl-form{display:flex;flex-direction:column;gap:12px;max-width:none;margin:0}
+.ft-nl .nl-field span{color:#cfe0e7;font-size:.74rem}
+.ft-nl .nl-field input{border-radius:6px;padding:12px}
+.ft-nl .nl-submit{width:100%;height:auto;padding:13px 18px;background:var(--cyan);border-color:var(--cyan);color:#fff}
+.ft-nl .nl-submit:hover{background:#fff;border-color:#fff;color:var(--deep)}
+.ft-nl .nl-status{margin:10px 0 0;font-size:.85rem;color:#fff}
+.ft-nl .nl-status.is-error{color:#ffb4a2}
+.ft-nl .nl-fine{font-size:.72rem;color:#8fa9b4;margin:10px 0 0;line-height:1.45}
+.ft-nl .nl-done h3{color:#fff;margin:0 0 6px;font-size:1.1rem}
+.ft-nl .nl-done p{color:#cfe0e7;margin:0}
+.ft-bottom{border-top:1px solid rgba(255,255,255,.12);padding:22px 0 26px}
+.ft-bottom .fine{color:#8fa9b4;margin:0 0 4px}
+.ft-bottom .fine a{color:#b9ccd5;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:1180px){.ft-grid{grid-template-columns:1fr 1fr 1fr;gap:40px}.ft-brand{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;column-gap:34px;align-items:start}.ft-brand .ft-logo{grid-row:span 4}.ft-nl{grid-column:1/-1}}
+@media (max-width:700px){.ft-grid{grid-template-columns:1fr 1fr;gap:34px 22px;padding-top:56px;padding-bottom:44px}.ft-brand{display:block}.ft-offices{grid-column:1/-1}.ft-nl{padding:22px 18px}}
+@media (max-width:420px){.ft-grid{grid-template-columns:1fr}}
+.ft-nl .nl-form{align-items:stretch}
+.ft-nl .nl-field{display:block;width:100%;grid-column:auto}
+.ft-nl .nl-field input{width:100%}
+body.ft-in-view .site-header.is-stuck + .side-social{opacity:0;visibility:hidden}
