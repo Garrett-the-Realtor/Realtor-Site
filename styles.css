@@ -1088,3 +1088,8 @@ body.ft-in-view .site-header.is-stuck + .side-social{opacity:0;visibility:hidden
 .nl-home .nl-submit:hover{background:#fff;border-color:#fff;color:var(--deep)}
 .nl-home .nl-status.is-error{color:#ffb4a2}
 .ft-nl .nl-consent{font-size:.72rem}
+/* Home newsletter photo: Cocoa Beach Pier at sunrise (Florian Schneider on Unsplash, free license) */
+.nl-home{--nl-photo:url("/assets/newsletter-bg.jpg");background-position:center 55%}
+@media (max-width:760px){.nl-home{--nl-photo:url("/assets/newsletter-bg-m.jpg");background-position:30% 50%}}
+.nl-home::before{background:linear-gradient(180deg,rgba(3,20,28,.66) 0%,rgba(3,20,28,.58) 50%,rgba(3,20,28,.72) 100%)}
+.nl-home h2,.nl-home .nl-sub{text-shadow:0 2px 12px rgba(0,0,0,.45)}

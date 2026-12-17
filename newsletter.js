@@ -45,7 +45,13 @@
 
 /* Hide the floating social tab once the footer, which has its own social links, is on screen */
 (function () {
-  var ft = document.querySelector(".site-footer-v2");
-  if (!ft || !("IntersectionObserver" in window)) return;
-  new IntersectionObserver(function (en) { document.body.classList.toggle("ft-in-view", en[0].isIntersecting); }).observe(ft);
+  /* Also tucks it away over the home page signup, so it never covers the agreement text */
+  var els = document.querySelectorAll(".site-footer-v2, .nl-home");
+  if (!els.length || !("IntersectionObserver" in window)) return;
+  var seen = new Set();
+  var io = new IntersectionObserver(function (en) {
+    en.forEach(function (x) { if (x.isIntersecting) seen.add(x.target); else seen.delete(x.target); });
+    document.body.classList.toggle("ft-in-view", seen.size > 0);
+  });
+  els.forEach(function (el) { io.observe(el); });
 })();
