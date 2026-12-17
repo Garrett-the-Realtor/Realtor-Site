@@ -1062,3 +1062,14 @@ body.ft-in-view .site-header.is-stuck + .side-social{opacity:0;visibility:hidden
 @media (prefers-reduced-motion:reduce){.vf-panel{transition:none}}
 .vf-panel-in{padding:4px;margin:-4px}
 .vf-close{top:0;right:0}
+
+/* ---- Home: second newsletter signup under Reviews ---- */
+.nl-home .nl-form .vf-hp{position:absolute;left:-9999px}
+.nl-home .nl-consent{grid-column:1 / -1;color:var(--white);font-size:.84rem;justify-content:center;text-align:left;margin-top:4px}
+.nl-home .nl-consent input{accent-color:var(--deep)}
+.nl-home .nl-status{margin:14px 0 0;font-weight:600}
+.nl-home .nl-status.is-error{color:#7a1d00}
+.nl-home .nl-done h3{color:#fff;margin:0 0 6px}
+.nl-home .nl-done p{margin:0;color:#fff}
+@media (max-width:700px){.nl-home .nl-form{grid-template-columns:1fr}.nl-home .nl-submit{width:100%}}
+@media (max-width:600px){.side-social{left:auto;right:0;border-radius:10px 0 0 10px}}
