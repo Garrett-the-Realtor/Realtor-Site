@@ -1093,3 +1093,20 @@ body.ft-in-view .site-header.is-stuck + .side-social{opacity:0;visibility:hidden
 @media (max-width:760px){.nl-home{--nl-photo:url("/assets/newsletter-bg-m.jpg");background-position:30% 50%}}
 .nl-home::before{background:linear-gradient(180deg,rgba(3,20,28,.66) 0%,rgba(3,20,28,.58) 50%,rgba(3,20,28,.72) 100%)}
 .nl-home h2,.nl-home .nl-sub{text-shadow:0 2px 12px rgba(0,0,0,.45)}
+
+/* ---- Home newsletter: line-only fields, outlined button and checkbox, no bold except the title ---- */
+.nl-home h2{line-height:1.08}
+.nl-home .nl-form{align-items:end;gap:28px}
+.nl-home .nl-field span{font-weight:400;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:#e6f1f5;margin-bottom:4px}
+.nl-home .nl-field input{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.85);border-radius:0;padding:10px 2px;color:#fff;font-size:1rem}
+.nl-home .nl-field input:focus{outline:0;border-bottom-color:var(--cyan);box-shadow:0 1px 0 0 var(--cyan)}
+.nl-home .nl-field input:-webkit-autofill,.nl-home .nl-field input:-webkit-autofill:focus{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 1000px transparent inset;transition:background-color 9999s ease-in-out 0s}
+.nl-home .nl-submit{height:auto;padding:12px 30px;background:transparent;border:1px solid #fff;border-radius:2px;color:#fff;font-weight:400;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+.nl-home .nl-submit:hover,.nl-home .nl-submit:focus-visible{background:rgba(255,255,255,.14);border-color:#fff;color:#fff}
+.nl-home .nl-consent input{-webkit-appearance:none;appearance:none;width:18px;height:18px;margin:1px 0 0;border:1px solid #fff;border-radius:2px;background:transparent;display:grid;place-content:center;cursor:pointer}
+.nl-home .nl-consent input::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.nl-home .nl-consent input:checked::after{opacity:1}
+.nl-home .nl-consent input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.nl-home .nl-consent a{font-weight:400}
+.nl-home .nl-status{font-weight:400}
+.nl-home .nl-done h3{font-weight:400}
