@@ -1110,3 +1110,17 @@ body.ft-in-view .site-header.is-stuck + .side-social{opacity:0;visibility:hidden
 .nl-home .nl-consent a{font-weight:400}
 .nl-home .nl-status{font-weight:400}
 .nl-home .nl-done h3{font-weight:400}
+
+/* ---- Header 25% taller ---- */
+@media (min-width:981px){
+  .site-header .header-inner{padding-top:42px;padding-bottom:42px}
+  .site-header.is-stuck .header-inner{padding-top:27px;padding-bottom:27px}
+}
+@media (max-width:980px){
+  .site-header .header-inner{padding-top:24px;padding-bottom:24px}
+  .site-header.is-stuck .header-inner{padding-top:18px;padding-bottom:18px}
+}
+
+/* ---- Home newsletter fills most of the screen ---- */
+.nl-home{min-height:88vh;min-height:88svh;display:flex;align-items:center}
+.nl-home > .wrap{width:100%}
