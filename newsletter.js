@@ -21,7 +21,7 @@
       body.append("company", String(data.get("company") || "").trim());
       body.append("lead_type", "newsletter");
       body.append("consent", "yes");
-      body.append("consent_text", "I agree to receive Garrett Smith's monthly email newsletter. I can unsubscribe at any time using the link in any email.");
+      body.append("consent_text", "I agree to be contacted by Blue Marlin Real Estate via call, email, and text for real estate services. To opt out, you can reply 'stop' at any time or reply 'help' for assistance. You can also click the unsubscribe link in the emails. Message and data rates may apply. Message frequency may vary. Privacy Policy: https://bluemarlinre.com/privacy-policy/");
       body.append("signup_spot", form.dataset.spot || "footer");
       body.append("page", location.href);
       btn.disabled = true; btn.textContent = "Subscribing...";

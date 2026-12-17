@@ -1073,3 +1073,18 @@ body.ft-in-view .site-header.is-stuck + .side-social{opacity:0;visibility:hidden
 .nl-home .nl-done p{margin:0;color:#fff}
 @media (max-width:700px){.nl-home .nl-form{grid-template-columns:1fr}.nl-home .nl-submit{width:100%}}
 @media (max-width:600px){.side-social{left:auto;right:0;border-radius:10px 0 0 10px}}
+
+/* ---- Home newsletter: "Stay Connected", lighter type, photo-ready dark background ---- */
+.nl-home{position:relative;background:#06222e;background-image:var(--nl-photo,linear-gradient(150deg,#041a24 0%,#06364a 55%,#0b4f66 100%));background-size:cover;background-position:center}
+.nl-home::before{content:"";position:absolute;inset:0;background:rgba(3,20,28,.62);pointer-events:none}
+.nl-home > .wrap{position:relative}
+.nl-home h2{font-weight:500;font-size:clamp(2.2rem,4.4vw,3.2rem);letter-spacing:.01em;margin-bottom:14px}
+.nl-home .nl-sub{font-weight:400;font-size:.95rem;color:#d9e6ec}
+.nl-home .nl-field span{font-weight:500;color:#e6f1f5}
+.nl-home .nl-consent{font-size:.76rem;font-weight:400;color:#cfe0e7;line-height:1.5;max-width:680px}
+.nl-home .nl-consent a,.ft-nl .nl-consent a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.nl-home .nl-consent input{accent-color:var(--cyan)}
+.nl-home .nl-submit{background:var(--cyan);border-color:var(--cyan);color:#fff}
+.nl-home .nl-submit:hover{background:#fff;border-color:#fff;color:var(--deep)}
+.nl-home .nl-status.is-error{color:#ffb4a2}
+.ft-nl .nl-consent{font-size:.72rem}
