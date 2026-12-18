@@ -15,7 +15,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&family=Anton&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;700&family=Anton&display=swap" rel="stylesheet">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -34,7 +34,7 @@
 <meta name="geo.region" content="US-FL">
 <meta name="geo.placename" content="Brevard County, Florida">
 
-<link rel="stylesheet" href="/styles.css?v=67">
+<link rel="stylesheet" href="/styles.css?v=68">
 
 <!-- Structured data. TODO: replace telephone, email and address with real values. -->
 <script type="application/ld+json">
@@ -206,19 +206,24 @@
     </div>
   </section>
 
-  <section class="section" id="about">
-    <div class="wrap agent-intro">
-      <div class="agent-id">
-        <img class="agent-photo" src="/assets/garrett-smith-circle.jpg?v=2" alt="Garrett Smith, REALTOR with Blue Marlin Real Estate" width="760" height="760">
-        <p class="eyebrow">Meet Your Agent</p>
-        <h2>Garrett Smith</h2>
-        <p class="agent-role">REALTOR&reg;<br>Blue Marlin Real Estate</p>
+  <section class="about-v2" id="about" aria-labelledby="about-title">
+    <div class="wrap av-grid">
+      <div class="av-photo av-reveal av-from-left">
+        <img src="/assets/garrett-smith-circle.jpg?v=2" alt="Garrett Smith, REALTOR with Blue Marlin Real Estate" width="760" height="760" loading="lazy">
+        <p class="av-name" id="about-title">Garrett Smith</p>
+        <p class="av-role">REALTOR&reg; &middot; Blue Marlin Real Estate</p>
       </div>
-      <div class="agent-bio">
+      <div class="av-text av-reveal av-from-right">
         <p>Garrett moved from Iowa to Florida's Space Coast in 2015 and spent 13 years in the Aerospace and Defense industry before going into real estate full time. The construction knowledge and project management skills from that career are what he brings to every transaction.</p>
-        <p>Focusing primarily beachside, he helps buyers find their island dream home or sellers maximize their value through home improvements and strong marketing. Residing in Satellite Beach with his wife and children, Garrett strongly believes the Space Coast is the best place to live and raise a family, especially if you like to surf and watch rocket launches!</p>
-        <p><a class="btn" href="/about/">More About Garrett</a> <a class="btn outline" href="#contact">Get In Touch</a> <a class="btn outline" href="https://bluemarlinre.com/agents/garrett-smith/" target="_blank" rel="noopener">Brokerage Profile</a></p>
+        <p>Focusing primarily beachside, he helps buyers find their island dream home or sellers maximize their value through home improvements and strong marketing.</p>
+        <p>Residing in Satellite Beach with his wife and children, Garrett strongly believes the Space Coast is the best place to live and raise a family, especially if you like to surf and watch rocket launches!</p>
+        <p class="av-tag">The best place to live and raise a family is right here.</p>
       </div>
+    </div>
+    <div class="av-btns av-reveal av-from-bottom">
+      <a class="av-btn" href="/about/">More About Garrett</a>
+      <a class="av-btn" href="#contact">Get In Touch</a>
+      <a class="av-btn" href="https://bluemarlinre.com/agents/garrett-smith/" target="_blank" rel="noopener">Brokerage Profile</a>
     </div>
   </section>
 
@@ -672,6 +677,26 @@
     var a = e.target.closest('a[href="#valuation"],a[href="/#valuation"]');
     if (a) open(false);
   });
+})();
+</script>
+<script>
+/* About section: photo slides in from the left, text from the right, buttons from the bottom */
+(function () {
+  var els = document.querySelectorAll(".av-reveal");
+  if (!els.length) return;
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    els.forEach(function (el) { el.classList.add("is-in"); }); return;
+  }
+  document.documentElement.classList.add("av-js");
+  /* Start when the section is a quarter of the way on screen, so all three move together */
+  var io = new IntersectionObserver(function (en) {
+    en.forEach(function (x) {
+      if (!x.isIntersecting) return;
+      x.target.querySelectorAll(".av-reveal").forEach(function (el) { el.classList.add("is-in"); });
+      io.unobserve(x.target);
+    });
+  }, { threshold: 0.25 });
+  document.querySelectorAll(".about-v2").forEach(function (sec) { io.observe(sec); });
 })();
 </script>
 </body>

@@ -1124,3 +1124,36 @@ body.ft-in-view .site-header.is-stuck + .side-social{opacity:0;visibility:hidden
 /* ---- Home newsletter fills most of the screen ---- */
 .nl-home{min-height:88vh;min-height:88svh;display:flex;align-items:center}
 .nl-home > .wrap{width:100%}
+
+/* ---- Home About: blue gradient with contour lines, photo left, light text right, buttons on the bottom edge ---- */
+.about-v2{position:relative;padding:110px 0 0;margin-bottom:34px;color:#fff;background:url("/assets/topo.svg") center/cover no-repeat,linear-gradient(200deg,#3c8bc0 0%,#4a9bcd 45%,#7fd3f5 100%)}
+.av-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:center;padding-bottom:110px}
+.av-photo{text-align:center}
+.av-photo img{width:min(400px,80%);height:auto;border-radius:50%;border:3px solid rgba(255,255,255,.85);box-shadow:0 18px 50px rgba(5,40,70,.35)}
+.av-name{margin:24px 0 2px;font-family:var(--head);font-weight:500;font-size:clamp(1.8rem,3vw,2.4rem);letter-spacing:.01em}
+.av-role{margin:0;font-weight:300;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;opacity:.92}
+.av-text p{font-weight:300;font-size:1.13rem;line-height:1.8;margin:0 0 26px;max-width:620px}
+.av-text .av-tag{font-family:"Anton",var(--head);font-style:italic;font-weight:400;text-transform:uppercase;letter-spacing:.06em;font-size:1rem;margin-top:8px}
+.av-btns{position:absolute;left:0;right:0;bottom:0;transform:translateY(50%);display:flex;justify-content:center;flex-wrap:wrap;gap:0}
+.av-btn{display:inline-block;padding:22px 40px;background:#2b6788;color:#fff;font-family:var(--head);font-weight:400;font-size:.95rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border-right:1px solid rgba(255,255,255,.18);transition:background .2s}
+.av-btn:last-child{border-right:0}
+.av-btn:hover,.av-btn:focus-visible{background:#1f5270;color:#fff}
+/* slide-ins (only when JavaScript is running, so the content never stays hidden) */
+.av-js .av-reveal{opacity:0;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.av-js .av-from-left{transform:translateX(-90px)}
+.av-js .av-from-right{transform:translateX(90px)}
+.av-js .av-btns.av-from-bottom{transform:translateY(calc(50% + 60px));transition-delay:.25s}
+.av-js .av-reveal.is-in{opacity:1;transform:none}
+.av-js .av-btns.av-from-bottom.is-in{transform:translateY(50%)}
+@media (max-width:900px){
+  .about-v2{padding-top:70px}
+  .av-grid{grid-template-columns:1fr;gap:40px;padding-bottom:70px}
+  .av-text p{font-size:1.05rem}
+  .av-btns{position:static;transform:none;flex-direction:column;align-items:stretch;padding:0 0 0}
+  .av-btn{text-align:center;border-right:0;border-top:1px solid rgba(255,255,255,.18);letter-spacing:.16em}
+  .about-v2{margin-bottom:0}
+  .av-js .av-btns.av-from-bottom{transform:translateY(60px)}
+  .av-js .av-btns.av-from-bottom.is-in{transform:none}
+  .av-js .av-from-left{transform:translateX(-50px)}
+  .av-js .av-from-right{transform:translateX(50px)}
+}
