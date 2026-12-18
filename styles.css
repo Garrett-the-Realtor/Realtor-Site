@@ -1157,3 +1157,14 @@ body.ft-in-view .site-header.is-stuck + .side-social{opacity:0;visibility:hidden
   .av-js .av-from-left{transform:translateX(-50px)}
   .av-js .av-from-right{transform:translateX(50px)}
 }
+
+/* ---- Home About v2.1: tall photo, single outlined Read More button ---- */
+.about-v2{margin-bottom:0;padding-top:100px}
+.av-grid{padding-bottom:100px;align-items:center}
+.av-photo{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.av-photo img{width:min(440px,88%);aspect-ratio:3/4;object-fit:cover;object-position:center 20%;border-radius:4px;border:3px solid rgba(255,255,255,.9)}
+.av-more{display:inline-block;margin-top:14px;padding:16px 46px;border:1px solid #fff;color:#fff;background:transparent;font-family:var(--head);font-weight:400;font-size:.9rem;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
+.av-more:hover,.av-more:focus-visible{background:#fff;color:#2b6788}
+.av-js .av-more.av-from-bottom{transform:translateY(50px);transition-delay:.35s}
+.av-js .av-more.av-from-bottom.is-in{transform:none}
+@media (max-width:900px){.av-photo img{width:min(360px,86%)}.av-more{display:block;text-align:center}}
