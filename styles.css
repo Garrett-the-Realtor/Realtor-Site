@@ -1168,3 +1168,11 @@ body.ft-in-view .site-header.is-stuck + .side-social{opacity:0;visibility:hidden
 .av-js .av-more.av-from-bottom{transform:translateY(50px);transition-delay:.35s}
 .av-js .av-more.av-from-bottom.is-in{transform:none}
 @media (max-width:900px){.av-photo img{width:min(360px,86%)}.av-more{display:block;text-align:center}}
+
+/* ---- Home newsletter: the photo stays still while the page scrolls past it ----
+   A fixed layer clipped to the section (works on iPhone too, unlike background-attachment: fixed) */
+.nl-home{background-image:none;clip-path:inset(0);isolation:isolate}
+.nl-home::after{content:"";position:fixed;inset:0;z-index:-2;background:#06222e var(--nl-photo) center 55%/cover no-repeat;pointer-events:none}
+.nl-home::before{z-index:-1}
+@media (max-width:760px){.nl-home::after{background-position:30% 50%}}
+@media (prefers-reduced-motion:reduce){.nl-home::after{position:absolute}}
