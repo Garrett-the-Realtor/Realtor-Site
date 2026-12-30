@@ -52,5 +52,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # Wrangler 4 is required: older versions ignore assets.run_worker_first, which keeps /private/ behind the sign-in.
+          wranglerVersion: "4"
           workingDirectory: _portal
           command: deploy
