@@ -15,7 +15,8 @@ window.GS = (function () {
   }
   async function api(path, opts = {}) {
     const init = { method: opts.method || "GET", headers: {}, credentials: "same-origin" };
-    if (opts.body !== undefined) { init.headers["Content-Type"] = "application/json"; init.body = JSON.stringify(opts.body); }
+    const body = opts.body !== undefined ? opts.body : (init.method !== "GET" ? {} : undefined);
+    if (body !== undefined) { init.headers["Content-Type"] = "application/json"; init.body = JSON.stringify(body); }
     const r = await fetch(path, init);
     let data = {};
     try { data = await r.json(); } catch (e) {}
