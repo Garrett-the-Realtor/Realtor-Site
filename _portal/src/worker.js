@@ -502,7 +502,20 @@ export default {
       if (url.pathname === "/api/market" && req.method === "GET") return await marketRoute(req, env, ctx);
       if (url.pathname.startsWith("/api/")) return withHeaders(await api(req, env, url));
       // Clean page URLs map to the static pages.
-      const pages = { "/": "/index.html", "/welcome": "/welcome.html", "/admin": "/admin.html" };
+      // Market stats files: the signed-in admin only. Anyone else gets a plain "not found".
+      if (url.pathname.startsWith("/private/")) {
+        const me = await currentUser(req, env);
+        if (!me || me.role !== "admin") return withHeaders(fail(404, "Not found"));
+        const r = await env.ASSETS.fetch(new Request(url.origin + url.pathname, req));
+        const out = withHeaders(r);
+        out.headers.set("Cache-Control", "private, no-store");
+        if (url.pathname.endsWith(".pdf") && r.ok) {
+          const name = (url.searchParams.get("name") || "Market-Report.pdf").replace(/[^A-Za-z0-9._-]+/g, "-").slice(0, 120);
+          out.headers.set("Content-Disposition", `attachment; filename="${name.endsWith(".pdf") ? name : name + ".pdf"}"`);
+        }
+        return out;
+      }
+      const pages = { "/": "/index.html", "/welcome": "/welcome.html", "/admin": "/admin.html", "/stats": "/stats.html" };
       if (pages[url.pathname]) {
         const r = await env.ASSETS.fetch(new Request(new URL(pages[url.pathname], url), req));
         const out = withHeaders(r);
