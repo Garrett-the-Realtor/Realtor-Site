@@ -391,6 +391,94 @@ async function ratesRoute(req, env, ctx) {
   return out;
 }
 
+// ---------------------------------------------------------------- market gauge (public, for garrettsmithhomes.com)
+// Brevard County listing data from Realtor.com's Housing Inventory Core Metrics, published monthly on FRED.
+// The score compares the latest month with the same time of year (that month and the ones on each side)
+// in every earlier year: more homes under contract per listing, fewer days on market and fewer price cuts
+// all point toward a seller's market. 0 is the most buyer-friendly reading on record, 100 the most seller-friendly.
+const MARKET_SERIES = { active: "ACTLISCOU12009", pending: "PENLISCOU12009", dom: "MEDDAYONMAR12009", reduced: "PRIREDCOU12009" };
+
+async function fredSeries(env, id, since) {
+  const key = env.FRED_API_KEY || "";
+  const r = await fetch(`https://api.stlouisfed.org/fred/series/observations?series_id=${id}&api_key=${encodeURIComponent(key)}&file_type=json&observation_start=${since}`);
+  if (!r.ok) throw new Error(`FRED API returned ${r.status} for ${id}${key ? "" : " (FRED_API_KEY is not set)"}`);
+  const j = await r.json();
+  const m = new Map();
+  for (const o of j.observations || []) {
+    const v = parseFloat(o.value);
+    if (/^\d{4}-\d{2}-01$/.test(o.date) && Number.isFinite(v) && v >= 0) m.set(o.date, v);
+  }
+  return m;
+}
+
+export function marketScore(s) {
+  const months = [...s.active.keys()].filter((d) => s.pending.has(d) && s.active.get(d) > 0).sort();
+  if (months.length < 25) throw new Error("Not enough listing history");
+  const metric = {
+    pendRatio: (d) => s.pending.get(d) / s.active.get(d),
+    dom: (d) => (s.dom.has(d) ? s.dom.get(d) : null),
+    cutShare: (d) => (s.reduced.has(d) ? s.reduced.get(d) / s.active.get(d) : null),
+  };
+  const sellerHigh = { pendRatio: true, dom: false, cutShare: false };
+  const mon = (d) => +d.slice(5, 7);
+  const near = (a, b) => { const x = Math.abs(a - b); return Math.min(x, 12 - x) <= 1; };
+  function scoreAt(d) {
+    const parts = [];
+    for (const k of Object.keys(metric)) {
+      const v = metric[k](d);
+      if (v == null) continue;
+      const past = months.filter((p) => p < d && near(mon(p), mon(d))).map(metric[k]).filter((x) => x != null);
+      if (past.length < 6) continue;
+      let below = 0, eq = 0;
+      for (const x of past) { if (x < v) below++; else if (x === v) eq++; }
+      const pct = (below + eq / 2) / past.length;
+      parts.push(sellerHigh[k] ? pct : 1 - pct);
+    }
+    if (parts.length < 2) return null;
+    return Math.round((parts.reduce((a, b) => a + b, 0) / parts.length) * 100);
+  }
+  const last = months[months.length - 1], prev = months[months.length - 2];
+  const score = scoreAt(last);
+  if (score == null) throw new Error("Not enough data to score the market");
+  const zone = score < 35 ? "buyer" : score > 65 ? "seller" : "balanced";
+  const r2 = (x, n) => (x == null ? null : Math.round(x * 10 ** n) / 10 ** n);
+  return {
+    asOf: last, score, prevScore: scoreAt(prev), zone, since: months[0],
+    metrics: { active: s.active.get(last), pending: s.pending.get(last), pendRatio: r2(metric.pendRatio(last), 3), dom: metric.dom(last), cutShare: r2(metric.cutShare(last), 3) },
+  };
+}
+
+async function loadMarket(env) {
+  const s = {};
+  for (const [k, id] of Object.entries(MARKET_SERIES)) s[k] = await fredSeries(env, id, "2016-07-01");
+  return { source: "Realtor.com Housing Inventory Core Metrics for Brevard County, FL, via FRED (Federal Reserve Bank of St. Louis)", fetched: new Date().toISOString(), ...marketScore(s) };
+}
+
+async function marketRoute(req, env, ctx) {
+  const cache = caches.default;
+  const key = new Request("https://portal.garrettsmithhomes.com/api/market?cache=v1");
+  let res = await cache.match(key);
+  if (!res) {
+    let body;
+    try {
+      body = JSON.stringify(await loadMarket(env));
+      ctx.waitUntil(env.DB.prepare("INSERT INTO settings (key, value) VALUES ('market_json', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(body).run());
+    } catch (err) {
+      console.error("market", err);
+      const row = await env.DB.prepare("SELECT value FROM settings WHERE key = 'market_json'").first();
+      if (!row) return json({ error: "Market data is unavailable right now.", detail: String(err && err.message || err).slice(0, 200) }, 502);
+      body = row.value;
+    }
+    res = new Response(body, { headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=43200" } });
+    ctx.waitUntil(cache.put(key, res.clone()));
+  }
+  const out = withHeaders(res);
+  const origin = req.headers.get("Origin");
+  if (origin && RATE_ORIGINS.includes(origin)) { out.headers.set("Access-Control-Allow-Origin", origin); out.headers.set("Vary", "Origin"); }
+  out.headers.set("Cache-Control", "public, max-age=3600");
+  return out;
+}
+
 const SECURITY_HEADERS = {
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
   "X-Content-Type-Options": "nosniff",
@@ -411,6 +499,7 @@ export default {
     const url = new URL(req.url);
     try {
       if (url.pathname === "/api/rates" && req.method === "GET") return await ratesRoute(req, env, ctx);
+      if (url.pathname === "/api/market" && req.method === "GET") return await marketRoute(req, env, ctx);
       if (url.pathname.startsWith("/api/")) return withHeaders(await api(req, env, url));
       // Clean page URLs map to the static pages.
       const pages = { "/": "/index.html", "/welcome": "/welcome.html", "/admin": "/admin.html" };

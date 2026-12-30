@@ -983,7 +983,7 @@ body.ft-in-view .site-header.is-stuck + .side-social{opacity:0;visibility:hidden
 
 /* ---- Footer v2.1: no Relocating column, rates under the sitemap, newsletter consent box ---- */
 .ft-grid{grid-template-columns:1.25fr .8fr .95fr 1.7fr;row-gap:40px}
-.ft-nl{grid-column:4;grid-row:1 / span 2}
+.ft-nl{grid-column:4;grid-row:1 / span 3}
 .ft-rates{grid-column:1 / span 3;grid-row:2;align-self:start}
 .ft-rates.rates-bar{background:transparent;border:0;border-top:1px solid rgba(255,255,255,.14);padding:28px 0 0;margin:0}
 .ft-rates .rt-inner{grid-template-columns:190px 1fr;gap:24px}
@@ -1192,4 +1192,47 @@ body.ft-in-view .site-header.is-stuck + .side-social{opacity:0;visibility:hidden
   .yb-photo::after{display:none}
   .yb-text{position:static;transform:none;padding:26px 20px 30px;background:linear-gradient(200deg,#3c8bc0,#4a9bcd 60%,#5fb3e0)}
   .yb-num{font-size:clamp(4rem,20vw,6rem);color:#fff;-webkit-text-stroke:0}
+}
+
+/* Market gauge (footer, under mortgage rates) */
+.ft-market{grid-column:1 / span 3;grid-row:3;align-self:start;border-top:1px solid rgba(255,255,255,.14);padding-top:28px}
+.ft-market[hidden]{display:none}
+.mk-inner{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:start}
+.mk-head h4{margin:0 0 6px}
+.mk-head p{margin:0;font-size:.82rem;line-height:1.4;color:#b9ccd5}
+.mk-head .mk-asof{color:#8fa9b4;margin-top:4px}
+.mk-body{display:grid;grid-template-columns:230px 1fr;gap:18px 28px;align-items:center}
+.mk-gauge{display:block;width:100%;height:auto;overflow:visible}
+.mk-arc{fill:none;stroke-linecap:butt;opacity:.42;transition:opacity .3s}
+.mk-arc.is-on{opacity:1}
+.mk-z-buyer{stroke:#3E9FD6}
+.mk-z-bal{stroke:#6B7C86}
+.mk-z-seller{stroke:#D9802F}
+.mk-zone-g:hover .mk-arc{opacity:1}
+.mk-tick{stroke:rgba(255,255,255,.35);stroke-width:1.5}
+.mk-lbl{font-family:var(--head);font-size:11px;letter-spacing:.08em;text-transform:uppercase;fill:#b9ccd5}
+.mk-needle{transform-origin:130px 140px;transform-box:view-box;transition:transform 1.4s cubic-bezier(.2,.8,.2,1);fill:#fff}
+.mk-needle .mk-hub{fill:#06222e}
+.mk-name{font-family:var(--head);font-size:1.45rem;font-weight:600;color:#fff;margin:0 0 2px;line-height:1.2}
+.mk-name::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:9px;vertical-align:.08em;background:#6B7C86}
+.mk-is-buyer::before{background:#3E9FD6}
+.mk-is-seller::before{background:#D9802F}
+.mk-score{margin:0 0 8px;font-size:.82rem;color:#8fa9b4}
+.mk-blurb{margin:0;font-size:.88rem;line-height:1.5;color:#cfe0e7;max-width:560px}
+.mk-stats{grid-column:1 / -1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding-top:4px}
+.mk-stat{padding:2px 16px;border-left:1px solid rgba(255,255,255,.16);min-width:0}
+.mk-stat:first-child{padding-left:0;border-left:0}
+.mk-stat-v{font-family:var(--head);font-size:1.15rem;font-weight:600;color:#fff;line-height:1.2;white-space:nowrap}
+.mk-stat-l{font-size:.72rem;line-height:1.35;color:#b9ccd5}
+.mk-note{font-size:.7rem;color:#8fa9b4;margin:14px 0 0;line-height:1.4}
+.mk-note a{color:#b9ccd5;text-decoration:underline}
+@media (max-width:1180px){
+  .ft-market{grid-column:1 / -1;grid-row:auto}
+  .mk-inner{grid-template-columns:1fr;gap:14px}
+}
+@media (max-width:700px){
+  .mk-body{grid-template-columns:1fr;gap:14px}
+  .mk-dial{max-width:260px;margin:0 auto;width:100%}
+  .mk-stats{grid-template-columns:1fr 1fr;row-gap:12px}
+  .mk-stat:nth-child(3){padding-left:0;border-left:0}
 }
